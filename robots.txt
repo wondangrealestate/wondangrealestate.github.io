@@ -1,0 +1,7 @@
+# 원당공인중개사사무소 홈페이지 — robots.txt
+# 홈페이지 주소: https://wondangrealestate.github.io
+
+User-agent: *
+Allow: /
+
+Sitemap: https://wondangrealestate.github.io/sitemap.xml
