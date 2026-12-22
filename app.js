@@ -242,17 +242,90 @@ const CATEGORY_META = {
   }
 };
 
-/* ───────────────────────── 3. 샘플 매물 데이터 ─────────────────────────
-   ※ 실제 운영 홈페이지에는 예시 매물을 표시하지 않습니다.
-      구글 시트(googleSheetCsvUrl)를 연결하면 시트의 실제 매물이 표시되고,
-      연결 전에는 "등록된 매물을 준비 중" 안내와 사무소 정보 카드가 표시됩니다.
-      예시 데이터가 필요하면 sample-listings.csv 를 구글 시트에 가져와 쓰세요. */
+/* ───────────────────────── 3. 매물 데이터 ─────────────────────────
+   ※ REAL_LISTINGS: 사무소에서 실제로 확인한 매물(실매물)입니다.
+      구글 시트(googleSheetCsvUrl)를 연결하기 전에도 이 목록이 그대로 홈페이지에 표시됩니다.
+      구글 시트를 연결하면 시트의 매물로 교체되고, 시트 연결에 실패하면 이 목록을 보여줍니다.
+      (예시 데이터가 필요하면 sample-listings.csv 를 구글 시트에 가져와 쓰세요. 홈페이지에는 표시되지 않습니다.) */
+const REAL_LISTINGS = [
+  {
+    id: "WD-001",
+    category: "아파트",
+    transaction: "전세",
+    title: "임창(3동) 3동·3층",
+    price: 25000,                 // 전세 2억 5,000만원 (보증금 25,000만원)
+    deposit: 0,
+    rent: 0,
+    premium: 0,
+    loan: "확인필요",               // 근저당·융자금: 확인 전까지 미확인 표시
+    location: "성사동",
+    address: "경기도 고양시 덕양구 성사동 488-81 (도로명: 경기도 고양시 덕양구 호국로834번길 69)",
+    buildingUse: "공동주택",
+    area: 83.5,                   // 전용면적(㎡)
+    supplyArea: 99.18,            // 공급면적(㎡) — 전용률 84%
+    floor: "3층",
+    totalFloors: 5,
+    rooms: 3,
+    baths: 2,
+    tags: ["남향", "방3", "욕실2", "역세권", "LH전세", "GH전세"],
+    description: [
+      "[원당역 역세권·초학세권] 채광 좋은 남향 중간층, 방 3·화장실 2 전세 (LH·GH 전세대출 가능)",
+      "",
+      "1. 안정적인 전세 조건",
+      "· 합리적 전세가: 보증금 2억 5,000만 원으로 인근 시세 대비 경쟁력 있는 조건입니다.",
+      "· 기금 대출 가능: LH 및 GH 공사 전세자금대출이 가능한 매물입니다.",
+      "· 입주 시기: 2027년 4월경 협의 입주 가능합니다.",
+      "",
+      "2. 채광과 실용성을 갖춘 내부 구조",
+      "· 선호도 높은 중간층 남향: 중간층 배치와 남향 설계로 일조량이 풍부합니다. 엘리베이터는 없으나 이동이 수월한 층수입니다.",
+      "· 여유로운 3룸 2욕실: 방 3개, 화장실 2개, 독립된 거실과 주방, 베란다가 별도로 구성되어 있습니다.",
+      "· 깔끔한 실내 컨디션: 내부 관리가 잘 되어 있어 입주 시 별도의 수리 없이 쾌적하게 거주할 수 있습니다.",
+      "",
+      "3. 교통·교육·상권을 두루 갖춘 입지",
+      "· 역세권 교통망: 지하철 3호선 원당역 도보 7분 거리로 서울 및 수도권 출퇴근이 편리합니다.",
+      "· 학군: 성사초등학교 도보 3분 거리이며, 성사중·고등학교는 도보 10분 내외로 통학 여건이 양호합니다.",
+      "· 생활 인프라: 각종 프랜차이즈가 입점한 성사혁신지구 도보 5분, 원당시장 및 원당 중심상권 도보 10분 거리이며, 성사체육공원도 도보 10분 내에 있어 산책과 여가를 즐기기 좋습니다."
+    ].join("\n"),
+    featured: false,
+    status: "게시중",
+    createdAt: "",
+    photos: [],                   // 실제 사진 등록 전 — 카테고리 일러스트로 표시(실사진으로 가장하지 않음)
+    direction: "남향",
+    directionBase: "거실 기준",
+    maintenanceFee: "50,000원",
+    maintenanceType: "정액+실비부과",
+    maintenanceDetail: "공용관리비 5만원 (전기·수도·가스·난방 등 사용량에 따라 별도 부과)",
+    totalParking: 13,
+    parkingPerHousehold: 0.68,
+    parkingAvailable: "가능",
+    parking: "",
+    approvalDate: "1995-03-16",
+    moveInDate: "2027-04-01 (협의 가능)",
+    heating: "개별난방 / 도시가스",
+    violation: "확인필요",        // 건축물대장 위반건축물 여부: 확인 전까지 미확인 표시
+    options: "",
+    confirmDate: "2026-12-14",    // 확인매물 26.12.14.
+    brokerageType: "",
+    mapUrl: "https://place.map.kakao.com/26911492", // 카카오맵 「임창아파트」(호국로834번길 69)
+    complexOrZone: "임창(3동)",
+    extraCategories: ["LH·GH 전세"], // LH전세·GH전세 가능 — 'LH·GH 전세' 카테고리 필터에도 함께 노출
+    entranceType: "계단식",
+    households: "19세대(총 1개동)",
+    floorAreaRatio: 135,
+    coverageRatio: 29,
+    builder: "이래종합건설 주식회사",
+    lat: 37.65792,
+    lng: 126.84289,
+    isSample: false
+  }
+];
+
 const SAMPLE_LISTINGS = [];
 
 /* ───────────────────────── 4. 상태 변수 ───────────────────────── */
 const state = { category: "전체", transaction: "전체", region: REGION_ALL, complex: "전체", query: "", sort: "recommended", selectedId: null };
 let listings = [];            // 현재 사이트에 표시할 매물 목록
-let dataSource = "sample";    // "sample" | "sheet" | "sheet-error" | "loading"
+let dataSource = "local";     // "local" | "sample" | "sheet" | "sheet-error" | "loading"
 let lastTrigger = null;       // 모달을 닫을 때 포커스 복원용
 let sheetRowCounter = 0;
 
@@ -298,10 +371,15 @@ function txKey(tx) {
   return "wol";
 }
 
+/* 단기임대는 사이트의 거래유형 탭(매매·전세·월세)에서 월세로 분류합니다. */
+function effectiveTransaction(l) {
+  return l.transaction === "단기임대" ? "월세" : l.transaction;
+}
+
 function priceParts(l) {
-  if (l.transaction === "월세") {
+  if (effectiveTransaction(l) === "월세") {
     return {
-      label: "월세",
+      label: l.transaction === "단기임대" ? "단기임대" : "월세",
       main: "월 " + formatManwon(l.rent),
       sub: l.deposit > 0 ? "보증금 " + formatManwon(l.deposit) : "보증금 없음"
     };
@@ -313,13 +391,31 @@ function priceParts(l) {
   };
 }
 
+function withFloorUnit(v) {
+  const s = String(v || "").trim();
+  if (!s) return "";
+  return /층|저|중|고/.test(s) ? s : s + "층";
+}
+
+/* 해당층 + 총층수 → "12층 / 총 24층" (기존 "12층 / 24층" 표기도 그대로 유지) */
+function floorText(l) {
+  const f = withFloorUnit(l.floor);
+  const total = l.totalFloors ? "총 " + l.totalFloors + "층" : "";
+  if (f && total) return f + " / " + total;
+  return f || total;
+}
+
 function specItems(l) {
   const items = [];
   if (l.area) {
     items.push({ label: l.category === "재개발" && !l.rooms ? "대지" : "면적", val: formatArea(l.area) });
+  } else if (l.supplyArea) {
+    items.push({ label: l.category === "재개발" ? "대지" : "공급면적", val: formatArea(l.supplyArea) });
   }
-  if (l.floor) {
-    items.push({ label: l.category === "재개발" ? "형태" : "층수", val: l.floor });
+  const fl = floorText(l);
+  if (fl) {
+    const isFloorLike = l.totalFloors || /층|지상/.test(String(l.floor || ""));
+    items.push({ label: l.category === "재개발" && !isFloorLike ? "형태" : "층수", val: fl });
   }
   if (l.rooms > 0) {
     items.push({ label: "구조", val: "방 " + l.rooms + " · 욕실 " + (l.baths || 1) });
@@ -329,18 +425,76 @@ function specItems(l) {
   return items;
 }
 
-/* 상세 모달 전용 확장 정보 (값이 있는 항목만 표시) */
+/* 상세 모달 전용 정보 — 공인중개사법 제18조의2·시행령 제17조의2의 법정 표시사항 포함 (값이 있는 항목만 표시) */
+function parkingText(l) {
+  const parts = [];
+  if (l.parkingAvailable) parts.push(l.parkingAvailable);
+  if (l.totalParking) parts.push("총 " + l.totalParking + "대");
+  if (l.parkingPerHousehold) parts.push("세대당 " + l.parkingPerHousehold + "대");
+  if (parts.length) return parts.join(" · ");
+  return l.parking || "";
+}
+
+function maintenanceText(l) {
+  const parts = [];
+  if (l.maintenanceFee) parts.push(l.maintenanceFee);
+  if (l.maintenanceType) parts.push(l.maintenanceType);
+  return parts.join(" · ");
+}
+
+function prettyDateText(v) {
+  const s = String(v || "").trim();
+  if (!s) return "";
+  const m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(.*)$/);
+  if (m) return m[1] + "." + ("0" + m[2]).slice(-2) + "." + ("0" + m[3]).slice(-2) + (m[4] || "");
+  return s;
+}
+
 function detailSpecItems(l) {
   const items = [];
-  if (l.direction) items.push({ label: "방향", val: l.direction });
-  if (l.maintenanceFee) items.push({ label: "관리비", val: l.maintenanceFee });
-  if (l.parking) items.push({ label: "주차", val: l.parking });
-  if (l.moveInDate) items.push({ label: "입주가능일", val: l.moveInDate });
-  if (l.complexOrZone && (l.category === "아파트" || l.category === "재개발" || l.category === "입주권·분양권" || l.category === "LH·GH 전세")) {
+  const add = function (label, val) {
+    const s = val == null ? "" : String(val).trim();
+    if (s) items.push({ label: label, val: s });
+  };
+  if (l.complexOrZone) {
     const label = l.category === "아파트" ? "단지명" : (l.category === "재개발" ? "구역" : (l.category === "LH·GH 전세" ? "임대유형" : "구역·단지"));
-    items.push({ label: label, val: l.complexOrZone });
+    add(label, l.complexOrZone);
   }
+  add("소재지", l.address);
+  add("건축물 용도", l.buildingUse);
+  add("전용면적", l.area ? formatArea(l.area) : "");
+  add("공급·대지면적", l.supplyArea ? formatArea(l.supplyArea) : "");
+  add("층수", floorText(l));
+  add("방 수", l.rooms > 0 ? l.rooms + "개" : "");
+  add("욕실 수", l.baths > 0 ? l.baths + "개" : "");
+  add("방향", l.direction ? l.direction + (l.directionBase ? " (" + l.directionBase + ")" : "") : l.directionBase);
+  add("관리비", maintenanceText(l));
+  add("관리비 세부내역", l.maintenanceDetail);
+  add("주차", parkingText(l));
+  add("사용승인일", prettyDateText(l.approvalDate));
+  add("입주가능일", prettyDateText(l.moveInDate));
+  add("난방방식", l.heating);
+  add("권리금", l.premium ? formatManwon(l.premium) : "");
+  add("융자금", l.loan);
+  add("위반건축물 여부", l.violation);
+  add("옵션", l.options);
+  add("현관구조", l.entranceType);
+  add("세대수", l.households);
+  add("용적률", l.floorAreaRatio ? l.floorAreaRatio + "%" : "");
+  add("건폐율", l.coverageRatio ? l.coverageRatio + "%" : "");
+  add("건설사", l.builder);
+  add("매물확인일", prettyDateText(l.confirmDate));
+  add("중개구분", l.brokerageType);
   return items;
+}
+
+/* 상세 모달 스펙: 기본 정보 + 법정 표시사항 전체 */
+function modalSpecItems(l) {
+  return [
+    { label: "카테고리", val: l.category },
+    { label: "거래 유형", val: l.transaction === "단기임대" ? "단기임대(월세)" : l.transaction },
+    { label: "지역", val: l.location }
+  ].concat(detailSpecItems(l));
 }
 
 function formatDate(value) {
@@ -562,29 +716,54 @@ function normalizeKey(s) {
 
 const HEADER_ALIASES = {
   id: ["id", "번호", "매물번호", "no", "코드"],
+  visible: ["노출여부", "노출", "게시여부", "visible", "show", "display"],
+  featured: ["추천", "대표", "featured", "추천매물"],
   category: ["카테고리", "category", "종류", "매물종류", "유형"],
   transaction: ["거래유형", "거래", "transaction", "transactiontype", "거래종류"],
-  title: ["제목", "title", "매물명", "단지명", "매물제목"],
+  title: ["제목", "title", "매물명", "매물제목"],
+  status: ["매물상태", "상태", "status", "게시상태"],
+  location: ["지역", "법정동", "지역법정동", "동네", "위치", "location", "지역동"],
+  address: ["소재지", "소재지상세", "상세주소", "도로명주소", "address", "addressdetail"],
+  complexOrZone: ["단지·구역", "단지구역", "단지/구역", "단지명", "단지", "구역", "구역명", "단지및구역", "임대유형", "complexorzone", "complex", "zone"],
+  buildingUse: ["건축물용도", "용도", "buildinguse", "use"],
+  area: ["면적", "전용면적", "area", "면적㎡", "평수"],
+  supplyArea: ["공급·대지면적", "공급면적", "대지면적", "supplyarea", "landarea"],
   price: ["매매가", "가격", "price", "매매가격", "전세가"],
   deposit: ["보증금", "deposit"],
   rent: ["월세", "rent", "monthly", "monthlyrent", "월세금액"],
-  location: ["지역", "동네", "위치", "location", "지역동", "소재지"],
-  area: ["면적", "전용면적", "area", "면적㎡", "평수"],
-  floor: ["층수", "층", "floor"],
+  premium: ["권리금", "premium", "keymoney"],
+  loan: ["융자금", "융자", "대출", "근저당", "loan"],
+  floor: ["해당층", "층수", "층", "floor"],
+  totalFloors: ["총층수", "총층", "totalfloors", "totalfloor", "건물층수"],
   rooms: ["방수", "방", "rooms", "room"],
   baths: ["욕실수", "욕실", "baths", "bath", "bathrooms"],
-  tags: ["특징", "태그", "tags", "특징태그", "옵션"],
-  description: ["상세설명", "설명", "description", "상세", "비고"],
-  featured: ["추천", "대표", "featured", "추천매물"],
-  status: ["상태", "게시여부", "status", "노출", "노출여부"],
+  direction: ["방향", "향", "direction", "facing"],
+  directionBase: ["방향기준", "기준방향", "directionbase", "directionbasis"],
+  maintenanceFee: ["관리비", "관리비월", "관리비용", "관리비금액", "maintenancefee", "maintenance"],
+  maintenanceType: ["관리비부과방식", "부과방식", "maintenancetype", "maintenancebasis"],
+  maintenanceDetail: ["관리비세부내역", "세부내역", "maintenancedetail", "maintenancebreakdown"],
+  totalParking: ["총주차대수", "총주차", "totalparking"],
+  parkingPerHousehold: ["세대당주차", "세대당주차대수", "parkingperhousehold", "parkingperunit"],
+  parkingAvailable: ["주차가능여부", "주차가능", "parkingavailable"],
+  parking: ["주차", "주차대수", "주차여부", "parking"],
+  approvalDate: ["사용승인일", "사용검사일", "준공인가일", "사용승인일자", "approvaldate", "permitdate"],
+  moveInDate: ["입주가능일", "입주일", "입주가능", "입주시기", "moveindate", "movein", "입주"],
+  heating: ["난방방식", "난방", "연료", "heating", "heatingtype"],
+  violation: ["위반건축물여부", "위반건축물", "violation", "illegalbuilding"],
+  options: ["옵션", "options", "option"],
+  tags: ["특징", "태그", "tags", "특징태그"],
+  description: ["상세설명", "설명", "description", "상세", "비고", "매물특징·설명", "매물특징설명", "특징설명"],
+  confirmDate: ["매물확인일", "확인일", "confirmdate", "verifieddate"],
+  brokerageType: ["중개구분", "중개유형", "brokerage", "brokeragetype", "단독공동중개"],
   createdAt: ["등록일", "날짜", "createdat", "date", "등록일자"],
   photos: ["사진", "사진들", "사진url", "사진링크", "매물사진", "photos", "photo", "이미지", "이미지url", "images", "image"],
-  direction: ["방향", "향", "direction", "facing"],
-  maintenanceFee: ["관리비", "관리비용", "관리비금액", "maintenancefee", "maintenance"],
-  parking: ["주차", "주차가능", "주차대수", "주차여부", "parking"],
-  moveInDate: ["입주가능일", "입주일", "입주가능", "입주시기", "moveindate", "movein", "입주"],
   mapUrl: ["지도", "지도링크", "지도url", "지도보기", "위치링크", "mapurl", "map"],
-  complexOrZone: ["단지·구역", "단지구역", "단지/구역", "단지명", "단지", "구역", "구역명", "단지및구역", "complexorzone", "complex", "zone"],
+  extraCategories: ["추가카테고리", "중복카테고리", "추가노출카테고리", "extracategories", "extracategory"],
+  entranceType: ["현관구조", "entrancetype", "entrance"],
+  households: ["세대수", "households", "householdcount"],
+  floorAreaRatio: ["용적률", "floorarearatio", "far"],
+  coverageRatio: ["건폐율", "coverageratio", "bcratio"],
+  builder: ["건설사", "시공사", "builder", "constructor"],
   lat: ["위도", "lat", "latitude", "y좌표"],
   lng: ["경도", "lng", "lon", "longitude", "x좌표"]
 };
@@ -619,6 +798,49 @@ function parseDate(raw) {
   const m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
   if (!m) return "";
   return m[1] + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[3]).slice(-2);
+}
+
+/* 날짜가 아니면 자유 표기(예: "즉시입주", "2027년 1월 초순")를 그대로 유지합니다. */
+function normalizeLooseDate(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  if (/^\d{5}$/.test(s)) {
+    const n = parseInt(s, 10);
+    if (n > 20000 && n < 80000) {
+      const d = new Date(Date.UTC(1899, 11, 30) + n * 86400000);
+      return d.toISOString().slice(0, 10);
+    }
+  }
+  const iso = parseDate(s);
+  if (iso) return iso;
+  const m = s.match(/^(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
+  if (m) return m[1] + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[3]).slice(-2);
+  return s;
+}
+
+function parseMaybeNumber(raw) {
+  const s = String(raw == null ? "" : raw).replace(/,/g, "").trim();
+  if (!s) return null;
+  const n = parseFloat(s.replace(/[^\d.+-]/g, ""));
+  return isFinite(n) ? n : null;
+}
+
+/* 관리비: "210000" → "210,000원" (원 단위), "21만원" 같은 자유 표기는 그대로 */
+function formatWonText(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  const plain = s.replace(/,/g, "");
+  if (/^\d+(\.\d+)?$/.test(plain)) return Math.round(Number(plain)).toLocaleString("ko-KR") + "원";
+  return s;
+}
+
+/* 융자금: "3000" → "3,000만원" (만원 단위), 자유 표기는 그대로 */
+function formatLoanText(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  const plain = s.replace(/,/g, "");
+  if (/^\d+(\.\d+)?$/.test(plain)) return formatManwon(Number(plain));
+  return s;
 }
 
 function splitTags(raw) {
@@ -712,7 +934,7 @@ function shortEok(value) {
 }
 
 function pinPriceLabel(l) {
-  if (l.transaction === "월세") {
+  if (effectiveTransaction(l) === "월세") {
     return (Number(l.deposit) || 0) + "/" + (Number(l.rent) || 0);
   }
   return shortEok(l.price);
@@ -753,6 +975,11 @@ function listingShortTitle(title) {
 }
 
 function listingMapQuery(l) {
+  const addr = String(l.address || "").trim();
+  if (addr) {
+    if (/경기도|고양시/.test(addr)) return addr;
+    return [SITE_CONFIG.addressRegion || "", SITE_CONFIG.addressLocality || "", addr].filter(Boolean).join(" ");
+  }
   const region = [SITE_CONFIG.addressLocality || "고양시 덕양구", l.location || ""].filter(Boolean).join(" ");
   return (region + " " + listingShortTitle(l.title)).trim();
 }
@@ -803,32 +1030,58 @@ function mapSheetRow(raw) {
     if (canon && row[canon] === undefined) row[canon] = String(raw[k] == null ? "" : raw[k]).trim();
   });
 
+  // 노출여부 = N / 비노출 / 숨김 → 홈페이지에 표시하지 않음
+  const visibleRaw = (row.visible || "").trim().toLowerCase();
+  if (["n", "no", "false", "0", "비노출", "숨김", "노출안함", "삭제", "x", "×"].indexOf(visibleRaw) !== -1) return null;
+
   const title = (row.title || "").trim();
   if (!title) return null;
 
   const category = (row.category || "").trim();
   if (CATEGORIES.indexOf(category) === -1) return null;
 
+  // 매물상태: 거래완료·숨김·비공개 행은 표시하지 않음 (공인중개사법상 거래 완료 매물 광고 금지)
+  const statusRaw = (row.status || "").trim();
+  const sNorm = statusRaw.toLowerCase();
+  if (["숨김", "비공개", "hidden", "삭제", "노출안함", "비노출", "거래완료", "완료", "계약완료", "sold", "done", "closed"].indexOf(sNorm) !== -1) return null;
+  const status = ["계약진행", "계약중", "진행중", "reserved", "pending"].indexOf(sNorm) !== -1 ? "계약진행" : "게시중";
+
   let transaction = (row.transaction || "").trim();
-  if (TRANSACTIONS.indexOf(transaction) === -1) {
+  if (transaction !== "단기임대" && TRANSACTIONS.indexOf(transaction) === -1) {
     if (parsePriceNumber(row.deposit) || parsePriceNumber(row.rent)) transaction = "월세";
     else if (parsePriceNumber(row.price)) transaction = "매매";
     else return null;
   }
 
-  const statusRaw = (row.status || "게시중").trim();
-  const sNorm = statusRaw.toLowerCase();
-  if (["숨김", "비공개", "hidden", "n", "삭제", "노출안함", "비노출"].indexOf(sNorm) !== -1) return null;
-  const status = ["거래완료", "완료", "계약완료", "sold", "done"].indexOf(sNorm) !== -1 ? "거래완료" : "게시중";
-
   const featuredRaw = (row.featured || "").trim().toLowerCase();
   const featured = ["y", "yes", "true", "1", "예", "추천", "o", "○"].indexOf(featuredRaw) !== -1;
 
+  let price = parsePriceNumber(row.price);
+  let deposit = parsePriceNumber(row.deposit);
+  const rent = parsePriceNumber(row.rent);
+  // 전세는 '매매가' 또는 '보증금' 중 한 곳에 입력해도 전세가로 인식
+  if (transaction === "전세" && !price && deposit) { price = deposit; deposit = 0; }
+
   const areaNum = parseFloat(String(row.area || "").replace(/[^\d.]/g, ""));
+  const supplyAreaNum = parseMaybeNumber(row.supplyArea);
   const roomsNum = parseInt(String(row.rooms || "").replace(/[^\d]/g, ""), 10);
   const bathsNum = parseInt(String(row.baths || "").replace(/[^\d]/g, ""), 10);
+  const totalFloorsNum = parseMaybeNumber(row.totalFloors);
+  const totalParkingNum = parseMaybeNumber(row.totalParking);
+  const parkingPerNum = parseMaybeNumber(row.parkingPerHousehold);
   const latNum = parseFloat(String(row.lat || "").replace(/[^\d.+-]/g, ""));
   const lngNum = parseFloat(String(row.lng || "").replace(/[^\d.+-]/g, ""));
+  const floorAreaRatioNum = parseMaybeNumber(row.floorAreaRatio);
+  const coverageRatioNum = parseMaybeNumber(row.coverageRatio);
+
+  const address = (row.address || "").trim();
+  let location = (row.location || "").trim();
+  if (!location && address) {
+    if (address.indexOf("성사동") !== -1) location = "성사동";
+    else if (address.indexOf("주교동") !== -1) location = "주교동";
+    else if (address.indexOf("원당역") !== -1) location = "원당역";
+  }
+  location = location || "원당역";
 
   sheetRowCounter += 1;
   return {
@@ -836,12 +1089,18 @@ function mapSheetRow(raw) {
     category: category,
     transaction: transaction,
     title: title,
-    price: parsePriceNumber(row.price),
-    deposit: parsePriceNumber(row.deposit),
-    rent: parsePriceNumber(row.rent),
-    location: (row.location || "").trim() || "원당역",
+    price: price,
+    deposit: deposit,
+    rent: rent,
+    premium: parsePriceNumber(row.premium),
+    loan: formatLoanText(row.loan),
+    location: location,
+    address: address,
+    buildingUse: (row.buildingUse || "").trim(),
     area: isFinite(areaNum) ? areaNum : 0,
+    supplyArea: supplyAreaNum || 0,
     floor: (row.floor || "").trim(),
+    totalFloors: totalFloorsNum,
     rooms: isFinite(roomsNum) ? roomsNum : 0,
     baths: isFinite(bathsNum) ? bathsNum : 0,
     tags: splitTags(row.tags),
@@ -851,15 +1110,41 @@ function mapSheetRow(raw) {
     createdAt: parseDate(row.createdAt),
     photos: splitPhotos(row.photos),
     direction: (row.direction || "").trim(),
-    maintenanceFee: (row.maintenanceFee || "").trim(),
+    directionBase: (row.directionBase || "").trim(),
+    maintenanceFee: formatWonText(row.maintenanceFee),
+    maintenanceType: (row.maintenanceType || "").trim(),
+    maintenanceDetail: (row.maintenanceDetail || "").trim(),
+    totalParking: totalParkingNum,
+    parkingPerHousehold: parkingPerNum,
+    parkingAvailable: (row.parkingAvailable || "").trim(),
     parking: (row.parking || "").trim(),
+    approvalDate: normalizeLooseDate(row.approvalDate),
     moveInDate: (row.moveInDate || "").trim(),
+    heating: (row.heating || "").trim(),
+    violation: (row.violation || "").trim(),
+    options: (row.options || "").trim(),
+    confirmDate: normalizeLooseDate(row.confirmDate),
+    brokerageType: (row.brokerageType || "").trim(),
     mapUrl: normalizeMapUrl(row.mapUrl),
     complexOrZone: (row.complexOrZone || "").trim(),
+    extraCategories: splitExtraCategories(row.extraCategories),
+    entranceType: (row.entranceType || "").trim(),
+    households: (row.households || "").trim(),
+    floorAreaRatio: floorAreaRatioNum,
+    coverageRatio: coverageRatioNum,
+    builder: (row.builder || "").trim(),
     lat: isFinite(latNum) ? latNum : null,
     lng: isFinite(lngNum) ? lngNum : null,
     isSample: false
   };
+}
+
+/* 추가카테고리(중복노출): "LH·GH 전세" 처럼 쉼표로 구분 — 카테고리 이름 안의 가운데점(·)은 자르지 않음 */
+function splitExtraCategories(raw) {
+  return String(raw || "")
+    .split(/[,/|]+/)
+    .map(function (s) { return s.trim(); })
+    .filter(function (c, i, arr) { return CATEGORIES.indexOf(c) !== -1 && arr.indexOf(c) === i; });
 }
 
 function sheetRowsToHeaderObjects(rows) {
@@ -880,22 +1165,31 @@ function sheetRowsToHeaderObjects(rows) {
 }
 
 /* ───────────────────────── 8. 데이터 불러오기 ───────────────────────── */
-function cloneSamples() {
-  return SAMPLE_LISTINGS.map(function (l) {
+function cloneListings(list, isSample) {
+  return (list || []).map(function (l) {
     const copy = Object.assign({}, l);
     copy.tags = (l.tags || []).slice();
     copy.photos = (l.photos || []).slice();
-    copy.isSample = true;
+    copy.extraCategories = (l.extraCategories || []).slice();
+    copy.isSample = !!isSample;
     return copy;
   });
+}
+
+function cloneSamples() {
+  return cloneListings(SAMPLE_LISTINGS, true);
+}
+
+function cloneRealListings() {
+  return cloneListings(REAL_LISTINGS, false);
 }
 
 async function loadListings() {
   const url = String(SITE_CONFIG.googleSheetCsvUrl || "").trim();
 
   if (!url) {
-    listings = cloneSamples();
-    dataSource = "sample";
+    listings = cloneRealListings();
+    dataSource = listings.length ? "local" : "sample";
   } else {
     dataSource = "loading";
     updateSourceBadge();
@@ -909,11 +1203,13 @@ async function loadListings() {
       const rows = parseCSV(text);
       if (!rows.length) throw new Error("CSV 응답이 비어 있습니다.");
       sheetRowCounter = 0;
-      listings = sheetRowsToHeaderObjects(rows);
+      const sheetListings = sheetRowsToHeaderObjects(rows);
+      // 시트에 노출 매물이 있으면 시트 목록으로 교체, 없으면 기본 실매물(REAL_LISTINGS)을 유지
+      listings = sheetListings.length ? sheetListings : cloneRealListings();
       dataSource = "sheet";
     } catch (err) {
       console.warn("[원당역 부동산] 구글 시트를 불러오지 못했습니다:", err);
-      listings = cloneSamples();
+      listings = cloneRealListings();
       dataSource = "sheet-error";
     }
   }
@@ -931,7 +1227,8 @@ function updateSourceBadge() {
   let label = "";
   if (dataSource === "loading") label = "매물을 불러오는 중…";
   else if (dataSource === "sheet") label = "구글 시트 연동됨 · 매물 " + listings.length + "건";
-  else if (dataSource === "sheet-error") label = "구글 시트 연결 실패 · 매물을 불러오지 못했습니다";
+  else if (dataSource === "sheet-error") label = "구글 시트 연결 실패 · 기본 등록 매물 표시 중";
+  else if (dataSource === "local") label = "등록 매물 " + listings.length + "건";
   else if (listings.length > 0) label = "샘플 데이터 표시 중 · 실제 매물 아님";
   text.textContent = label;
   // 표시할 샘플 매물이 없으면 배지를 숨깁니다.
@@ -942,8 +1239,11 @@ function updateSourceBadge() {
 function haystack(l) {
   const p = priceParts(l);
   const specs = specItems(l).map(function (s) { return s.val; }).join(" ");
-  return [l.title, l.category, l.transaction, l.location, l.floor, (l.tags || []).join(" "), l.description, p.label, p.main, p.sub, specs,
-    l.direction, l.maintenanceFee, l.parking, l.moveInDate, l.complexOrZone]
+  return [l.title, l.category, l.transaction, l.location, l.address, l.buildingUse, l.floor, l.totalFloors,
+    (l.tags || []).join(" "), l.description, p.label, p.main, p.sub, specs,
+    l.direction, l.directionBase, l.maintenanceFee, l.maintenanceType, l.maintenanceDetail,
+    l.parking, l.parkingAvailable, l.totalParking, l.parkingPerHousehold, l.moveInDate,
+    l.complexOrZone, l.heating, l.options, l.loan, l.violation, l.confirmDate, l.brokerageType]
     .join(" ").toLowerCase();
 }
 
@@ -955,11 +1255,24 @@ function matchesQuery(l) {
 }
 
 function matchesTransaction(l) {
-  return state.transaction === "전체" || l.transaction === state.transaction;
+  return state.transaction === "전체" || effectiveTransaction(l) === state.transaction;
 }
 
 function matchesCategory(l) {
-  return state.category === "전체" || l.category === state.category;
+  return state.category === "전체" || listingInCategory(l, state.category);
+}
+
+/* 카테고리 + 추가카테고리(중복노출) — 예: 아파트이면서 LH·GH 전세 필터에도 함께 노출 */
+function listingCategories(l) {
+  const cats = [l.category];
+  (l.extraCategories || []).forEach(function (c) {
+    if (CATEGORIES.indexOf(c) !== -1 && cats.indexOf(c) === -1) cats.push(c);
+  });
+  return cats;
+}
+
+function listingInCategory(l, cat) {
+  return listingCategories(l).indexOf(cat) !== -1;
 }
 
 /* 동네 분류: 지역명 + 원당역세권(역세권 태그·제목·원당역 위치) */
@@ -991,7 +1304,7 @@ function hasSubfilter(category) {
 }
 
 function sortValue(l) {
-  if (l.transaction === "월세") return (l.deposit || 0) + (l.rent || 0) * 100;
+  if (effectiveTransaction(l) === "월세") return (l.deposit || 0) + (l.rent || 0) * 100;
   return l.price || 0;
 }
 
@@ -1029,6 +1342,7 @@ function cardHTML(l) {
           : "") +
         '<div class="card-flags">' +
           (l.featured ? '<span class="flag flag-featured">추천</span>' : "") +
+          (l.status === "계약진행" ? '<span class="flag flag-ing">계약진행</span>' : "") +
           (l.status === "거래완료" ? '<span class="flag flag-done">거래완료</span>' : "") +
         "</div>" +
         (l.isSample ? '<span class="flag-sample">샘플</span>' : "") +
@@ -1053,12 +1367,22 @@ function cardHTML(l) {
           ? '<div class="card-tags">' + l.tags.slice(0, 4).map(function (t) { return '<span class="tag">#' + esc(t) + "</span>"; }).join("") + "</div>"
           : "") +
         '<div class="card-foot">' +
-          '<span class="card-date">' + (l.createdAt ? formatDate(l.createdAt) + " 등록" : "&nbsp;") + "</span>" +
+          '<span class="card-date">' + cardDateText(l) + "</span>" +
           '<span class="card-more">상세보기 <span aria-hidden="true">→</span></span>' +
         "</div>" +
         '<button type="button" class="card-hit" data-open="' + esc(l.id) + '" aria-label="' + esc(l.title) + ' 상세 보기"></button>' +
       "</div>" +
     "</article>";
+}
+
+function cardDateText(l) {
+  const bits = [];
+  if (l.createdAt) bits.push(formatDate(l.createdAt) + " 등록");
+  if (l.confirmDate) {
+    const d = formatDate(l.confirmDate);
+    bits.push("확인매물 " + (d ? d.slice(2) : l.confirmDate));
+  }
+  return bits.length ? bits.join(" · ") : "&nbsp;";
 }
 
 function renderCategoryTabs(counts) {
@@ -1178,14 +1502,14 @@ function renderListings() {
   const baseForCats = listings.filter(function (l) { return matchesTransaction(l) && matchesQuery(l) && matchesRegion(l); });
   const catCounts = { "전체": baseForCats.length };
   CATEGORIES.forEach(function (cat) {
-    catCounts[cat] = baseForCats.filter(function (l) { return l.category === cat; }).length;
+    catCounts[cat] = baseForCats.filter(function (l) { return listingInCategory(l, cat); }).length;
   });
   renderCategoryTabs(catCounts);
 
   // 단지별(아파트) · 구역별(재개발) 서브필터 칩: 목록에서 동적으로 생성
   if (hasSubfilter(state.category) && !noListings) {
     const baseForSub = listings.filter(function (l) {
-      return matchesTransaction(l) && matchesQuery(l) && matchesRegion(l) && l.category === state.category;
+      return matchesTransaction(l) && matchesQuery(l) && matchesRegion(l) && listingInCategory(l, state.category);
     });
     const groups = {};
     baseForSub.forEach(function (l) {
@@ -1210,7 +1534,7 @@ function renderListings() {
   });
   const txCounts = { "전체": baseForTx.length };
   TRANSACTIONS.forEach(function (tx) {
-    txCounts[tx] = baseForTx.filter(function (l) { return l.transaction === tx; }).length;
+    txCounts[tx] = baseForTx.filter(function (l) { return effectiveTransaction(l) === tx; }).length;
   });
   renderTransactionTabs(txCounts);
 
@@ -1264,7 +1588,7 @@ function renderListings() {
   // 전체 기준 카운트 (히어로 통계 · 카테고리 바로가기 · 전문분야 카드)
   const totalCounts = {};
   CATEGORIES.forEach(function (cat) {
-    totalCounts[cat] = listings.filter(function (l) { return l.category === cat; }).length;
+    totalCounts[cat] = listings.filter(function (l) { return listingInCategory(l, cat); }).length;
   });
   const statTotal = $("#stat-total");
   const statLabel = $("#stat-total-label");
@@ -1323,7 +1647,7 @@ function renderHeroFeatured() {
         (photos.length
           ? '<img class="card-photo" data-photo src="' + esc(photos[0]) + '" alt="' + esc(pick.title) + ' 사진" decoding="async" onerror="this.classList.add(\'is-broken\');this.closest(\'[data-media]\').classList.add(\'photo-fallback\')">'
           : "") +
-        '<span class="hero-card-flag">추천 매물</span>' +
+        '<span class="hero-card-flag">' + (pick.featured ? "추천 매물" : "등록 매물") + '</span>' +
         (pick.isSample ? '<span class="flag-sample">샘플</span>' : "") +
         (photos.length > 1 ? '<span class="photo-count" aria-label="사진 ' + photos.length + '장">' + ICONS.camera + "<span>" + photos.length + "</span></span>" : "") +
       "</div>" +
@@ -1375,6 +1699,7 @@ function modalMediaHTML(l, meta) {
   const photos = normalizePhotos(l.photos);
   const flags = '<div class="modal-media-flags">' +
       (l.featured ? '<span class="flag flag-featured">추천 매물</span>' : "") +
+      (l.status === "계약진행" ? '<span class="flag flag-ing">계약진행</span>' : "") +
       (l.status === "거래완료" ? '<span class="flag flag-done">거래완료</span>' : "") +
     "</div>" +
     (l.isSample ? '<span class="flag-sample">샘플</span>' : "") +
@@ -1445,15 +1770,32 @@ function stepGallery(delta) {
   return true;
 }
 
+/* 매물 상세 모달 하단: 공인중개사법 제18조의2·시행령 제17조의2 법정 중개사무소 정보 */
+function modalAgencyHTML() {
+  const c = SITE_CONFIG;
+  const tel = String(c.phone || "").replace(/\s+/g, "");
+  return '' +
+    '<section class="modal-agency" aria-label="법정 중개사무소 정보">' +
+      '<h3 class="modal-h3">법정 중개사무소 정보</h3>' +
+      '<dl class="modal-agency-list">' +
+        '<div><dt>명칭</dt><dd data-config="agencyName">' + esc(c.agencyName) + '</dd></div>' +
+        '<div><dt>소재지</dt><dd data-config="addressDetail">' + esc(c.addressDetail) + '</dd></div>' +
+        '<div><dt>연락처</dt><dd><a href="tel:' + esc(tel) + '" data-link="tel" data-config="phone">' + esc(c.phone) + '</a></dd></div>' +
+        '<div><dt>개설등록번호</dt><dd data-config="registrationNumber">' + esc(c.registrationNumber) + '</dd></div>' +
+        '<div><dt>대표 공인중개사</dt><dd data-config="representative">' + esc(c.representative) + '</dd></div>' +
+      '</dl>' +
+      '<p class="modal-agency-note">「공인중개사법」 제18조의2 및 같은 법 시행령 제17조의2에 따라 표시하는 중개사무소·개업공인중개사 정보입니다.</p>' +
+    '</section>';
+}
+
 function modalHTML(l) {
   const meta = CATEGORY_META[l.category];
   const price = priceParts(l);
-  const specs = [
-    { label: "카테고리", val: l.category },
-    { label: "거래 유형", val: l.transaction },
-    { label: "지역", val: l.location }
-  ].concat(specItems(l), detailSpecItems(l));
+  const specs = modalSpecItems(l);
   const mapLinks = listingMapLinks(l);
+  const pending = [l.loan, l.violation, l.maintenanceType, l.maintenanceDetail].some(function (v) {
+    return /확인필요|확인 필요/.test(String(v || ""));
+  });
 
   return '' +
     modalMediaHTML(l, meta) +
@@ -1490,11 +1832,13 @@ function modalHTML(l) {
         (l.isSample
           ? "※ 이 매물은 홈페이지 시안용 <strong>샘플 데이터</strong>이며 실제 매물이 아닙니다."
           : "※ 매물 정보는 소유자·시장 상황에 따라 변동될 수 있으니, 계약 전 등기사항증명서 등 권리관계와 실제 물건 상태를 반드시 확인하시기 바랍니다.") +
+        (pending ? "<br>※ ‘확인필요’로 표시된 항목은 사무소에서 확인 후 안내드립니다." : "") +
       "</div>" +
       '<div class="modal-actions">' +
         '<a class="btn btn-primary btn-lg" href="tel:031-965-4999" data-link="tel">전화 문의 <span data-config="phone">' + esc(SITE_CONFIG.phone) + "</span></a>" +
         '<button type="button" class="btn btn-outline btn-lg" id="modal-inquire">이 매물 문의 남기기</button>' +
       "</div>" +
+      modalAgencyHTML() +
     "</div>";
 }
 

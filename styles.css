@@ -455,6 +455,7 @@ svg:not(.art):not(.map-svg) {
 .flag { font-size: 11.5px; font-weight: 800; padding: 5px 9px; border-radius: 8px; letter-spacing: .01em; }
 .flag-featured { background: var(--gold); color: var(--gold-ink); box-shadow: 0 4px 10px rgba(0, 0, 0, .18); }
 .flag-done { background: var(--charcoal-700); color: #fff; }
+.flag-ing { background: var(--gold-dark); color: #fff; }
 .flag-sample {
   position: absolute; top: 12px; right: 12px; z-index: 2;
   font-size: 11px; font-weight: 700; letter-spacing: .02em; padding: 4px 8px; border-radius: 7px;
@@ -1170,3 +1171,15 @@ body.modal-open { overflow: hidden; }
   .reveal { opacity: 1 !important; transform: none !important; }
   body { background: #fff; }
 }
+
+/* ───────────── 법정 중개사무소 정보 박스 (매물 상세 모달 하단 · 공인중개사법 제18조의2) ───────────── */
+.modal-agency { margin: 20px 0 4px; padding: 15px 15px 13px; background: var(--charcoal-900); color: #F3F1EA; border-radius: 14px; }
+.modal-agency .modal-h3 { margin-bottom: 10px; font-size: 13.5px; color: var(--gold); letter-spacing: .01em; }
+.modal-agency-list { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 0; }
+.modal-agency-list > div { display: flex; align-items: baseline; gap: 10px; }
+.modal-agency-list dt { flex: 0 0 92px; font-size: 11.5px; font-weight: 700; color: rgba(255, 255, 255, .62); }
+.modal-agency-list dd { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.5; color: #fff; word-break: keep-all; overflow-wrap: anywhere; }
+.modal-agency-list dd a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
+.modal-agency-note { margin: 10px 0 0; padding-top: 9px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: 11px; line-height: 1.55; color: rgba(255, 255, 255, .55); }
+.modal-specs dd { overflow-wrap: anywhere; }
+.source-badge[data-state="local"] { background: var(--bg); border-color: var(--line-strong); color: var(--gray-700); }
