@@ -110,6 +110,7 @@ svg:not(.art):not(.map-svg) {
 .cat-oneroom   { --cat-1: #3B3128; --cat-2: #8A6F52; --cat-soft: #F3EDE4; --cat-ink: #5E4730; }
 .cat-officetel { --cat-1: #2A2D36; --cat-2: #5C6478; --cat-soft: #E9EBF0; --cat-ink: #3A4052; }
 .cat-rights    { --cat-1: #4A3A18; --cat-2: #C0963A; --cat-soft: #FBF1D8; --cat-ink: #7A5A12; }
+.cat-lhgh      { --cat-1: #43371F; --cat-2: #B18A38; --cat-soft: #F6EED8; --cat-ink: #6B5216; }
 
 /* ───────────── 버튼 ───────────── */
 .btn {
@@ -851,6 +852,8 @@ body.modal-open { overflow: hidden; }
 
 /* Leaflet 커스텀 가격·카테고리 핀 */
 .listing-pin { background: transparent !important; border: 0 !important; }
+.map-pin.pin-lhgh { background: #332A14; border-color: var(--gold); }
+.map-pin.pin-lhgh .map-pin-cat { color: var(--gold-light); }
 .map-pin {
   position: absolute; left: 0; top: 0; transform: translate(-50%, calc(-100% - 9px));
   display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; white-space: nowrap;
@@ -945,11 +948,11 @@ body.modal-open { overflow: hidden; }
 .map-actions { display: flex; gap: 8px; flex-wrap: wrap; padding: 14px 16px 0; }
 .map-actions .btn { flex: 1 1 130px; }
 
-/* ───────────── 카테고리 7개 대응 ───────────── */
-.quick-cats { grid-template-columns: repeat(7, minmax(0, 1fr)); }
-.quick-cat { padding: 10px 8px; gap: 8px; }
-.quick-icon { width: 36px; height: 36px; }
-.quick-text strong { font-size: 14px; letter-spacing: -.02em; }
+/* ───────────── 카테고리 8개 대응 (바로가기 4×2, 전문분야 4×2) ───────────── */
+.quick-cats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.quick-cat { padding: 10px 10px; gap: 10px; }
+.quick-icon { width: 38px; height: 38px; }
+.quick-text strong { font-size: 14.5px; letter-spacing: -.02em; white-space: nowrap; }
 .service-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 @media (min-width: 1121px) {
@@ -961,7 +964,7 @@ body.modal-open { overflow: hidden; }
 @media (max-width: 1120px) {
   .listing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .promise-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .quick-cats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .quick-cats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .header-call-num { display: none; }
 }
 

@@ -55,7 +55,7 @@ const SITE_CONFIG = {
 };
 
 /* ───────────────────────── 2. 공통 상수 ───────────────────────── */
-const CATEGORIES = ["아파트", "빌라", "재개발", "상가", "원룸", "오피스텔", "입주권·분양권"];
+const CATEGORIES = ["아파트", "빌라", "재개발", "상가", "원룸", "오피스텔", "입주권·분양권", "LH·GH 전세"];
 const TRANSACTIONS = ["매매", "전세", "월세"];
 const REGION_ALL = "전체 지역";
 const REGIONS = ["성사동", "주교동", "원당역세권"];
@@ -69,7 +69,8 @@ const ICONS = {
   "상가": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9 4.5 4h15L21 9M3 9h18M3 9v2a3 3 0 0 0 6 0V9M9 11a3 3 0 0 0 6 0V9M15 11a3 3 0 0 0 6 0V9"/><path d="M5 13v8h14v-8M10 21v-5h4v5"/></svg>',
   "원룸": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 3v18M15 12h.01M18 21v-1.5H6V21"/></svg>',
   "오피스텔": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12v17M3 21h18"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M9 16h2M13 16h2"/><path d="M12 4V2"/></svg>',
-  "입주권·분양권": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l7-4 7 4v12M2 21h20"/><path d="M9 21v-5h4v5"/><circle cx="17.5" cy="15" r="3.2"/><path d="M17.5 13.3V15l1.2.8"/></svg>'
+  "입주권·분양권": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l7-4 7 4v12M2 21h20"/><path d="M9 21v-5h4v5"/><circle cx="17.5" cy="15" r="3.2"/><path d="M17.5 13.3V15l1.2.8"/></svg>',
+  "LH·GH 전세": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M4 21V10l6-4 6 4v11"/><path d="M9 21v-4h3v4"/><circle cx="17.5" cy="14.5" r="3"/><path d="M19.8 16.8 22 19M20.6 18.4l1.6-1.6"/></svg>'
 };
 
 /* 카드 상단 일러스트 (외부 이미지 없이 SVG 로 그려 저작권·로딩 문제 없음) */
@@ -219,6 +220,22 @@ const CATEGORY_META = {
       '<rect x="134" y="76" width="20" height="10" rx="2" fill="rgba(229,184,75,.9)"/>' +
       '<circle cx="322" cy="106" r="13" fill="none" stroke="rgba(229,184,75,.85)" stroke-width="4"/>' +
       '<path d="M334 114l20 20M348 124l8-8" stroke="rgba(229,184,75,.8)" stroke-width="4" stroke-linecap="round"/>' +
+      '<rect x="0" y="172" width="400" height="8" fill="rgba(255,255,255,.16)"/>'
+    )
+  },
+  "LH·GH 전세": {
+    key: "lhgh",
+    blurb: "LH공사·GH공사 전세임대(청년·신혼부부·일반) 매물과 신청 조건을 안내합니다.",
+    art: artWrap(
+      '<circle cx="330" cy="42" r="24" fill="rgba(255,255,255,.14)"/>' +
+      '<rect x="140" y="88" width="118" height="86" rx="3" fill="rgba(255,255,255,.24)"/>' +
+      '<path d="M128 88 199 42 270 88Z" fill="rgba(255,255,255,.34)"/>' +
+      artWins(154, 102, 3, 2, 16, 14, 12, 14, .34) +
+      '<rect x="184" y="142" width="30" height="32" rx="2" fill="rgba(255,255,255,.42)"/>' +
+      '<rect x="64" y="112" width="52" height="62" rx="3" fill="rgba(255,255,255,.16)"/>' +
+      artWins(74, 122, 2, 2, 12, 11, 10, 12, .28) +
+      '<circle cx="306" cy="112" r="17" fill="none" stroke="rgba(229,184,75,.95)" stroke-width="6"/>' +
+      '<path d="M318 124l26 26M332 138l10-10M340 146l10-10" stroke="rgba(229,184,75,.9)" stroke-width="6" stroke-linecap="round"/>' +
       '<rect x="0" y="172" width="400" height="8" fill="rgba(255,255,255,.16)"/>'
     )
   }
@@ -1001,6 +1018,114 @@ const SAMPLE_LISTINGS = [
     "lat": 37.6552,
     "lng": 126.8407,
     "complexOrZone": "원당4구역"
+  },
+  {
+    "id": "WD-023",
+    "category": "LH·GH 전세",
+    "transaction": "전세",
+    "title": "성사동 LH 청년 전세임대 · 26㎡ 원룸형",
+    "price": 11500,
+    "deposit": 0,
+    "rent": 0,
+    "location": "성사동",
+    "area": 26.4,
+    "floor": "3층 / 5층",
+    "rooms": 1,
+    "baths": 1,
+    "tags": [
+      "LH공사",
+      "전세임대",
+      "청년",
+      "역세권"
+    ],
+    "description": "성사동 원당역 인근 LH공사 청년 전세임대(기존주택 전세임대) 샘플 매물입니다. 만 19~39세 청년을 대상으로 하며, 전세 보증금의 일부만 본인 부담하고 나머지는 LH공사가 지원하는 구조입니다. 신청 자격과 소득·자산 기준, 입주 가능 시기는 LH청약플러스 공고와 상담으로 확인하실 수 있습니다.",
+    "featured": false,
+    "status": "게시중",
+    "createdAt": "2026-12-22",
+    "photos": [
+      "images/lhgh-1.svg",
+      "images/lhgh-2.svg"
+    ],
+    "direction": "남향",
+    "maintenanceFee": "60,000원",
+    "parking": "주차 불가",
+    "moveInDate": "2027년 1월 입주 예정",
+    "mapUrl": "",
+    "lat": 37.6528,
+    "lng": 126.8425,
+    "complexOrZone": "LH공사 전세임대"
+  },
+  {
+    "id": "WD-024",
+    "category": "LH·GH 전세",
+    "transaction": "전세",
+    "title": "주교동 LH 신혼부부 전세임대 · 59㎡ 아파트",
+    "price": 18500,
+    "deposit": 0,
+    "rent": 0,
+    "location": "주교동",
+    "area": 59.2,
+    "floor": "9층 / 18층",
+    "rooms": 2,
+    "baths": 1,
+    "tags": [
+      "LH공사",
+      "전세임대",
+      "신혼부부",
+      "주차"
+    ],
+    "description": "주교동 원당역 도보권 아파트의 LH공사 신혼부부 전세임대 샘플 매물입니다. 혼인 7년 이내 신혼부부·예비신혼부부가 지원 대상이며, LH공사가 기존 주택의 전세 계약을 체결해 공급하는 방식입니다. 본인 부담 보증금과 거주 기간, 갱신 조건은 공고문과 상담으로 확인하실 수 있습니다.",
+    "featured": true,
+    "status": "게시중",
+    "createdAt": "2026-12-21",
+    "photos": [
+      "images/lhgh-2.svg",
+      "images/lhgh-1.svg"
+    ],
+    "direction": "남동향",
+    "maintenanceFee": "150,000원",
+    "parking": "세대당 1대",
+    "moveInDate": "2027년 2월 입주 예정",
+    "mapUrl": "",
+    "lat": 37.655,
+    "lng": 126.8404,
+    "complexOrZone": "LH공사 전세임대"
+  },
+  {
+    "id": "WD-025",
+    "category": "LH·GH 전세",
+    "transaction": "전세",
+    "title": "성사동 GH 일반 전세임대 · 44㎡ 빌라",
+    "price": 13500,
+    "deposit": 0,
+    "rent": 0,
+    "location": "성사동",
+    "area": 44.5,
+    "floor": "2층 / 4층",
+    "rooms": 2,
+    "baths": 1,
+    "tags": [
+      "GH공사",
+      "전세임대",
+      "일반",
+      "즉시입주"
+    ],
+    "description": "성사동 원당역 인근 빌라의 GH공사 일반 전세임대 샘플 매물입니다. GH공사가 임대인과 전세 계약을 체결한 뒤 저소득·취약계층 등에게 시중보다 낮은 보증금으로 공급하는 구조입니다. 신청 자격과 임대 조건, 입주 가능일은 GH공사 공고와 상담으로 확인하실 수 있습니다.",
+    "featured": false,
+    "status": "게시중",
+    "createdAt": "2026-12-19",
+    "photos": [
+      "images/lhgh-1.svg",
+      "images/lhgh-2.svg"
+    ],
+    "direction": "남서향",
+    "maintenanceFee": "70,000원",
+    "parking": "건물 내 1대",
+    "moveInDate": "즉시 입주",
+    "mapUrl": "",
+    "lat": 37.6517,
+    "lng": 126.8451,
+    "complexOrZone": "GH공사 전세임대"
   }
 ];
 
@@ -1091,8 +1216,8 @@ function detailSpecItems(l) {
   if (l.maintenanceFee) items.push({ label: "관리비", val: l.maintenanceFee });
   if (l.parking) items.push({ label: "주차", val: l.parking });
   if (l.moveInDate) items.push({ label: "입주가능일", val: l.moveInDate });
-  if (l.complexOrZone && (l.category === "아파트" || l.category === "재개발" || l.category === "입주권·분양권")) {
-    const label = l.category === "아파트" ? "단지명" : (l.category === "재개발" ? "구역" : "구역·단지");
+  if (l.complexOrZone && (l.category === "아파트" || l.category === "재개발" || l.category === "입주권·분양권" || l.category === "LH·GH 전세")) {
+    const label = l.category === "아파트" ? "단지명" : (l.category === "재개발" ? "구역" : (l.category === "LH·GH 전세" ? "임대유형" : "구역·단지"));
     items.push({ label: label, val: l.complexOrZone });
   }
   return items;
@@ -1202,7 +1327,7 @@ function buildStructuredData() {
     "@type": "RealEstateAgent",
     "@id": base + "/#agency",
     name: c.agencyName,
-    description: c.addressRegion + " " + c.addressLocality + " " + c.streetAddress + "·원당역 일대 아파트, 빌라, 재개발, 입주권·분양권, 상가, 원룸, 오피스텔 매매·전세·월세 중개 전문 " + c.agencyName + "입니다.",
+    description: c.addressRegion + " " + c.addressLocality + " " + c.streetAddress + "·원당역 일대 아파트, 빌라, 재개발, 입주권·분양권, 상가, 원룸, 오피스텔, LH공사·GH공사 전세임대 매매·전세·월세 중개 전문 " + c.agencyName + "입니다.",
     url: c.siteUrl,
     telephone: toIntlPhone(c.phone),
     image: base + "/images/og-image.jpg",
@@ -1234,12 +1359,12 @@ function buildStructuredData() {
     ],
     employee: { "@type": "Person", name: c.representative, jobTitle: "대표 공인중개사" },
     founder: { "@type": "Person", name: c.representative, jobTitle: "대표 공인중개사" },
-    knowsAbout: ["아파트 매매", "아파트 전세", "빌라 매매", "재개발 투자", "입주권·분양권", "상가 임대", "원룸 월세", "오피스텔 매매"],
+    knowsAbout: ["아파트 매매", "아파트 전세", "빌라 매매", "재개발 투자", "입주권·분양권", "상가 임대", "원룸 월세", "오피스텔 매매", "LH공사·GH공사 전세임대"],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "원당역 일대 부동산 매물",
       itemListElement: CATEGORIES.map(function (cat) {
-        return { "@type": "Offer", itemOffered: { "@type": "Service", name: cat + " 매매·전세·월세 중개" } };
+        return { "@type": "Offer", itemOffered: { "@type": "Service", name: (cat === "LH·GH 전세" ? "LH공사·GH공사 전세임대 중개" : cat + " 매매·전세·월세 중개") } };
       })
     }
   };
@@ -1252,14 +1377,15 @@ function buildStructuredData() {
 function syncSeo() {
   const c = SITE_CONFIG;
   const base = (c.siteUrl || "").replace(/\/+$/, "");
-  const title = "원당역 부동산 | 성사동·주교동 아파트·빌라·재개발·입주권·분양권·상가·원룸·오피스텔 매물 - " + c.agencyName;
-  const desc = c.addressRegion + " " + c.addressLocality + " " + c.streetAddress + "·원당역 일대 부동산. 아파트, 빌라, 재개발, 입주권·분양권, 상가, 원룸, 오피스텔 매매·전세·월세 매물을 한눈에 확인하고 공인중개사에게 바로 상담하세요. 원당역 도보 약 13분, " + c.agencyName + ".";
+  const title = "원당역 부동산 | 성사동·주교동 아파트·빌라·재개발·입주권·분양권·상가·원룸·오피스텔·LH·GH 전세 매물 - " + c.agencyName;
+  const desc = c.addressRegion + " " + c.addressLocality + " " + c.streetAddress + "·원당역 일대 부동산. 아파트, 빌라, 재개발, 입주권·분양권, 상가, 원룸, 오피스텔, LH공사·GH공사 전세임대 매물을 한눈에 확인하고 공인중개사에게 바로 상담하세요. 원당역 도보 약 13분, " + c.agencyName + ".";
 
   document.title = title;
   setMeta('meta[name="description"]', "content", desc);
   setMeta('meta[property="og:site_name"]', "content", c.agencyName);
   setMeta('meta[property="og:title"]', "content", "원당역 부동산 | 성사동·주교동 매물 전문 - " + c.agencyName);
-  setMeta('meta[property="og:description"]', "content", "아파트·빌라·재개발·상가·원룸·오피스텔까지. 성사동·주교동·원당역 일대 매매·전세·월세 매물을 한눈에 확인하고 공인중개사에게 바로 상담하세요.");
+  setMeta('meta[property="og:description"]', "content", "아파트·빌라·재개발·입주권·분양권·상가·원룸·오피스텔·LH·GH 전세까지. LH공사·GH공사 전세임대를 포함한 성사동·주교동·원당역 일대 매매·전세·월세 매물을 한눈에 확인하고 공인중개사에게 바로 상담하세요.");
+  setMeta('meta[name="twitter:description"]', "content", "성사동·주교동·원당역 일대 아파트·빌라·재개발·입주권·분양권·상가·원룸·오피스텔·LH·GH 전세 매물 검색 및 상담.");
   setMeta('meta[property="og:url"]', "content", c.siteUrl);
   setMeta('meta[property="og:image"]', "content", base + "/images/og-image.jpg");
   setMeta('meta[name="twitter:title"]', "content", "원당역 부동산 | 성사동·주교동 매물 전문");
@@ -1731,7 +1857,7 @@ function matchesComplex(l) {
 }
 
 function hasSubfilter(category) {
-  return category === "아파트" || category === "재개발" || category === "입주권·분양권";
+  return category === "아파트" || category === "재개발" || category === "입주권·분양권" || category === "LH·GH 전세";
 }
 
 function sortValue(l) {
@@ -1936,7 +2062,7 @@ function renderListings() {
       return b.count - a.count || a.label.localeCompare(b.label, "ko");
     });
     if (state.complex !== "전체" && !groups[state.complex]) state.complex = "전체";
-    renderSubfilterTabs(options, baseForSub.length, state.category === "아파트" ? "단지" : (state.category === "재개발" ? "구역" : "구역·단지"));
+    renderSubfilterTabs(options, baseForSub.length, state.category === "아파트" ? "단지" : (state.category === "재개발" ? "구역" : (state.category === "LH·GH 전세" ? "임대유형" : "구역·단지")));
   } else {
     renderSubfilterTabs(null);
   }
