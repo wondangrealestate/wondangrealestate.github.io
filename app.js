@@ -323,7 +323,7 @@ const REAL_LISTINGS = [
 const SAMPLE_LISTINGS = [];
 
 /* ───────────────────────── 4. 상태 변수 ───────────────────────── */
-const state = { category: "전체", transaction: "전체", region: REGION_ALL, complex: "전체", query: "", sort: "recommended", selectedId: null };
+const state = { category: "전체", transaction: "전체", region: REGION_ALL, complex: "전체", query: "", sort: "recommended", selectedId: null, showAll: false };
 let listings = [];            // 현재 사이트에 표시할 매물 목록
 let dataSource = "local";     // "local" | "sample" | "sheet" | "sheet-error" | "loading"
 let lastTrigger = null;       // 모달을 닫을 때 포커스 복원용
@@ -1537,6 +1537,11 @@ function renderSubfilterTabs(options, total, label) {
   }
 }
 
+function hasActiveFilter() {
+  return state.category !== "전체" || state.transaction !== "전체" || state.region !== REGION_ALL ||
+    state.complex !== "전체" || state.query.trim() !== "";
+}
+
 function renderListings() {
   const grid = $("#listing-grid");
   const emptyState = $("#empty-state");
@@ -1546,6 +1551,8 @@ function renderListings() {
   const sampleNotice = $("#sample-notice");
   if (!grid) return;
   const noListings = listings.length === 0;
+  const filtered = hasActiveFilter();
+  const showList = filtered || state.showAll || noListings;
 
   // 서브필터는 아파트·재개발·입주권·LH·GH 전세 카테고리에서만 활성
   if (!hasSubfilter(state.category)) state.complex = "전체";
@@ -1610,15 +1617,30 @@ function renderListings() {
   if (state.selectedId && !visible.some(function (l) { return l.id === state.selectedId; })) state.selectedId = null;
 
   grid.innerHTML = visible.map(cardHTML).join("");
-  grid.hidden = visible.length === 0;
-  if (emptyState) emptyState.hidden = visible.length !== 0;
+  grid.hidden = !showList || visible.length === 0;
+  if (emptyState) emptyState.hidden = !showList || visible.length !== 0;
   const emptyPrep = $("#empty-prep");
   const emptyFilter = $("#empty-filter");
-  if (emptyPrep) emptyPrep.hidden = !(visible.length === 0 && noListings);
-  if (emptyFilter) emptyFilter.hidden = !(visible.length === 0 && !noListings);
+  if (emptyPrep) emptyPrep.hidden = !(showList && visible.length === 0 && noListings);
+  if (emptyFilter) emptyFilter.hidden = !(showList && visible.length === 0 && !noListings);
 
-  const filtered = state.category !== "전체" || state.transaction !== "전체" || state.region !== REGION_ALL ||
-    state.complex !== "전체" || state.query.trim() !== "";
+  // 초기(검색 전)에는 매물 목록을 숨기고 필터·지도만 보여준다. 검색·필터 선택·"전체 매물 보기" 시 펼침.
+  const layout = $("#explorer-layout");
+  const wasCollapsed = layout ? layout.classList.contains("is-list-collapsed") : null;
+  const collapsedNow = !showList;
+  if (layout) layout.classList.toggle("is-list-collapsed", collapsedNow);
+  const gate = $("#list-gate");
+  if (gate) {
+    const gateExpanded = state.showAll && !filtered && !noListings;
+    gate.hidden = filtered || noListings;
+    gate.dataset.mode = gateExpanded ? "expanded" : "collapsed";
+    const gateText = $("#list-gate-text");
+    const gateBtn = $("#list-gate-btn");
+    if (gateText) gateText.textContent = gateExpanded
+      ? "전체 매물 " + listings.length + "건을 모두 표시하고 있습니다."
+      : "원하는 조건을 선택하거나 검색하면 매물 목록이 나타납니다.";
+    if (gateBtn) gateBtn.textContent = gateExpanded ? "목록 접기" : "전체 매물 " + listings.length + "건 보기";
+  }
   if (summary) {
     if (noListings) summary.innerHTML = "등록된 매물을 <strong>준비 중</strong>입니다";
     else summary.innerHTML = filtered
@@ -1630,6 +1652,14 @@ function renderListings() {
 
   // 지도 핀도 동일한 필터 결과로 동기화 (지도도 필터 결과에 맞춰 범위를 다시 잡음)
   renderListingMap(visible, { fit: true });
+  if (wasCollapsed !== null && wasCollapsed !== collapsedNow && leafletStatus === "ready" && listingMap) {
+    // 접힘(지도 1열) ↔ 펼침(지도+목록 2열) 전환 시 지도 크기가 바뀌므로 핀 묶음·범위를 다시 계산
+    requestAnimationFrame(function () {
+      if (!listingMap) return;
+      listingMap.invalidateSize();
+      updateLeafletMarkers(lastMapLocs, { fit: true });
+    });
+  }
   const mapHint = $("#map-hint-text");
   if (mapHint) {
     mapHint.textContent = noListings
@@ -1660,6 +1690,7 @@ function resetFilters() {
   state.complex = "전체";
   state.query = "";
   state.sort = "recommended";
+  state.showAll = false;
   const search = $("#search-input");
   if (search) search.value = "";
   const sortSel = $("#sort-select");
@@ -1673,6 +1704,7 @@ function applyCategoryShortcut(category) {
   state.region = REGION_ALL;
   state.complex = "전체";
   state.query = "";
+  state.showAll = false;
   const search = $("#search-input");
   if (search) search.value = "";
   renderListings();
@@ -2326,7 +2358,26 @@ function bindEvents() {
   if (sortSelect) {
     sortSelect.addEventListener("change", function () {
       state.sort = sortSelect.value;
+      // 정렬만 바꿨을 때 목록이 숨겨진 채로 남지 않도록 펼쳐 보여줍니다.
+      state.showAll = true;
       renderListings();
+    });
+  }
+
+  // 매물 목록 펼치기(전체 매물 보기) / 접기
+  const gateBtn = $("#list-gate-btn");
+  if (gateBtn) {
+    gateBtn.addEventListener("click", function () {
+      const gate = $("#list-gate");
+      const expanded = !!gate && gate.dataset.mode === "expanded";
+      state.showAll = !expanded;
+      renderListings();
+      if (expanded) {
+        requestAnimationFrame(function () {
+          const g = $("#list-gate");
+          if (g && !g.hidden) g.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      }
     });
   }
 

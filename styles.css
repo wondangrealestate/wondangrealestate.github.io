@@ -840,6 +840,27 @@ body.modal-open { overflow: hidden; }
 .explorer-layout .listing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 0; }
 .explorer-layout .empty-state { margin-top: 0; }
 
+/* 초기(검색 전) 상태: 지도만 크게 보여주고 매물 목록은 검색·버튼 클릭 시 펼침 */
+.explorer-layout.is-list-collapsed { grid-template-columns: minmax(0, 1fr); }
+.explorer-layout.is-list-collapsed .map-panel { position: static; }
+.list-gate {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px 18px; flex-wrap: wrap;
+  padding: 14px 18px; background: var(--bg); border: 1px solid var(--line); border-radius: 16px;
+}
+.list-gate-text { margin: 0; font-size: 14px; font-weight: 600; color: var(--gray-700); line-height: 1.55; word-break: keep-all; }
+.list-gate-btn { flex: 0 0 auto; }
+.list-gate[data-mode="expanded"] { background: var(--gold-soft); border-color: #EAD9AE; }
+.list-gate[data-mode="expanded"] .list-gate-text { color: var(--gold-dark); font-weight: 700; }
+.list-gate[data-mode="expanded"] .list-gate-btn { background: #fff; color: var(--charcoal-900); border-color: var(--line-strong); box-shadow: none; }
+.list-gate[data-mode="expanded"] .list-gate-btn:hover { background: var(--charcoal-100); border-color: var(--charcoal-900); }
+.explorer-layout .list-gate + .listing-grid,
+.explorer-layout .list-gate + .empty-state { margin-top: 16px; }
+@media (max-width: 720px) {
+  .list-gate { flex-direction: column; align-items: stretch; padding: 12px 14px; gap: 10px; }
+  .list-gate-text { font-size: 13.5px; text-align: center; }
+  .list-gate-btn { width: 100%; }
+}
+
 .map-panel {
   position: sticky; top: 92px; z-index: 1; overflow: hidden;
   background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow-sm);

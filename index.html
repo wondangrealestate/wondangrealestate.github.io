@@ -46,7 +46,7 @@
   <!-- 웹폰트: Pretendard (CDN) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="styles.css?v=20261222-1942">
+  <link rel="stylesheet" href="styles.css?v=20261223-0700">
 
   <!-- 구조화 데이터: RealEstateAgent (구글/네이버 검색 노출용) -->
   <script type="application/ld+json" id="structured-data">
@@ -338,7 +338,7 @@
         </div>
       </div>
 
-      <div class="explorer-layout" id="explorer-layout">
+      <div class="explorer-layout is-list-collapsed" id="explorer-layout">
         <aside class="map-panel" id="map-panel" aria-label="매물 지도">
           <div class="map-panel-head">
             <div class="map-panel-title">
@@ -363,6 +363,11 @@
         </aside>
 
         <div class="explorer-list">
+          <div class="list-gate" id="list-gate" data-mode="collapsed">
+            <p class="list-gate-text" id="list-gate-text">원하는 조건을 선택하거나 검색하면 매물 목록이 나타납니다.</p>
+            <button type="button" class="btn btn-primary btn-sm list-gate-btn" id="list-gate-btn">전체 매물 보기</button>
+          </div>
+
           <div class="listing-grid" id="listing-grid"></div>
 
           <div class="empty-state" id="empty-state" hidden>
@@ -880,7 +885,7 @@
 <!-- 토스트 알림 -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261222-1942"></script>
+<script src="app.js?v=20261223-0700"></script>
 
 <!-- PWA Service Worker 등록 (지원 브라우저에서만 안전하게 실행) -->
 <script>
