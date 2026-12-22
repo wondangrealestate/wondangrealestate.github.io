@@ -422,6 +422,8 @@ function specItems(l) {
   } else if (l.baths > 0) {
     items.push({ label: "구조", val: "욕실 " + l.baths });
   }
+  const premium = formatPremiumText(l.premium);
+  if (premium) items.push({ label: "권리금", val: premium });
   return items;
 }
 
@@ -474,7 +476,7 @@ function detailSpecItems(l) {
   add("사용승인일", prettyDateText(l.approvalDate));
   add("입주가능일", prettyDateText(l.moveInDate));
   add("난방방식", l.heating);
-  add("권리금", l.premium ? formatManwon(l.premium) : "");
+  add("권리금", formatPremiumText(l.premium));
   add("융자금", l.loan);
   add("위반건축물 여부", l.violation);
   add("옵션", l.options);
@@ -843,6 +845,19 @@ function formatLoanText(raw) {
   return s;
 }
 
+/* 권리금: "1000" → "1,000만원" (만원 단위), "권리금 협의"·"무권리" 같은 자유 표기는 그대로 유지 */
+function formatPremiumText(raw) {
+  if (typeof raw === "number") return raw > 0 ? formatManwon(raw) : "";
+  const s = String(raw == null ? "" : raw).trim();
+  if (!s) return "";
+  const plain = s.replace(/,/g, "");
+  if (/^\d+(\.\d+)?$/.test(plain)) {
+    const n = Number(plain);
+    return n > 0 ? formatManwon(n) : "";
+  }
+  return s;
+}
+
 function splitTags(raw) {
   return String(raw || "")
     .split(/[,/·|]/)
@@ -984,10 +999,35 @@ function listingMapQuery(l) {
   return (region + " " + listingShortTitle(l.title)).trim();
 }
 
+/* 지도 링크용 지역 라벨 — 동네 수준만 사용합니다. (상가 지번·정확한 건물명 금지) */
+function listingMapLabel(l) {
+  const loc = String(l.location || "").trim() || "원당역";
+  return /일대$/.test(loc) ? loc : loc + " 일대";
+}
+
+/* WGS84 위도·경도 → Web Mercator 좌표 (네이버 지도 좌표 URL용) */
+function toWebMercator(lat, lng) {
+  const x = Number(lng) * 20037508.34 / 180;
+  const y = Math.log(Math.tan((90 + Number(lat)) * Math.PI / 360)) / (Math.PI / 180) * 20037508.34 / 180;
+  return { x: x.toFixed(2), y: y.toFixed(2) };
+}
+
 function listingMapLinks(l) {
-  const q = listingMapQuery(l);
-  let naver = buildMapLink("", "naver", q);
-  let kakao = buildMapLink("", "kakao", q);
+  let naver, kakao, query = "", note = "";
+  if (isValidCoord(l.lat, l.lng)) {
+    // 매물의 대략 좌표(lat·lng)로 주변 지도를 엽니다. 링크에는 지역 라벨과 좌표만 들어갑니다.
+    const label = listingMapLabel(l);
+    const xy = toWebMercator(l.lat, l.lng);
+    const enc = encodeURIComponent(label);
+    naver = "https://map.naver.com/p/entry/address/" + xy.x + "," + xy.y + "," + enc + "?c=16.00,0,0,0,dh";
+    kakao = "https://map.kakao.com/link/map/" + enc + "," + l.lat + "," + l.lng;
+    note = "기준 위치: " + label + " (대략 좌표 기준)";
+  } else {
+    query = listingMapQuery(l);
+    naver = buildMapLink("", "naver", query);
+    kakao = buildMapLink("", "kakao", query);
+    note = "검색어: " + query;
+  }
   const custom = normalizeMapUrl(l.mapUrl);
   if (custom) {
     const isKakao = /kakaomap:/i.test(custom) || /(^https?:\/\/)?([\w-]+\.)*kakao(map)?\.(com|net)/i.test(custom);
@@ -995,8 +1035,9 @@ function listingMapLinks(l) {
     if (isKakao) kakao = custom;
     else if (isNaver) naver = custom;
     else { naver = custom; kakao = custom; }
+    note += " · 매물에 지정된 지도 링크";
   }
-  return { naver: naver, kakao: kakao, query: q };
+  return { naver: naver, kakao: kakao, query: query, note: note, label: listingMapLabel(l) };
 }
 
 function osmCenter() {
@@ -1092,7 +1133,7 @@ function mapSheetRow(raw) {
     price: price,
     deposit: deposit,
     rent: rent,
-    premium: parsePriceNumber(row.premium),
+    premium: formatLoanText(row.premium),
     loan: formatLoanText(row.loan),
     location: location,
     address: address,
@@ -1825,7 +1866,7 @@ function modalHTML(l) {
           '<a class="btn btn-map" href="' + esc(mapLinks.naver) + '" target="_blank" rel="noopener noreferrer"><span class="map-brand map-brand-naver" aria-hidden="true">N</span>네이버 지도에서 주변 보기</a>' +
           '<a class="btn btn-map" href="' + esc(mapLinks.kakao) + '" target="_blank" rel="noopener noreferrer"><span class="map-brand map-brand-kakao" aria-hidden="true">K</span>카카오맵 보기</a>' +
         "</div>" +
-        '<p class="modal-map-note">검색어: ' + esc(mapLinks.query) + (l.mapUrl ? " · 매물에 지정된 지도 링크" : "") + "</p>" +
+        '<p class="modal-map-note">' + esc(mapLinks.note) + "</p>" +
       "</div>" +
       (l.createdAt ? '<p class="modal-date">등록일 ' + esc(formatDate(l.createdAt)) + "</p>" : "") +
       '<div class="modal-note' + (l.isSample ? " is-sample" : "") + '">' +
