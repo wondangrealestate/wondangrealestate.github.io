@@ -4,7 +4,8 @@
    ▶ 1단계: 아래 SITE_CONFIG 값만 바꾸면 사무소 정보가 사이트 전체에 반영됩니다.
    ▶ 2단계: 구글 시트로 매물을 관리하려면 googleSheetCsvUrl 에 '웹에 게시된 CSV'
             주소를 붙여넣으면 됩니다. (자세한 방법: SHEETS_GUIDE.md)
-            주소가 비어 있으면 아래 SAMPLE_LISTINGS 샘플 매물이 표시됩니다.
+            주소가 비어 있으면 예시 매물 없이 "등록된 매물을 준비 중" 안내가 표시됩니다.
+            (예시 매물 데이터는 sample-listings.csv 를 구글 시트에 가져와 쓰세요.)
    ========================================================================== */
 
 /* ───────────────────────── 1. 사무소 정보 설정 ───────────────────────── */
@@ -242,892 +243,11 @@ const CATEGORY_META = {
 };
 
 /* ───────────────────────── 3. 샘플 매물 데이터 ─────────────────────────
-   ※ 아래 데이터는 홈페이지 시안용 가상 샘플입니다. 실제 매물 정보가 아닙니다.
-      구글 시트를 연결하면(googleSheetCsvUrl) 이 데이터 대신 시트의 매물이 표시됩니다. */
-const SAMPLE_LISTINGS = [
-  {
-    "id": "WD-001",
-    "category": "아파트",
-    "transaction": "매매",
-    "title": "원당역 롯데캐슬 84㎡ · 남향 로얄동",
-    "price": 78500,
-    "deposit": 0,
-    "rent": 0,
-    "location": "성사동",
-    "area": 84.97,
-    "floor": "12층 / 24층",
-    "rooms": 3,
-    "baths": 2,
-    "tags": [
-      "남향",
-      "역세권",
-      "주차",
-      "올수리"
-    ],
-    "description": "원당역에서 도보 4분 거리의 대단지 아파트입니다. 남향 로얄동으로 채광과 통풍이 좋고, 올수리된 상태여서 즉시 입주가 가능합니다. 단지 내 주차장과 어린이집, 초등학교 통학 여건이 양호합니다. 실거래 조건과 입주 시기는 상담 시 자세히 안내해 드립니다.",
-    "featured": true,
-    "status": "게시중",
-    "createdAt": "2026-12-18",
-    "photos": [
-      "images/apt-1.svg",
-      "images/apt-2.svg",
-      "images/apt-3.svg"
-    ],
-    "direction": "남향",
-    "maintenanceFee": "180,000원",
-    "parking": "세대당 1.2대",
-    "moveInDate": "즉시 입주",
-    "mapUrl": "",
-    "lat": 37.6521,
-    "lng": 126.8442,
-    "complexOrZone": "롯데캐슬"
-  },
-  {
-    "id": "WD-002",
-    "category": "아파트",
-    "transaction": "전세",
-    "title": "원당역 센트럴푸르지오 59㎡ · 신축 첫 입주",
-    "price": 38000,
-    "deposit": 0,
-    "rent": 0,
-    "location": "주교동",
-    "area": 59.12,
-    "floor": "7층 / 20층",
-    "rooms": 2,
-    "baths": 1,
-    "tags": [
-      "신축",
-      "즉시입주",
-      "역세권",
-      "엘리베이터"
-    ],
-    "description": "신축 단지 첫 입주 세대입니다. 원당역과 가까워 출퇴근이 편리하고, 59㎡ 실사용률이 좋은 판상형 구조입니다. 전세 자금 대출 가능 여부와 잔금 일정은 상담을 통해 확인해 드립니다.",
-    "featured": false,
-    "status": "게시중",
-    "createdAt": "2026-12-16",
-    "photos": [
-      "images/apt-2.svg",
-      "images/apt-1.svg"
-    ],
-    "direction": "남동향",
-    "maintenanceFee": "160,000원",
-    "parking": "세대당 1.1대",
-    "moveInDate": "즉시 입주",
-    "mapUrl": "",
-    "lat": 37.6546,
-    "lng": 126.8408,
-    "complexOrZone": "센트럴푸르지오"
-  },
-  {
-    "id": "WD-003",
-    "category": "아파트",
-    "transaction": "월세",
-    "title": "성사동 현대아파트 66㎡ · 주차 가능",
-    "price": 0,
-    "deposit": 2000,
-    "rent": 95,
-    "location": "성사동",
-    "area": 66.3,
-    "floor": "3층 / 15층",
-    "rooms": 2,
-    "baths": 1,
-    "tags": [
-      "주차",
-      "학군",
-      "즉시입주"
-    ],
-    "description": "성사동 중심부 아파트 월세 매물입니다. 기본 옵션이 갖춰져 있어 바로 입주 가능하며, 단지 내 주차가 가능합니다. 인근 초·중학교가 가까워 가족 단위 거주에도 적합합니다.",
-    "featured": false,
-    "status": "게시중",
-    "createdAt": "2026-12-11",
-    "photos": [
-      "images/apt-3.svg",
-      "images/apt-1.svg"
-    ],
-    "direction": "남서향",
-    "maintenanceFee": "150,000원",
-    "parking": "세대당 1대",
-    "moveInDate": "즉시 입주",
-    "mapUrl": "",
-    "lat": 37.6508,
-    "lng": 126.8462,
-    "complexOrZone": "현대아파트"
-  },
-  {
-    "id": "WD-004",
-    "category": "아파트",
-    "transaction": "매매",
-    "title": "원당역 한화포레나 74㎡ · 리모델링 세대",
-    "price": 64000,
-    "deposit": 0,
-    "rent": 0,
-    "location": "주교동",
-    "area": 74.4,
-    "floor": "15층 / 22층",
-    "rooms": 3,
-    "baths": 2,
-    "tags": [
-      "리모델링",
-      "남향",
-      "주차"
-    ],
-    "description": "주교동 원당역 인근 아파트로, 최근 전면 리모델링을 마친 깔끔한 세대입니다. 고층 남향이라 전망과 채광이 좋습니다. 등기 권리관계와 관리비 내역은 상담 시 확인해 드립니다.",
-    "featured": false,
-    "status": "게시중",
-    "createdAt": "2026-12-08",
-    "photos": [
-      "images/apt-1.svg",
-      "images/apt-3.svg",
-      "images/apt-2.svg"
-    ],
-    "direction": "남향",
-    "maintenanceFee": "170,000원",
-    "parking": "세대당 1.2대",
-    "moveInDate": "2027년 1월 입주",
-    "mapUrl": "",
-    "lat": 37.6549,
-    "lng": 126.8418,
-    "complexOrZone": "한화포레나"
-  },
-  {
-    "id": "WD-005",
-    "category": "빌라",
-    "transaction": "매매",
-    "title": "성사동 신축 빌라 3층 세대",
-    "price": 32000,
-    "deposit": 0,
-    "rent": 0,
-    "location": "성사동",
-    "area": 64.2,
-    "floor": "3층 / 4층",
-    "rooms": 3,
-    "baths": 2,
-    "tags": [
-      "신축",
-      "엘리베이터",
-      "주차",
-      "남향"
-    ],
-    "description": "성사동에 새로 지어진 신축 빌라입니다. 엘리베이터와 전용 주차 공간이 있고, 남향으로 설계되어 채광이 좋습니다. 3룸 구조로 실사용 면적이 넓어 신혼부부나 소가족에게 적합합니다.",
-    "featured": false,
-    "status": "게시중",
-    "createdAt": "2026-12-17",
-    "photos": [
-      "images/villa-1.svg",
-      "images/villa-2.svg"
-    ],
-    "direction": "남향",
-    "maintenanceFee": "90,000원",
-    "parking": "전용 1대",
-    "moveInDate": "즉시 입주",
-    "mapUrl": "",
-    "lat": 37.6515,
-    "lng": 126.845,
-    "complexOrZone": ""
-  },
-  {
-    "id": "WD-006",
-    "category": "빌라",
-    "transaction": "전세",
-    "title": "주교동 듀플렉스 빌라 · 반려동물 가능",
-    "price": 22000,
-    "deposit": 0,
-    "rent": 0,
-    "location": "주교동",
-    "area": 52.8,
-    "floor": "2층 / 4층",
-    "rooms": 2,
-    "baths": 1,
-    "tags": [
-      "반려동물",
-      "풀옵션",
-      "즉시입주"
-    ],
-    "description": "복층 구조의 듀플렉스 빌라 전세 매물입니다. 에어컨, 세탁기, 냉장고 등 기본 가전이 갖춰져 있어 바로 입주할 수 있습니다. 반려동물 거주가 가능한 세대입니다.",
-    "featured": false,
-    "status": "게시중",
-    "createdAt": "2026-12-05",
-    "photos": [
-      "images/villa-2.svg",
-      "images/villa-1.svg"
-    ],
-    "direction": "동향",
-    "maintenanceFee": "70,000원",
-    "parking": "건물 내 1대",
-    "moveInDate": "즉시 입주",
-    "mapUrl": "",
-    "lat": 37.6558,
-    "lng": 126.8392,
-    "complexOrZone": ""
-  },
-  {
-    "id": "WD-007",
-    "category": "빌라",
-    "transaction": "월세",
-    "title": "원당역 도보 5분 빌라 투룸",
-    "price": 0,
-    "deposit": 1000,
-    "rent": 60,
-    "location": "성사동",
-    "area": 44.5,
-    "floor": "3층 / 5층",
-    "rooms": 2,
-    "baths": 1,
-    "tags": [
-      "즉시입주",
-      "엘리베이터",
-      "주차"
-    ],
-    "description": "원당역 도보 5분 거리의 빌라 투룸 월세 매물입니다. 엘리베이터와 주차 공간이 있으며, 주방과 욕실 상태가 깔끔합니다. 즉시 입주 가능합니다.",
-    "featured": false,
-    "status": "게시중",
-    "createdAt": "2026-12-12",
-    "photos": [],
-    "direction": "남동향",
-    "maintenanceFee": "60,000원",
-    "parking": "전용 1대",
-    "moveInDate": "즉시 입주",
-    "mapUrl": "",
-    "lat": 37.6525,
-    "lng": 126.8434,
-    "complexOrZone": ""
-  },
-  {
-    "id": "WD-008",
-    "category": "재개발",
-    "transaction": "매매",
-    "title": "성사동 재개발 구역 대지 45평",
-    "price": 115000,
-    "deposit": 0,
-    "rent": 0,
-    "location": "성사동",
-    "area": 148.8,
-    "floor": "대지 · 도로 접면",
-    "rooms": 0,
-    "baths": 0,
-    "tags": [
-      "재개발구역",
-      "도로접면",
-      "토지",
-      "투자상담"
-    ],
-    "description": "성사동 재개발 구역 내 대지 45평 매물입니다. 8m 도로에 접한 사각형 토지로, 추후 보상 및 개발 계획은 관할 조합과 고양시 자료를 함께 확인해 드립니다. 재개발 투자 상담은 사전 예약 후 방문 상담을 권장합니다.",
-    "featured": true,
-    "status": "게시중",
-    "createdAt": "2026-12-19",
-    "photos": [
-      "images/redev-2.svg"
-    ],
-    "direction": "남측 도로 접면",
-    "maintenanceFee": "",
-    "parking": "해당 없음",
-    "moveInDate": "계약 후 협의",
-    "mapUrl": "",
-    "lat": 37.6501,
-    "lng": 126.8468,
-    "complexOrZone": "원당1구역"
-  },
-  {
-    "id": "WD-009",
-    "category": "재개발",
-    "transaction": "매매",
-    "title": "주교동 재정비촉진구역 빌라 지분 28평",
-    "price": 58000,
-    "deposit": 0,
-    "rent": 0,
-    "location": "주교동",
-    "area": 92.6,
-    "floor": "지분 매매 · 2층",
-    "rooms": 3,
-    "baths": 1,
-    "tags": [
-      "재정비촉진구역",
-      "감정평가 완료",
-      "지분"
-    ],
-    "description": "주교동 재정비촉진구역 내 빌라 지분 매매입니다. 감정평가가 완료된 물건으로, 권리가액과 분담금 예상액을 상담 시 함께 안내해 드립니다. 조합원 지위 및 계약 조건은 서류로 확인하실 수 있습니다.",
-    "featured": false,
-    "status": "게시중",
-    "createdAt": "2026-12-09",
-    "photos": [
-      "images/redev-1.svg",
-      "images/redev-2.svg"
-    ],
-    "direction": "남향",
-    "maintenanceFee": "50,000원",
-    "parking": "현장 협의",
-    "moveInDate": "협의 가능",
-    "mapUrl": "",
-    "lat": 37.6562,
-    "lng": 126.8384,
-    "complexOrZone": "원당2구역"
-  },
-  {
-    "id": "WD-010",
-    "category": "재개발",
-    "transaction": "매매",
-    "title": "주교동 원당지구 단독주택 (대지 33평)",
-    "price": 92000,
-    "deposit": 0,
-    "rent": 0,
-    "location": "주교동",
-    "area": 109.1,
-    "floor": "단독 · 지상 2층",
-    "rooms": 4,
-    "baths": 2,
-    "tags": [
-      "재개발구역",
-      "단독주택",
-      "주차 2대"
-    ],
-    "description": "주교동 원당지구 내 단독주택 매물입니다. 대지 33평에 지상 2층 건물이 있으며, 주차 2대가 가능합니다. 현재 거주 중으로 방문 상담 예약 후 임장이 가능합니다.",
-    "featured": false,
-    "status": "게시중",
-    "createdAt": "2026-11-28",
-    "photos": [
-      "images/redev-1.svg",
-      "images/redev-2.svg"
-    ],
-    "direction": "남향",
-    "maintenanceFee": "",
-    "parking": "주차 2대",
-    "moveInDate": "거주 중 · 협의 후 입주",
-    "mapUrl": "",
-    "lat": 37.6552,
-    "lng": 126.8402,
-    "complexOrZone": "원당4구역"
-  },
-  {
-    "id": "WD-011",
-    "category": "상가",
-    "transaction": "매매",
-    "title": "원당역 로데오거리 1층 상가 · 월세 수익형",
-    "price": 85000,
-    "deposit": 0,
-    "rent": 0,
-    "location": "성사동",
-    "area": 66.1,
-    "floor": "지상 1층",
-    "rooms": 0,
-    "baths": 1,
-    "tags": [
-      "1층",
-      "로데오거리",
-      "임대수익",
-      "수익형"
-    ],
-    "description": "원당역 로데오거리 1층 상가 매매입니다. 현재 임대 중인 수익형 물건으로, 보증금 3,000만원 / 월세 250만원 조건의 임대차가 유지되고 있습니다. 상권 분석 자료와 임대차 계약서는 상담 시 확인해 드립니다.",
-    "featured": true,
-    "status": "게시중",
-    "createdAt": "2026-12-15",
-    "photos": [
-      "images/store-1.svg",
-      "images/store-2.svg"
-    ],
-    "direction": "남향 (로데오거리 방면)",
-    "maintenanceFee": "250,000원",
-    "parking": "인근 공영주차장",
-    "moveInDate": "임대차 승계 · 협의",
-    "mapUrl": "",
-    "lat": 37.6529,
-    "lng": 126.844,
-    "complexOrZone": ""
-  },
-  {
-    "id": "WD-012",
-    "category": "상가",
-    "transaction": "월세",
-    "title": "원당역 1번 출구 앞 코너 상가",
-    "price": 0,
-    "deposit": 3000,
-    "rent": 220,
-    "location": "주교동",
-    "area": 49.6,
-    "floor": "지상 1층",
-    "rooms": 0,
-    "baths": 1,
-    "tags": [
-      "코너",
-      "1층",
-      "역세권",
-      "유동인구"
-    ],
-    "description": "원당역 1번 출구 인근 코너 자리 1층 상가 월세 매물입니다. 양면이 도로에 접해 가시성이 좋으며, 유동인구가 많은 상권입니다. 업종 제한 및 시설 상태는 현장 확인을 권장드립니다.",
-    "featured": false,
-    "status": "게시중",
-    "createdAt": "2026-12-13",
-    "photos": [
-      "images/store-1.svg",
-      "images/store-2.svg"
-    ],
-    "direction": "코너 · 양면 개방",
-    "maintenanceFee": "220,000원",
-    "parking": "주차 불가",
-    "moveInDate": "즉시 입주",
-    "mapUrl": "",
-    "lat": 37.6536,
-    "lng": 126.8436,
-    "complexOrZone": ""
-  },
-  {
-    "id": "WD-013",
-    "category": "상가",
-    "transaction": "전세",
-    "title": "성사동 학원가 2층 상가 · 사무실",
-    "price": 15000,
-    "deposit": 0,
-    "rent": 0,
-    "location": "성사동",
-    "area": 82.6,
-    "floor": "지상 2층",
-    "rooms": 0,
-    "baths": 2,
-    "tags": [
-      "2층",
-      "주차 2대",
-      "학원가",
-      "사무실"
-    ],
-    "description": "성사동 학원가 인근 2층 상가·사무실 전세 매물입니다. 건물 내 주차 2대가 가능하고, 학원·스터디카페·사무실 등으로 활용하기 좋은 구조입니다. 층별 면적과 관리비는 상담 시 안내해 드립니다.",
-    "featured": false,
-    "status": "게시중",
-    "createdAt": "2026-12-02",
-    "photos": [
-      "images/store-2.svg"
-    ],
-    "direction": "남동향",
-    "maintenanceFee": "300,000원",
-    "parking": "건물 내 2대",
-    "moveInDate": "즉시 입주",
-    "mapUrl": "",
-    "lat": 37.6519,
-    "lng": 126.8458,
-    "complexOrZone": ""
-  },
-  {
-    "id": "WD-014",
-    "category": "원룸",
-    "transaction": "월세",
-    "title": "원당역 도보 3분 신축 원룸 · 풀옵션",
-    "price": 0,
-    "deposit": 500,
-    "rent": 55,
-    "location": "성사동",
-    "area": 23.1,
-    "floor": "4층 / 6층",
-    "rooms": 1,
-    "baths": 1,
-    "tags": [
-      "신축",
-      "풀옵션",
-      "엘리베이터",
-      "CCTV"
-    ],
-    "description": "원당역 도보 3분 거리의 신축 원룸입니다. 에어컨, 세탁기, 냉장고, 인덕션 등 풀옵션으로 구성되어 있으며, 엘리베이터와 CCTV가 설치되어 있습니다. 관리비는 별도 안내해 드립니다.",
-    "featured": true,
-    "status": "게시중",
-    "createdAt": "2026-12-20",
-    "photos": [
-      "images/oneroom-1.svg",
-      "images/oneroom-2.svg"
-    ],
-    "direction": "남향",
-    "maintenanceFee": "70,000원",
-    "parking": "주차 불가",
-    "moveInDate": "즉시 입주",
-    "mapUrl": "",
-    "lat": 37.6527,
-    "lng": 126.8437,
-    "complexOrZone": ""
-  },
-  {
-    "id": "WD-015",
-    "category": "원룸",
-    "transaction": "월세",
-    "title": "주교동 대학가 원룸 · 보증금 300",
-    "price": 0,
-    "deposit": 300,
-    "rent": 48,
-    "location": "주교동",
-    "area": 19.8,
-    "floor": "2층 / 5층",
-    "rooms": 1,
-    "baths": 1,
-    "tags": [
-      "즉시입주",
-      "관리비 저렴",
-      "역세권"
-    ],
-    "description": "주교동 대학가 인근 원룸 월세 매물입니다. 보증금 부담이 적고 관리비가 저렴해 1인 가구에 적합합니다. 즉시 입주가 가능합니다.",
-    "featured": false,
-    "status": "게시중",
-    "createdAt": "2026-12-10",
-    "photos": [],
-    "direction": "동향",
-    "maintenanceFee": "50,000원",
-    "parking": "주차 불가",
-    "moveInDate": "즉시 입주",
-    "mapUrl": "",
-    "lat": 37.655,
-    "lng": 126.8398,
-    "complexOrZone": ""
-  },
-  {
-    "id": "WD-016",
-    "category": "원룸",
-    "transaction": "전세",
-    "title": "원당역 도보 6분 투룸 전세",
-    "price": 11000,
-    "deposit": 0,
-    "rent": 0,
-    "location": "성사동",
-    "area": 31.4,
-    "floor": "3층 / 5층",
-    "rooms": 1,
-    "baths": 1,
-    "tags": [
-      "전세",
-      "엘리베이터",
-      "주차"
-    ],
-    "description": "원당역 도보 6분 거리의 깔끔한 투룸 전세 매물입니다. 엘리베이터와 주차 공간이 있으며, 채광이 좋습니다. 전세 보증금 반환 안전성 확인을 위해 등기부등본 확인을 함께 도와드립니다.",
-    "featured": false,
-    "status": "게시중",
-    "createdAt": "2026-12-01",
-    "photos": [
-      "images/oneroom-2.svg",
-      "images/oneroom-1.svg"
-    ],
-    "direction": "남서향",
-    "maintenanceFee": "60,000원",
-    "parking": "건물 내 1대",
-    "moveInDate": "즉시 입주",
-    "mapUrl": "",
-    "lat": 37.6512,
-    "lng": 126.8446,
-    "complexOrZone": ""
-  },
-  {
-    "id": "WD-017",
-    "category": "오피스텔",
-    "transaction": "매매",
-    "title": "원당역 프리미엄 오피스텔 47㎡ · 임대 중",
-    "price": 29000,
-    "deposit": 0,
-    "rent": 0,
-    "location": "주교동",
-    "area": 47.3,
-    "floor": "11층 / 18층",
-    "rooms": 1,
-    "baths": 1,
-    "tags": [
-      "수익형",
-      "임대중",
-      "역세권",
-      "주차"
-    ],
-    "description": "원당역 인근 오피스텔 매매 물건입니다. 현재 보증금 1,000만원 / 월세 90만원 조건으로 임대 중인 수익형 매물입니다. 임대차 승계 여부와 관리비·공실률 자료는 상담 시 확인해 드립니다.",
-    "featured": false,
-    "status": "게시중",
-    "createdAt": "2026-12-14",
-    "photos": [
-      "images/officetel-1.svg",
-      "images/officetel-2.svg"
-    ],
-    "direction": "남향",
-    "maintenanceFee": "110,000원",
-    "parking": "세대당 1대",
-    "moveInDate": "임대차 승계 · 협의",
-    "mapUrl": "",
-    "lat": 37.6539,
-    "lng": 126.8422,
-    "complexOrZone": ""
-  },
-  {
-    "id": "WD-018",
-    "category": "오피스텔",
-    "transaction": "월세",
-    "title": "원당역 오피스텔 풀옵션 · 주차 포함",
-    "price": 0,
-    "deposit": 1000,
-    "rent": 70,
-    "location": "성사동",
-    "area": 29.4,
-    "floor": "9층 / 15층",
-    "rooms": 1,
-    "baths": 1,
-    "tags": [
-      "풀옵션",
-      "주차",
-      "보안",
-      "신축"
-    ],
-    "description": "원당역 인근 신축 오피스텔 월세 매물입니다. 풀옵션에 주차 1대가 포함되어 있으며, 건물 보안과 관리가 잘 되어 있습니다. 즉시 입주가 가능합니다.",
-    "featured": false,
-    "status": "게시중",
-    "createdAt": "2026-12-07",
-    "photos": [
-      "images/officetel-2.svg",
-      "images/officetel-1.svg"
-    ],
-    "direction": "남동향",
-    "maintenanceFee": "100,000원",
-    "parking": "주차 1대 포함",
-    "moveInDate": "즉시 입주",
-    "mapUrl": "",
-    "lat": 37.6524,
-    "lng": 126.8429,
-    "complexOrZone": ""
-  },
-  {
-    "id": "WD-019",
-    "category": "오피스텔",
-    "transaction": "전세",
-    "title": "원당역 신축 오피스텔 전세",
-    "price": 18000,
-    "deposit": 0,
-    "rent": 0,
-    "location": "주교동",
-    "area": 33.2,
-    "floor": "6층 / 18층",
-    "rooms": 1,
-    "baths": 1,
-    "tags": [
-      "신축",
-      "즉시입주",
-      "역세권"
-    ],
-    "description": "원당역 도보 5분 거리의 신축 오피스텔 전세 매물입니다. 기본 옵션이 갖춰져 있고 즉시 입주가 가능합니다. 전세 보증 관련 서류 확인을 도와드립니다.",
-    "featured": false,
-    "status": "게시중",
-    "createdAt": "2026-12-04",
-    "photos": [],
-    "direction": "서향",
-    "maintenanceFee": "95,000원",
-    "parking": "세대당 1대",
-    "moveInDate": "즉시 입주",
-    "mapUrl": "",
-    "lat": 37.6544,
-    "lng": 126.8414,
-    "complexOrZone": ""
-  },
-  {
-    "id": "WD-020",
-    "category": "입주권·분양권",
-    "transaction": "매매",
-    "title": "성사동 원당1구역 입주권 · 84㎡ 예정",
-    "price": 68000,
-    "deposit": 0,
-    "rent": 0,
-    "location": "성사동",
-    "area": 84.2,
-    "floor": "예정층 · 고층",
-    "rooms": 3,
-    "baths": 2,
-    "tags": [
-      "입주권",
-      "재개발",
-      "역세권",
-      "남향"
-    ],
-    "description": "성사동 원당1구역 재개발 구역의 아파트 입주권 매물입니다. 84㎡ 예정 세대로 남향 동·호수를 선호하시는 분께 적합합니다. 권리가액과 추가 분담금 예상액, 조합원 지위 승계 조건은 상담 시 서류와 함께 안내해 드립니다.",
-    "featured": false,
-    "status": "게시중",
-    "createdAt": "2026-12-21",
-    "photos": [
-      "images/rights-1.svg",
-      "images/rights-2.svg"
-    ],
-    "direction": "남향",
-    "maintenanceFee": "",
-    "parking": "세대당 1대 (예정)",
-    "moveInDate": "2028년 6월 예정",
-    "mapUrl": "",
-    "lat": 37.6505,
-    "lng": 126.8464,
-    "complexOrZone": "원당1구역"
-  },
-  {
-    "id": "WD-021",
-    "category": "입주권·분양권",
-    "transaction": "매매",
-    "title": "주교동 원당2구역 입주권 · 59㎡ 예정",
-    "price": 49500,
-    "deposit": 0,
-    "rent": 0,
-    "location": "주교동",
-    "area": 59.1,
-    "floor": "예정층 · 중층",
-    "rooms": 2,
-    "baths": 1,
-    "tags": [
-      "입주권",
-      "재개발",
-      "역세권",
-      "신축"
-    ],
-    "description": "주교동 원당2구역 재개발 구역의 59㎡ 예정 입주권 매물입니다. 원당역 도보권으로 출퇴근이 편리하며, 신축 단지 입주를 목표로 하시는 실수요자께 추천드립니다. 분담금 및 입주 예정 시기는 상담 시 확인해 드립니다.",
-    "featured": true,
-    "status": "게시중",
-    "createdAt": "2026-12-21",
-    "photos": [
-      "images/rights-1.svg",
-      "images/rights-2.svg"
-    ],
-    "direction": "남동향",
-    "maintenanceFee": "",
-    "parking": "세대당 1대 (예정)",
-    "moveInDate": "2027년 12월 예정",
-    "mapUrl": "",
-    "lat": 37.6559,
-    "lng": 126.839,
-    "complexOrZone": "원당2구역"
-  },
-  {
-    "id": "WD-022",
-    "category": "입주권·분양권",
-    "transaction": "매매",
-    "title": "주교동 원당4구역 신축 분양권 74㎡ · 2027년 입주",
-    "price": 58500,
-    "deposit": 0,
-    "rent": 0,
-    "location": "주교동",
-    "area": 74.4,
-    "floor": "예정층 · 로얄층",
-    "rooms": 3,
-    "baths": 2,
-    "tags": [
-      "분양권",
-      "신축",
-      "역세권",
-      "남향"
-    ],
-    "description": "주교동 원당4구역 신축 단지의 74㎡ 분양권 매물입니다. 2027년 입주 예정으로 계약금·중도금 납부 일정과 프리미엄 조건을 상담 시 안내해 드립니다. 전매 가능 여부와 권리관계는 등기·분양 계약서로 확인하실 수 있습니다.",
-    "featured": false,
-    "status": "게시중",
-    "createdAt": "2026-12-20",
-    "photos": [
-      "images/rights-2.svg",
-      "images/rights-1.svg"
-    ],
-    "direction": "남향",
-    "maintenanceFee": "",
-    "parking": "세대당 1.2대 (예정)",
-    "moveInDate": "2027년 9월 예정",
-    "mapUrl": "",
-    "lat": 37.6552,
-    "lng": 126.8407,
-    "complexOrZone": "원당4구역"
-  },
-  {
-    "id": "WD-023",
-    "category": "LH·GH 전세",
-    "transaction": "전세",
-    "title": "성사동 LH 청년 전세임대 · 26㎡ 원룸형",
-    "price": 11500,
-    "deposit": 0,
-    "rent": 0,
-    "location": "성사동",
-    "area": 26.4,
-    "floor": "3층 / 5층",
-    "rooms": 1,
-    "baths": 1,
-    "tags": [
-      "LH공사",
-      "전세임대",
-      "청년",
-      "역세권"
-    ],
-    "description": "성사동 원당역 인근 LH공사 청년 전세임대(기존주택 전세임대) 샘플 매물입니다. 만 19~39세 청년을 대상으로 하며, 전세 보증금의 일부만 본인 부담하고 나머지는 LH공사가 지원하는 구조입니다. 신청 자격과 소득·자산 기준, 입주 가능 시기는 LH청약플러스 공고와 상담으로 확인하실 수 있습니다.",
-    "featured": false,
-    "status": "게시중",
-    "createdAt": "2026-12-22",
-    "photos": [
-      "images/lhgh-1.svg",
-      "images/lhgh-2.svg"
-    ],
-    "direction": "남향",
-    "maintenanceFee": "60,000원",
-    "parking": "주차 불가",
-    "moveInDate": "2027년 1월 입주 예정",
-    "mapUrl": "",
-    "lat": 37.6528,
-    "lng": 126.8425,
-    "complexOrZone": "LH공사 전세임대"
-  },
-  {
-    "id": "WD-024",
-    "category": "LH·GH 전세",
-    "transaction": "전세",
-    "title": "주교동 LH 신혼부부 전세임대 · 59㎡ 아파트",
-    "price": 18500,
-    "deposit": 0,
-    "rent": 0,
-    "location": "주교동",
-    "area": 59.2,
-    "floor": "9층 / 18층",
-    "rooms": 2,
-    "baths": 1,
-    "tags": [
-      "LH공사",
-      "전세임대",
-      "신혼부부",
-      "주차"
-    ],
-    "description": "주교동 원당역 도보권 아파트의 LH공사 신혼부부 전세임대 샘플 매물입니다. 혼인 7년 이내 신혼부부·예비신혼부부가 지원 대상이며, LH공사가 기존 주택의 전세 계약을 체결해 공급하는 방식입니다. 본인 부담 보증금과 거주 기간, 갱신 조건은 공고문과 상담으로 확인하실 수 있습니다.",
-    "featured": true,
-    "status": "게시중",
-    "createdAt": "2026-12-21",
-    "photos": [
-      "images/lhgh-2.svg",
-      "images/lhgh-1.svg"
-    ],
-    "direction": "남동향",
-    "maintenanceFee": "150,000원",
-    "parking": "세대당 1대",
-    "moveInDate": "2027년 2월 입주 예정",
-    "mapUrl": "",
-    "lat": 37.655,
-    "lng": 126.8404,
-    "complexOrZone": "LH공사 전세임대"
-  },
-  {
-    "id": "WD-025",
-    "category": "LH·GH 전세",
-    "transaction": "전세",
-    "title": "성사동 GH 일반 전세임대 · 44㎡ 빌라",
-    "price": 13500,
-    "deposit": 0,
-    "rent": 0,
-    "location": "성사동",
-    "area": 44.5,
-    "floor": "2층 / 4층",
-    "rooms": 2,
-    "baths": 1,
-    "tags": [
-      "GH공사",
-      "전세임대",
-      "일반",
-      "즉시입주"
-    ],
-    "description": "성사동 원당역 인근 빌라의 GH공사 일반 전세임대 샘플 매물입니다. GH공사가 임대인과 전세 계약을 체결한 뒤 저소득·취약계층 등에게 시중보다 낮은 보증금으로 공급하는 구조입니다. 신청 자격과 임대 조건, 입주 가능일은 GH공사 공고와 상담으로 확인하실 수 있습니다.",
-    "featured": false,
-    "status": "게시중",
-    "createdAt": "2026-12-19",
-    "photos": [
-      "images/lhgh-1.svg",
-      "images/lhgh-2.svg"
-    ],
-    "direction": "남서향",
-    "maintenanceFee": "70,000원",
-    "parking": "건물 내 1대",
-    "moveInDate": "즉시 입주",
-    "mapUrl": "",
-    "lat": 37.6517,
-    "lng": 126.8451,
-    "complexOrZone": "GH공사 전세임대"
-  }
-];
+   ※ 실제 운영 홈페이지에는 예시 매물을 표시하지 않습니다.
+      구글 시트(googleSheetCsvUrl)를 연결하면 시트의 실제 매물이 표시되고,
+      연결 전에는 "등록된 매물을 준비 중" 안내와 사무소 정보 카드가 표시됩니다.
+      예시 데이터가 필요하면 sample-listings.csv 를 구글 시트에 가져와 쓰세요. */
+const SAMPLE_LISTINGS = [];
 
 /* ───────────────────────── 4. 상태 변수 ───────────────────────── */
 const state = { category: "전체", transaction: "전체", region: REGION_ALL, complex: "전체", query: "", sort: "recommended", selectedId: null };
@@ -1786,7 +906,7 @@ async function loadListings() {
       listings = sheetRowsToHeaderObjects(rows);
       dataSource = "sheet";
     } catch (err) {
-      console.warn("[원당역 부동산] 구글 시트를 불러오지 못해 샘플 데이터로 표시합니다:", err);
+      console.warn("[원당역 부동산] 구글 시트를 불러오지 못했습니다:", err);
       listings = cloneSamples();
       dataSource = "sheet-error";
     }
@@ -1802,10 +922,14 @@ function updateSourceBadge() {
   const text = $("#data-source-text");
   if (!badge || !text) return;
   badge.dataset.state = dataSource;
-  if (dataSource === "loading") text.textContent = "매물을 불러오는 중…";
-  else if (dataSource === "sheet") text.textContent = "구글 시트 연동됨 · 매물 " + listings.length + "건";
-  else if (dataSource === "sheet-error") text.textContent = "구글 시트 연결 실패 · 샘플 표시 중";
-  else text.textContent = "샘플 데이터 표시 중 · 실제 매물 아님";
+  let label = "";
+  if (dataSource === "loading") label = "매물을 불러오는 중…";
+  else if (dataSource === "sheet") label = "구글 시트 연동됨 · 매물 " + listings.length + "건";
+  else if (dataSource === "sheet-error") label = "구글 시트 연결 실패 · 매물을 불러오지 못했습니다";
+  else if (listings.length > 0) label = "샘플 데이터 표시 중 · 실제 매물 아님";
+  text.textContent = label;
+  // 표시할 샘플 매물이 없으면 배지를 숨깁니다.
+  badge.hidden = !label;
 }
 
 /* ───────────────────────── 9. 필터 · 검색 · 정렬 ───────────────────────── */
@@ -1936,10 +1060,11 @@ function renderCategoryTabs(counts) {
   if (!wrap) return;
   const hadFocus = wrap.contains(document.activeElement);
   const defs = ["전체"].concat(CATEGORIES);
+  const showCounts = (counts["전체"] || 0) > 0;
   wrap.innerHTML = defs.map(function (cat) {
     const active = state.category === cat;
     return '<button type="button" class="cat-tab' + (active ? " is-active" : "") + '" data-cat="' + esc(cat) + '" aria-pressed="' + active + '">' +
-      esc(cat) + '<span class="cat-count">' + (counts[cat] == null ? 0 : counts[cat]) + "</span></button>";
+      esc(cat) + (showCounts ? '<span class="cat-count">' + (counts[cat] == null ? 0 : counts[cat]) + "</span>" : "") + "</button>";
   }).join("");
   if (hadFocus) {
     const activeEl = wrap.querySelector(".is-active");
@@ -1952,10 +1077,11 @@ function renderTransactionTabs(counts) {
   if (!wrap) return;
   const hadFocus = wrap.contains(document.activeElement);
   const defs = ["전체"].concat(TRANSACTIONS);
+  const showCounts = (counts["전체"] || 0) > 0;
   wrap.innerHTML = defs.map(function (tx) {
     const active = state.transaction === tx;
     return '<button type="button" class="seg-btn' + (active ? " is-active" : "") + '" data-tx="' + esc(tx) + '" aria-pressed="' + active + '">' +
-      esc(tx) + '<span class="seg-count">' + (counts[tx] == null ? 0 : counts[tx]) + "</span></button>";
+      esc(tx) + (showCounts ? '<span class="seg-count">' + (counts[tx] == null ? 0 : counts[tx]) + "</span>" : "") + "</button>";
   }).join("");
   if (hadFocus) {
     const activeEl = wrap.querySelector(".is-active");
@@ -1968,9 +1094,11 @@ function renderQuickCats(totalCounts) {
   if (!wrap) return;
   wrap.innerHTML = CATEGORIES.map(function (cat) {
     const meta = CATEGORY_META[cat];
+    const n = totalCounts[cat] == null ? 0 : totalCounts[cat];
+    const sub = n > 0 ? n + "건" : "상담 가능";
     return '<button type="button" class="quick-cat" data-quick-cat="' + esc(cat) + '">' +
       '<span class="quick-icon cat-' + meta.key + '">' + ICONS[cat] + "</span>" +
-      '<span class="quick-text"><strong>' + esc(cat) + "</strong><small>" + (totalCounts[cat] == null ? 0 : totalCounts[cat]) + "건</small></span>" +
+      '<span class="quick-text"><strong>' + esc(cat) + "</strong><small>" + sub + "</small></span>" +
       '<span class="quick-arrow" aria-hidden="true">→</span>' +
       "</button>";
   }).join("");
@@ -1979,7 +1107,8 @@ function renderQuickCats(totalCounts) {
 function renderServiceCounts(totalCounts) {
   $all("[data-service-count]").forEach(function (el) {
     const cat = el.dataset.serviceCount;
-    el.textContent = "매물 " + (totalCounts[cat] == null ? 0 : totalCounts[cat]) + "건";
+    const n = totalCounts[cat] == null ? 0 : totalCounts[cat];
+    el.textContent = n > 0 ? "매물 " + n + "건" : "상담 가능";
   });
 }
 
@@ -1988,11 +1117,12 @@ function renderRegionTabs(counts) {
   if (!wrap) return;
   const hadFocus = wrap.contains(document.activeElement);
   const defs = [REGION_ALL].concat(REGIONS);
+  const showCounts = (counts[REGION_ALL] || 0) > 0;
   wrap.innerHTML = defs.map(function (region) {
     const active = state.region === region;
     return '<button type="button" class="chip-tab region-chip' + (active ? " is-active" : "") + '" data-region="' + esc(region) + '" aria-pressed="' + active + '">' +
       (region === REGION_ALL ? "" : ICONS.pin) + "<span>" + esc(region) + "</span>" +
-      '<span class="chip-count">' + (counts[region] == null ? 0 : counts[region]) + "</span></button>";
+      (showCounts ? '<span class="chip-count">' + (counts[region] == null ? 0 : counts[region]) + "</span>" : "") + "</button>";
   }).join("");
   if (hadFocus) {
     const activeEl = wrap.querySelector(".is-active");
@@ -2033,8 +1163,9 @@ function renderListings() {
   const searchClear = $("#search-clear");
   const sampleNotice = $("#sample-notice");
   if (!grid) return;
+  const noListings = listings.length === 0;
 
-  // 서브필터는 아파트·재개발 카테고리에서만 활성
+  // 서브필터는 아파트·재개발·입주권·LH·GH 전세 카테고리에서만 활성
   if (!hasSubfilter(state.category)) state.complex = "전체";
 
   // 카테고리 탭 숫자: 거래유형 + 검색어 + 지역 기준
@@ -2046,7 +1177,7 @@ function renderListings() {
   renderCategoryTabs(catCounts);
 
   // 단지별(아파트) · 구역별(재개발) 서브필터 칩: 목록에서 동적으로 생성
-  if (hasSubfilter(state.category)) {
+  if (hasSubfilter(state.category) && !noListings) {
     const baseForSub = listings.filter(function (l) {
       return matchesTransaction(l) && matchesQuery(l) && matchesRegion(l) && l.category === state.category;
     });
@@ -2099,19 +1230,30 @@ function renderListings() {
   grid.innerHTML = visible.map(cardHTML).join("");
   grid.hidden = visible.length === 0;
   if (emptyState) emptyState.hidden = visible.length !== 0;
+  const emptyPrep = $("#empty-prep");
+  const emptyFilter = $("#empty-filter");
+  if (emptyPrep) emptyPrep.hidden = !(visible.length === 0 && noListings);
+  if (emptyFilter) emptyFilter.hidden = !(visible.length === 0 && !noListings);
 
   const filtered = state.category !== "전체" || state.transaction !== "전체" || state.region !== REGION_ALL ||
     state.complex !== "전체" || state.query.trim() !== "";
   if (summary) {
-    summary.innerHTML = filtered
+    if (noListings) summary.innerHTML = "등록된 매물을 <strong>준비 중</strong>입니다";
+    else summary.innerHTML = filtered
       ? "전체 <strong>" + listings.length + "</strong>건 중 <strong>" + visible.length + "</strong>건 표시"
       : "전체 매물 <strong>" + listings.length + "</strong>건";
   }
-  if (resetBtn) resetBtn.hidden = !filtered;
+  if (resetBtn) resetBtn.hidden = !filtered || noListings;
   if (searchClear) searchClear.hidden = state.query === "";
 
   // 지도 핀도 동일한 필터 결과로 동기화 (지도도 필터 결과에 맞춰 범위를 다시 잡음)
   renderListingMap(visible, { fit: true });
+  const mapHint = $("#map-hint-text");
+  if (mapHint) {
+    mapHint.textContent = noListings
+      ? "현재 등록된 매물이 없어 사무소 위치를 표시합니다. 실제 매물이 등록되면 지도에 함께 표시됩니다."
+      : "핀을 누르면 매물 상세가 열리고, 필터를 바꾸면 지도와 목록이 함께 동기화됩니다.";
+  }
 
   // 전체 기준 카운트 (히어로 통계 · 카테고리 바로가기 · 전문분야 카드)
   const totalCounts = {};
@@ -2119,11 +1261,35 @@ function renderListings() {
     totalCounts[cat] = listings.filter(function (l) { return l.category === cat; }).length;
   });
   const statTotal = $("#stat-total");
-  if (statTotal) statTotal.textContent = String(listings.length);
+  const statLabel = $("#stat-total-label");
+  if (statTotal) statTotal.textContent = listings.length > 0 ? String(listings.length) : "성사·주교";
+  if (statLabel) statLabel.textContent = listings.length > 0 ? "등록 매물" : "전문 지역";
   renderQuickCats(totalCounts);
   renderServiceCounts(totalCounts);
 
-  if (sampleNotice) sampleNotice.hidden = dataSource === "sheet";
+  // 샘플 매물이 실제로 표시될 때만 샘플 안내 문구를 보여줍니다.
+  if (sampleNotice) sampleNotice.hidden = !(dataSource !== "sheet" && listings.some(function (l) { return l.isSample; }));
+}
+
+/* 히어로 우측 카드: 표시할 매물이 없을 때는 사무소 요약 카드를 보여줍니다. */
+function heroOfficeCardHTML() {
+  const c = SITE_CONFIG;
+  const tel = String(c.phone || "").replace(/\s+/g, "");
+  return '' +
+    '<article class="hero-card hero-card-office">' +
+      '<div class="hero-office-head">' +
+        '<span class="hero-office-flag">공인중개사사무소</span>' +
+        '<h3 data-config="agencyName">' + esc(c.agencyName) + '</h3>' +
+        '<p class="hero-office-rep">대표 공인중개사 <strong data-config="representative">' + esc(c.representative) + '</strong>' +
+          ' · 개설등록번호 <span data-config="registrationNumber">' + esc(c.registrationNumber) + '</span></p>' +
+      '</div>' +
+      '<ul class="hero-office-list">' +
+        '<li>' + ICONS.pin + '<span data-config="addressDetail">' + esc(c.addressDetail) + '</span></li>' +
+        '<li><span class="hero-office-key">영업시간</span><strong data-config="hours.weekday">' + esc(c.hours.weekday) + '</strong></li>' +
+        '<li><span class="hero-office-key">원당역에서</span><strong>도보 약 13분 (약 860m)</strong></li>' +
+      '</ul>' +
+      '<a class="hero-card-btn hero-office-btn" href="tel:' + esc(tel) + '" data-link="tel">전화 상담 <span data-config="phone">' + esc(c.phone) + '</span> <span aria-hidden="true">→</span></a>' +
+    '</article>';
 }
 
 function renderHeroFeatured() {
@@ -2133,7 +1299,8 @@ function renderHeroFeatured() {
   const active = listings.filter(function (l) { return l.status !== "거래완료"; });
   const pick = active.find(function (l) { return l.featured; }) || active[0] || listings[0];
   if (!pick) {
-    el.innerHTML = '<div class="hero-empty">추천 매물을 준비 중입니다.</div>';
+    el.innerHTML = heroOfficeCardHTML();
+    applyConfig(el);
     return;
   }
 
@@ -2400,7 +1567,8 @@ function buildInquiryText() {
 const LEAFLET_JS_URL = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
 const LEAFLET_CSS_URL = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
 const OSM_TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
-const MAP_DEFAULT_CENTER = [37.6531, 126.8430];
+const MAP_DEFAULT_CENTER = [SITE_CONFIG.mapCenter.lat, SITE_CONFIG.mapCenter.lng];
+const MAP_DEFAULT_ZOOM = 15;
 
 let leafletStatus = "idle";   // idle | loading | ready | failed
 let leafletLoader = null;
@@ -2456,7 +1624,7 @@ function initLeafletMap() {
   try {
     listingMap = window.L.map(el, {
       center: MAP_DEFAULT_CENTER,
-      zoom: 14,
+      zoom: MAP_DEFAULT_ZOOM,
       minZoom: 12,
       maxZoom: 18,
       zoomControl: true,
@@ -2499,12 +1667,25 @@ function makePinIcon(l, active) {
   });
 }
 
+function officePinIcon() {
+  const c = SITE_CONFIG;
+  const html = '<div class="map-pin office-pin" aria-hidden="true">' +
+    '<span class="map-pin-cat">공인중개사사무소</span>' +
+    '<span class="map-pin-price">' + esc(c.agencyName) + '</span></div>';
+  return window.L.divIcon({
+    className: "listing-pin office-listing-pin",
+    html: html,
+    iconSize: [1, 1],
+    iconAnchor: [0, 0]
+  });
+}
+
 function fitListingMap(latlngs) {
   if (!listingMap || !window.L) return;
   const panelBody = $("#map-body");
   if (panelBody && panelBody.hasAttribute("hidden")) return;
   if (!latlngs.length) {
-    listingMap.setView(MAP_DEFAULT_CENTER, 14, { animate: false });
+    listingMap.setView(MAP_DEFAULT_CENTER, MAP_DEFAULT_ZOOM, { animate: false });
     return;
   }
   if (latlngs.length === 1) {
@@ -2595,6 +1776,15 @@ function updateLeafletMarkers(locs, opts) {
   listingMarkerLayer.clearLayers();
   listingMarkers = {};
   activeMapClusters = clusterLocations(lastMapLocs);
+  // 표시할 매물 핀이 없으면 사무소 위치 핀만 보여줍니다.
+  if (!lastMapLocs.length && listingMap) {
+    window.L.marker(MAP_DEFAULT_CENTER, {
+      icon: officePinIcon(),
+      keyboard: false,
+      interactive: false,
+      zIndexOffset: 200
+    }).addTo(listingMarkerLayer);
+  }
   const latlngs = [];
   activeMapClusters.forEach(function (cluster, index) {
     const first = cluster.members[0];
@@ -2631,7 +1821,9 @@ function renderFallbackMap(locs) {
   const pins = $("#mini-map-pins");
   if (!pins) return;
   if (!locs.length) {
-    pins.innerHTML = "";
+    pins.innerHTML = '<div class="map-pin office-pin mini-pin" style="left:50%;top:52%" aria-hidden="true">' +
+      '<span class="map-pin-cat">공인중개사사무소</span>' +
+      '<span class="map-pin-price">' + esc(SITE_CONFIG.agencyName) + '</span></div>';
     return;
   }
   let minLat = Infinity, maxLat = -Infinity, minLng = Infinity, maxLng = -Infinity;
@@ -2662,8 +1854,8 @@ function showMapState(status) {
   if (mapEl) mapEl.hidden = status === "fallback";
   if (fallback) fallback.hidden = status !== "fallback";
   if (loading) loading.hidden = status !== "loading";
-  if (empty) empty.hidden = !(status !== "loading" && lastVisibleListings.length === 0);
-  if (countEl) countEl.textContent = lastVisibleListings.length + "건";
+  if (empty) empty.hidden = !(status !== "loading" && lastVisibleListings.length === 0 && listings.length > 0);
+  if (countEl) countEl.textContent = listings.length === 0 ? "사무소 위치" : lastVisibleListings.length + "건";
   const panel = $("#map-panel");
   if (panel) panel.dataset.mapState = status;
 }
