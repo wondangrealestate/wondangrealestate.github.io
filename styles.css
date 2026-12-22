@@ -588,6 +588,8 @@ svg:not(.art):not(.map-svg) {
   color: #fff; text-decoration: none; font-variant-numeric: tabular-nums;
 }
 .contact-big:hover { color: var(--gold-light); }
+.contact-card:not(.contact-card-call) .contact-big { color: var(--charcoal-950); }
+.contact-card:not(.contact-card-call) .contact-big:hover { color: var(--gold-dark); }
 .contact-desc { font-size: 14px; color: var(--gray-600); line-height: 1.65; margin: 0 0 14px; }
 .contact-desc strong { color: var(--charcoal-900); }
 .contact-card-call .contact-desc { color: #CBCED6; margin-bottom: 16px; }

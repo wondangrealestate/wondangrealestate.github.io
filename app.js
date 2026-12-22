@@ -20,7 +20,7 @@ const SITE_CONFIG = {
 
   // 연락처 · 위치
   phone: "031-965-4999", // 대표 전화 (전화 링크에 자동 반영)
-  smsNumber: "", // 문자 수신 휴대폰 번호. 유선 전화만 있으면 비워 두면 문자 상담 메뉴가 숨겨집니다.
+  smsNumber: "010-3262-0146", // 문자 수신 휴대폰 번호 (비워 두면 문자 상담 카드·문자 버튼이 숨겨집니다)
   kakaoId: "", // 카카오톡 채널/ID (비워 두면 카카오톡 상담 카드가 숨겨집니다)
   email: "", // 이메일 (비워 두면 이메일 항목이 숨겨집니다)
   address: "경기도 고양시 덕양구 성사동 500-23", // 한 줄 주소 (지도 검색어에 사용)
@@ -416,6 +416,12 @@ function applyConfig(root) {
     if (smsDigits) a.setAttribute("href", "sms:" + smsDigits);
     else a.removeAttribute("href");
   });
+  // 문자 번호가 없을 때는 결과 화면의 전화 버튼이 대표 버튼이 되도록 합니다.
+  const resultTelBtn = $("#result-tel", root);
+  if (resultTelBtn) {
+    resultTelBtn.classList.toggle("btn-primary", !smsDigits);
+    resultTelBtn.classList.toggle("btn-outline", !!smsDigits);
+  }
   const mail = String(SITE_CONFIG.email || "").trim();
   $all('[data-link="mailto"]', root).forEach(function (a) {
     if (mail) a.setAttribute("href", "mailto:" + mail);
@@ -1552,14 +1558,22 @@ function validateInquiry() {
 function buildInquiryText() {
   const f = getInquiryFields();
   return [
-    "[매물 문의]",
+    "[원당공인중개사사무소 매물 문의]",
     "성함: " + f.nameEl.value.trim(),
     "연락처: " + f.phoneEl.value.trim(),
     "관심 카테고리: " + (f.categoryEl.value || "-"),
     "거래 유형: " + (f.transactionEl.value || "-"),
+    "",
     "문의 내용:",
     f.messageEl.value.trim()
   ].join("\n");
+}
+
+/* 문자 앱(sms:) 링크 — 본문이 있으면 ?body= 로 URL 인코딩해 붙입니다 (Android·iOS 공통) */
+function buildSmsHref(text) {
+  const digits = digitsOnly(SITE_CONFIG.smsNumber);
+  if (!digits) return "";
+  return "sms:" + digits + (text ? "?body=" + encodeURIComponent(text) : "");
 }
 
 /* ───────────────────────── 11-1. 매물 지도 (Leaflet + OpenStreetMap) ─────────────────────────
@@ -2143,13 +2157,18 @@ function bindEvents() {
       const result = $("#form-result");
       const resultText = $("#result-text");
       const resultSms = $("#result-sms");
+      const smsHref = buildSmsHref(text);
       if (resultText) resultText.textContent = text;
-      const smsDigits = digitsOnly(SITE_CONFIG.smsNumber);
-      if (resultSms && smsDigits) resultSms.setAttribute("href", "sms:" + smsDigits + "?body=" + encodeURIComponent(text));
+      if (resultSms && smsHref) resultSms.setAttribute("href", smsHref);
       form.hidden = true;
       if (result) {
         result.hidden = false;
         result.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      // 전송 버튼 클릭(사용자 동작) 안에서 바로 문자 앱을 엽니다.
+      // OS·브라우저가 자동 열기를 막아도 결과 화면의 ‘문자 보내기’ 버튼으로 한 번 더 누를 수 있습니다.
+      if (resultSms && smsHref) {
+        try { resultSms.click(); } catch (err) { /* 자동 열기 실패 시 버튼으로 직접 연결 */ }
       }
     });
     $all("input, textarea, select", form).forEach(function (el) {

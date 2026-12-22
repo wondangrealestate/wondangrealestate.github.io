@@ -165,7 +165,7 @@ googleSheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-…/pub?outpu
 | `registrationOffice` | 등록관청 | `고양시 덕양구청` |
 | `businessNumber` | 사업자등록번호. 비워 두면 화면에서 숨김 | 비어 있음 |
 | `phone` | 대표 전화 (전화 링크에 자동 반영) | `031-965-4999` |
-| `smsNumber` | 문자 수신 휴대폰 번호. 비워 두면 문자 상담 카드·문자 버튼 숨김 | 비어 있음 (유선 전화만 운영) |
+| `smsNumber` | 문자 수신 휴대폰 번호. 비워 두면 문자 상담 카드·문자 버튼 숨김 | `010-3262-0146` |
 | `kakaoId` | 카카오톡 채널/ID. 비워 두면 카카오톡 상담 카드 숨김 | 비어 있음 |
 | `email` | 이메일. 비워 두면 이메일 항목 숨김 | 비어 있음 |
 | `address` / `addressDetail` | 한 줄 주소(지도 검색어) / 상세 주소 | `경기도 고양시 덕양구 성사동 500-23` / `…, 윤빌딩 101호` |
@@ -193,7 +193,7 @@ mapCenter: { lat: 37.65858, lng: 126.83927 }
 - `index.html` 의 `<title>`, `<meta name="description">`, `<meta name="keywords">`, Open Graph/Twitter 태그, `canonical`, JSON-LD 안의 사무소 정보·좌표
 - `robots.txt` 의 `Sitemap:` 주소, `sitemap.xml` 의 `<loc>` 주소
 - 푸터의 법정 표시사항(손해배상책임 보장 가입 내역 등)과 개인정보 처리방침 문구 — 실제 운영 전 사무소 상황에 맞게 검토
-- 문의 폼 — 현재 정적 사이트라 실제 전송은 하지 않고, 입력 내용을 정리해 **전화로 문의하기**와 **내용 복사**를 제공합니다(`smsNumber`를 넣으면 **문자 앱으로 보내기**도 함께 표시). 자동 접수를 원하면 Formspree·Google Forms·이메일 서비스 등과 연결하세요.
+- 문의 폼 — 현재 정적 사이트라 서버로 저장하지 않습니다. ‘문자로 문의 보내기’를 누르면 입력 내용이 정리되며 `smsNumber`(010-3262-0146) 문자 앱으로 연결되고, 결과 화면에서 **문자 보내기**·**내용 복사**·**전화 상담**을 다시 선택할 수 있습니다. 자동 접수를 원하면 Formspree·Google Forms·이메일 서비스 등과 연결하세요.
 
 ## 7. 무료 배포 (셋 중 하나)
 
