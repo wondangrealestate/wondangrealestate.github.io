@@ -257,7 +257,7 @@ const REAL_LISTINGS = [
     deposit: 0,
     rent: 0,
     premium: 0,
-    loan: "확인필요",               // 근저당·융자금: 확인 전까지 미확인 표시
+    loan: "없음",                  // 근저당·융자금: 없음(사용자 확인)
     location: "성사동",
     address: "경기도 고양시 덕양구 성사동 488-81 (도로명: 경기도 고양시 덕양구 호국로834번길 69)",
     buildingUse: "공동주택",
@@ -302,7 +302,7 @@ const REAL_LISTINGS = [
     approvalDate: "1995-03-16",
     moveInDate: "2027-04-01 (협의 가능)",
     heating: "개별난방 / 도시가스",
-    violation: "확인필요",        // 건축물대장 위반건축물 여부: 확인 전까지 미확인 표시
+    violation: "해당없음",        // 건축물대장 위반건축물 여부: 해당 없음(사용자 확인)
     options: "",
     confirmDate: "2026-12-14",    // 확인매물 26.12.14.
     brokerageType: "",
