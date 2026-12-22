@@ -174,7 +174,7 @@ googleSheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-…/pub?outpu
 | `naverMapUrl` | 오시는 길 **네이버 지도** 버튼 주소. 비우면 주소·상호 검색으로 자동 연결. `{query}` 치환 지원 | 비어 있음 |
 | `kakaoMapUrl` | 오시는 길 **카카오맵** 버튼 주소. 비우면 자동 검색 | 비어 있음 |
 | `mapCenter` | 오시는 길 OpenStreetMap 임베드 지도 중심 좌표 (사무소 건물) | `37.65858, 126.83927` |
-| `hours` | 영업시간 (`weekday`, `saturday`, `holiday`) | 평일 09:00–19:00 등 |
+| `hours` | 영업시간 (`open`, `closed`, `closedDetail`) | 월~토 09:30–18:30 / 2번째 주 토요일 · 매주 일요일 휴무 |
 | `siteUrl` | 홈페이지 주소 | `https://wondangrealestate.github.io/` |
 | `googleSheetCsvUrl` | 4장에서 발행한 CSV 주소 | 비어 있음(매물 준비 중 안내 표시) |
 

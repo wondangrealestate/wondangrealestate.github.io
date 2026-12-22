@@ -42,9 +42,9 @@ const SITE_CONFIG = {
 
   // 영업시간
   hours: {
-    weekday: "평일 09:00 – 19:00",
-    saturday: "토요일 10:00 – 17:00",
-    holiday: "일요일·공휴일 휴무 (예약 상담 가능)"
+    open: "월~토 09:30 – 18:30",            // 영업시간 (상단바·히어로 카드·상담·사무소 정보)
+    closed: "2번째 주 토요일 · 매주 일요일",     // 휴무 (짧은 표기, 히어로 카드)
+    closedDetail: "매월 2번째 주 토요일, 매주 일요일" // 휴무 (상세 표기, 상담 카드·사무소 정보)
   },
 
   // 실제 홈페이지 주소 (GitHub Pages 배포 주소 — canonical, OG, JSON-LD 에 사용)
@@ -471,11 +471,11 @@ function buildStructuredData() {
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "09:00",
-        closes: "19:00"
-      },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "10:00", closes: "17:00" }
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "09:30",
+        closes: "18:30",
+        description: "매월 2번째 주 토요일 · 매주 일요일 휴무"
+      }
     ],
     employee: { "@type": "Person", name: c.representative, jobTitle: "대표 공인중개사" },
     founder: { "@type": "Person", name: c.representative, jobTitle: "대표 공인중개사" },
@@ -1285,7 +1285,8 @@ function heroOfficeCardHTML() {
       '</div>' +
       '<ul class="hero-office-list">' +
         '<li>' + ICONS.pin + '<span data-config="addressDetail">' + esc(c.addressDetail) + '</span></li>' +
-        '<li><span class="hero-office-key">영업시간</span><strong data-config="hours.weekday">' + esc(c.hours.weekday) + '</strong></li>' +
+        '<li><span class="hero-office-key">영업시간</span><strong data-config="hours.open">' + esc(c.hours.open) + '</strong></li>' +
+        '<li><span class="hero-office-key">휴무</span><strong data-config="hours.closed">' + esc(c.hours.closed) + '</strong></li>' +
         '<li><span class="hero-office-key">원당역에서</span><strong>도보 약 13분 (약 860m)</strong></li>' +
       '</ul>' +
       '<a class="hero-card-btn hero-office-btn" href="tel:' + esc(tel) + '" data-link="tel">전화 상담 <span data-config="phone">' + esc(c.phone) + '</span> <span aria-hidden="true">→</span></a>' +
