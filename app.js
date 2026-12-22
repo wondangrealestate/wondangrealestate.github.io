@@ -417,13 +417,16 @@ function specItems(l) {
     const isFloorLike = l.totalFloors || /층|지상/.test(String(l.floor || ""));
     items.push({ label: l.category === "재개발" && !isFloorLike ? "형태" : "층수", val: fl });
   }
+  const bathLabel = l.baths > 0 ? String(l.baths) : (l.bathsText || "");
   if (l.rooms > 0) {
-    items.push({ label: "구조", val: "방 " + l.rooms + " · 욕실 " + (l.baths || 1) });
+    items.push({ label: "구조", val: "방 " + l.rooms + " · 욕실 " + (bathLabel || 1) });
   } else if (l.roomsText) {
     /* 상가 등 방이 없는 매물: 방수 칸에 적힌 "방없음" 같은 자유 표기를 그대로 표시 */
-    items.push({ label: "구조", val: l.roomsText + (l.baths > 0 ? " · 욕실 " + l.baths : "") });
+    items.push({ label: "구조", val: l.roomsText + (bathLabel ? " · 욕실 " + bathLabel : "") });
   } else if (l.baths > 0) {
     items.push({ label: "구조", val: "욕실 " + l.baths });
+  } else if (l.bathsText) {
+    items.push({ label: "구조", val: "욕실 " + l.bathsText });
   }
   const premium = formatPremiumText(l.premium);
   if (premium) items.push({ label: "권리금", val: premium });
@@ -471,7 +474,7 @@ function detailSpecItems(l) {
   add("공급·대지면적", l.supplyArea ? formatArea(l.supplyArea) : "");
   add("층수", floorText(l));
   add("방 수", l.rooms > 0 ? l.rooms + "개" : l.roomsText);
-  add("욕실 수", l.baths > 0 ? l.baths + "개" : "");
+  add("욕실 수", l.baths > 0 ? l.baths + "개" : l.bathsText);
   add("방향", l.direction ? l.direction + (l.directionBase ? " (" + l.directionBase + ")" : "") : l.directionBase);
   add("관리비", maintenanceText(l));
   add("관리비 세부내역", l.maintenanceDetail);
@@ -1110,7 +1113,8 @@ function mapSheetRow(raw) {
   const supplyAreaNum = parseMaybeNumber(row.supplyArea);
   const roomsRaw = String(row.rooms || "").trim();
   const roomsNum = parseInt(roomsRaw.replace(/[^\d]/g, ""), 10);
-  const bathsNum = parseInt(String(row.baths || "").replace(/[^\d]/g, ""), 10);
+  const bathsRaw = String(row.baths || "").trim();
+  const bathsNum = parseInt(bathsRaw.replace(/[^\d]/g, ""), 10);
   const totalFloorsNum = parseMaybeNumber(row.totalFloors);
   const totalParkingNum = parseMaybeNumber(row.totalParking);
   const parkingPerNum = parseMaybeNumber(row.parkingPerHousehold);
@@ -1149,6 +1153,7 @@ function mapSheetRow(raw) {
     rooms: isFinite(roomsNum) ? roomsNum : 0,
     roomsText: /^\d[\d,]*$/.test(roomsRaw) ? "" : roomsRaw,
     baths: isFinite(bathsNum) ? bathsNum : 0,
+    bathsText: /^\d[\d,]*$/.test(bathsRaw) ? "" : bathsRaw,
     tags: splitTags(row.tags),
     description: (row.description || "").trim(),
     featured: featured,
