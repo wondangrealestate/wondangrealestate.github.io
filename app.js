@@ -1253,7 +1253,7 @@ function syncSeo() {
   const c = SITE_CONFIG;
   const base = (c.siteUrl || "").replace(/\/+$/, "");
   const title = "원당역 부동산 | 성사동·주교동 아파트·빌라·재개발·입주권·분양권·상가·원룸·오피스텔 매물 - " + c.agencyName;
-  const desc = c.addressRegion + " " + c.addressLocality + " " + c.streetAddress + "·원당역 일대 부동산. 아파트, 빌라, 재개발, 입주권·분양권, 상가, 원룸, 오피스텔 매매·전세·월세 매물을 한눈에 확인하고 공인중개사에게 바로 상담하세요. 원당역 도보 약 10분, " + c.agencyName + ".";
+  const desc = c.addressRegion + " " + c.addressLocality + " " + c.streetAddress + "·원당역 일대 부동산. 아파트, 빌라, 재개발, 입주권·분양권, 상가, 원룸, 오피스텔 매매·전세·월세 매물을 한눈에 확인하고 공인중개사에게 바로 상담하세요. 원당역 도보 약 13분, " + c.agencyName + ".";
 
   document.title = title;
   setMeta('meta[name="description"]', "content", desc);
