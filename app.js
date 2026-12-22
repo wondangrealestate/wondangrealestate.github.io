@@ -50,9 +50,9 @@ const SITE_CONFIG = {
   // 실제 홈페이지 주소 (GitHub Pages 배포 주소 — canonical, OG, JSON-LD 에 사용)
   siteUrl: "https://wondangrealestate.github.io/",
 
-  // 구글 시트 연동: 파일 > 공유 > 웹에 게시 > CSV 로 발행한 주소를 붙여넣으세요.
-  // 예) "https://docs.google.com/spreadsheets/d/e/2PACX-.../pub?output=csv"
-  googleSheetCsvUrl: ""
+  // 구글 시트 연동: 「원당공인중개사사무소 매물관리 (법정표시양식)」 시트의 매물목록 탭 CSV 주소.
+  // (시트 공유: 링크가 있는 모든 사람 보기 전용 — 시트를 고치면 홈페이지에 바로 반영됩니다.)
+  googleSheetCsvUrl: "https://docs.google.com/spreadsheets/d/1Exutqklug51PzJQA0RTFlYzXt-WHkQek2dR0IxtkWvw/gviz/tq?tqx=out:csv&sheet=%EB%A7%A4%EB%AC%BC%EB%AA%A9%EB%A1%9D"
 };
 
 /* ───────────────────────── 2. 공통 상수 ───────────────────────── */
