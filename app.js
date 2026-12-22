@@ -1256,7 +1256,6 @@ async function loadListings() {
   }
 
   updateSourceBadge();
-  renderHeroFeatured();
   renderListings();
 }
 
@@ -1432,10 +1431,12 @@ function renderCategoryTabs(counts) {
   const hadFocus = wrap.contains(document.activeElement);
   const defs = ["전체"].concat(CATEGORIES);
   const showCounts = (counts["전체"] || 0) > 0;
+  const BREAK_AFTER = ["재개발", "오피스텔"];
   wrap.innerHTML = defs.map(function (cat) {
     const active = state.category === cat;
     return '<button type="button" class="cat-tab' + (active ? " is-active" : "") + '" data-cat="' + esc(cat) + '" aria-pressed="' + active + '">' +
-      esc(cat) + (showCounts ? '<span class="cat-count">' + (counts[cat] == null ? 0 : counts[cat]) + "</span>" : "") + "</button>";
+      esc(cat) + (showCounts ? '<span class="cat-count">' + (counts[cat] == null ? 0 : counts[cat]) + "</span>" : "") + "</button>" +
+      (BREAK_AFTER.indexOf(cat) !== -1 ? '<span class="cat-break" aria-hidden="true"></span>' : "");
   }).join("");
   if (hadFocus) {
     const activeEl = wrap.querySelector(".is-active");
@@ -1640,72 +1641,6 @@ function renderListings() {
 
   // 샘플 매물이 실제로 표시될 때만 샘플 안내 문구를 보여줍니다.
   if (sampleNotice) sampleNotice.hidden = !(dataSource !== "sheet" && listings.some(function (l) { return l.isSample; }));
-}
-
-/* 히어로 우측 카드: 표시할 매물이 없을 때는 사무소 요약 카드를 보여줍니다. */
-function heroOfficeCardHTML() {
-  const c = SITE_CONFIG;
-  const tel = String(c.phone || "").replace(/\s+/g, "");
-  return '' +
-    '<article class="hero-card hero-card-office">' +
-      '<div class="hero-office-head">' +
-        '<span class="hero-office-flag">공인중개사사무소</span>' +
-        '<h3 data-config="agencyName">' + esc(c.agencyName) + '</h3>' +
-        '<p class="hero-office-rep">대표 공인중개사 <strong data-config="representative">' + esc(c.representative) + '</strong>' +
-          ' · 개설등록번호 <span data-config="registrationNumber">' + esc(c.registrationNumber) + '</span></p>' +
-      '</div>' +
-      '<ul class="hero-office-list">' +
-        '<li>' + ICONS.pin + '<span data-config="addressDetail">' + esc(c.addressDetail) + '</span></li>' +
-        '<li><span class="hero-office-key">영업시간</span><strong data-config="hours.open">' + esc(c.hours.open) + '</strong></li>' +
-        '<li><span class="hero-office-key">휴무</span><strong data-config="hours.closed">' + esc(c.hours.closed) + '</strong></li>' +
-        '<li><span class="hero-office-key">원당역에서</span><strong>도보 약 13분 (약 860m)</strong></li>' +
-      '</ul>' +
-      '<a class="hero-card-btn hero-office-btn" href="tel:' + esc(tel) + '" data-link="tel">전화 상담 <span data-config="phone">' + esc(c.phone) + '</span> <span aria-hidden="true">→</span></a>' +
-    '</article>';
-}
-
-function renderHeroFeatured() {
-  const el = $("#hero-featured");
-  if (!el) return;
-
-  const active = listings.filter(function (l) { return l.status !== "거래완료"; });
-  const pick = active.find(function (l) { return l.featured; }) || active[0] || listings[0];
-  if (!pick) {
-    el.innerHTML = heroOfficeCardHTML();
-    applyConfig(el);
-    return;
-  }
-
-  const meta = CATEGORY_META[pick.category];
-  const price = priceParts(pick);
-  const specs = specItems(pick);
-  const photos = normalizePhotos(pick.photos);
-
-  el.innerHTML = '' +
-    '<article class="hero-card">' +
-      '<div class="hero-card-media cat-' + meta.key + '" data-media>' +
-        meta.art +
-        (photos.length
-          ? '<img class="card-photo" data-photo src="' + esc(photos[0]) + '" alt="' + esc(pick.title) + ' 사진" decoding="async" onerror="this.classList.add(\'is-broken\');this.closest(\'[data-media]\').classList.add(\'photo-fallback\')">'
-          : "") +
-        '<span class="hero-card-flag">' + (pick.featured ? "추천 매물" : "등록 매물") + '</span>' +
-        (pick.isSample ? '<span class="flag-sample">샘플</span>' : "") +
-        (photos.length > 1 ? '<span class="photo-count" aria-label="사진 ' + photos.length + '장">' + ICONS.camera + "<span>" + photos.length + "</span></span>" : "") +
-      "</div>" +
-      '<div class="hero-card-body">' +
-        '<div class="badge-row">' +
-          '<span class="pill pill-cat">' + esc(pick.category) + "</span>" +
-          '<span class="pill pill-tx pill-tx-' + txKey(pick.transaction) + '">' + esc(pick.transaction) + "</span>" +
-        "</div>" +
-        '<h3>' + esc(pick.title) + "</h3>" +
-        '<p class="hero-card-price"><strong>' + price.main + '</strong><span>' + price.label + (price.sub ? " · " + price.sub : "") + "</span></p>" +
-        '<ul class="hero-card-meta">' +
-          "<li>" + ICONS.pin + "<span>" + esc(pick.location) + "</span></li>" +
-          specs.slice(0, 2).map(function (s) { return "<li>" + esc(s.val) + "</li>"; }).join("") +
-        "</ul>" +
-        '<button type="button" class="hero-card-btn" data-open="' + esc(pick.id) + '">매물 자세히 보기 <span aria-hidden="true">→</span></button>' +
-      "</div>" +
-    "</article>";
 }
 
 function resetFilters() {
