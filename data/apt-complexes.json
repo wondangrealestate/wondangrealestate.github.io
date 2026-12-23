@@ -1,7 +1,7 @@
 {
  "meta": {
   "updated": "2026-12-23",
-  "source": "공개 자료 기준 — 국토교통부 건축물대장·공동주택관리정보시스템(K-apt)·실거래가 공개자료, 각 단지 공개 정보 종합(아파트손품 평형별 세대수·단지정보, 당근부동산·내집스캔·KB부동산·부동산지인·부피디·청약홈, 고양시 아파트 사용검사일 공개데이터), H님 매물 시트(아파트 23건) 기입값 — 2026-12-23 정밀 보강(사용승인일·면적타입·주차·난방·건설사) · 2026-12-23 4개 대단지 도면(단지배치도·동·호수 배치도·면적별 평면도·조감도) 추가",
+  "source": "공개 자료 기준 — 국토교통부 건축물대장·공동주택관리정보시스템(K-apt)·실거래가 공개자료, 각 단지 공개 정보 종합(아파트손품 평형별 세대수·단지정보, 당근부동산·내집스캔·KB부동산·부동산지인·부피디·청약홈, 고양시 아파트 사용검사일 공개데이터), H님 매물 시트(아파트 23건) 기입값 — 2026-12-23 정밀 보강(사용승인일·면적타입·주차·난방·건설사) · 2026-12-23 4개 대단지 도면(단지배치도·동·호수 배치도·면적별 평면도·조감도) 추가 · 2026-12-23 래미안휴레스트 11개·원당e편한세상 7개 평형 평면도(고화질 사진 판독) 교체",
   "disclaimer": "공개 자료 기준 · 실제 계약 전 건축물대장 확인 권장 · 면적타입은 전용면적(㎡) 기준"
  },
  "complexes": {
@@ -100,14 +100,170 @@
      "url": "images/complexes/raemian/units.jpg"
     },
     {
-     "type": "floorplan",
+     "type": "unitplans",
      "label": "면적별 평면도",
-     "url": "images/complexes/raemian/floorplan.jpg"
+     "url": "images/complexes/raemian/plan-24a.jpg"
     },
     {
      "type": "aerial",
      "label": "조감도",
      "url": "images/complexes/raemian/aerial.jpg"
+    }
+   ],
+   "unitPlans": [
+    {
+     "type": "24A",
+     "supplyM2": 81.98,
+     "exclusiveM2": 59.97,
+     "supplyPyeong": 24.8,
+     "exclusivePyeong": 18.14,
+     "ratioPct": 73,
+     "layout": "방 3개, 욕실 2개",
+     "households": "141세대",
+     "entrance": "계단식 / 복합식",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "주거공용 6.660평",
+     "url": "images/complexes/raemian/plan-24a.jpg"
+    },
+    {
+     "type": "24B",
+     "supplyM2": 81.98,
+     "exclusiveM2": 59.97,
+     "supplyPyeong": 24.8,
+     "exclusivePyeong": 18.14,
+     "ratioPct": 73,
+     "layout": "방 3개, 욕실 2개",
+     "households": "24세대",
+     "entrance": "계단식 / 복합식",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "주거공용 6.660평",
+     "url": "images/complexes/raemian/plan-24b.jpg"
+    },
+    {
+     "type": "24C",
+     "supplyM2": 81.39,
+     "exclusiveM2": 60.0,
+     "supplyPyeong": 24.62,
+     "exclusivePyeong": 18.15,
+     "ratioPct": 74,
+     "layout": "방 3개, 욕실 2개",
+     "households": "175세대",
+     "entrance": "계단식 / 복합식",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "주거공용 6.480평",
+     "url": "images/complexes/raemian/plan-24c.jpg"
+    },
+    {
+     "type": "33A",
+     "supplyM2": 111.6,
+     "exclusiveM2": 84.99,
+     "supplyPyeong": 33.76,
+     "exclusivePyeong": 25.71,
+     "ratioPct": 76,
+     "layout": "방 3개, 욕실 2개",
+     "households": "382세대",
+     "entrance": "계단식 / 복합식",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "주거공용 8.050평",
+     "url": "images/complexes/raemian/plan-33a.jpg"
+    },
+    {
+     "type": "33C",
+     "supplyM2": 111.6,
+     "exclusiveM2": 84.99,
+     "supplyPyeong": 33.76,
+     "exclusivePyeong": 25.71,
+     "ratioPct": 76,
+     "layout": "방 3개, 욕실 2개",
+     "households": "128세대",
+     "entrance": "계단식 / 복합식",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "주거공용 8.050평",
+     "url": "images/complexes/raemian/plan-33c.jpg"
+    },
+    {
+     "type": "34B",
+     "supplyM2": 112.83,
+     "exclusiveM2": 84.99,
+     "supplyPyeong": 34.13,
+     "exclusivePyeong": 25.71,
+     "ratioPct": 75,
+     "layout": "방 3개, 욕실 2개",
+     "households": "175세대",
+     "entrance": "계단식 / 복합식",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "주거공용 8.420평",
+     "url": "images/complexes/raemian/plan-34b.jpg"
+    },
+    {
+     "type": "45A",
+     "supplyM2": 150.98,
+     "exclusiveM2": 117.22,
+     "supplyPyeong": 45.67,
+     "exclusivePyeong": 35.46,
+     "ratioPct": 78,
+     "layout": "방 4개, 욕실 2개",
+     "households": "138세대",
+     "entrance": "계단식 / 복합식",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "주거공용 10.200평",
+     "url": "images/complexes/raemian/plan-45a.jpg"
+    },
+    {
+     "type": "45B",
+     "supplyM2": 150.45,
+     "exclusiveM2": 117.22,
+     "supplyPyeong": 45.51,
+     "exclusivePyeong": 35.46,
+     "ratioPct": 78,
+     "layout": "방 4개, 욕실 2개",
+     "households": "24세대",
+     "entrance": "계단식 / 복합식",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "주거공용 10.040평",
+     "url": "images/complexes/raemian/plan-45b.jpg"
+    },
+    {
+     "type": "45C",
+     "supplyM2": 149.59,
+     "exclusiveM2": 117.98,
+     "supplyPyeong": 45.25,
+     "exclusivePyeong": 35.69,
+     "ratioPct": 79,
+     "layout": "방 4개, 욕실 2개",
+     "households": "202세대",
+     "entrance": "계단식 / 복합식",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "주거공용 9.550평",
+     "url": "images/complexes/raemian/plan-45c.jpg"
+    },
+    {
+     "type": "51",
+     "supplyM2": 168.63,
+     "exclusiveM2": 132.5,
+     "supplyPyeong": 51.01,
+     "exclusivePyeong": 40.08,
+     "ratioPct": 79,
+     "layout": "방 4개, 욕실 2개",
+     "households": "177세대",
+     "entrance": "계단식 / 복합식",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "주거공용 10.930평",
+     "url": "images/complexes/raemian/plan-51.jpg"
+    },
+    {
+     "type": "57",
+     "supplyM2": 189.55,
+     "exclusiveM2": 151.17,
+     "supplyPyeong": 57.34,
+     "exclusivePyeong": 45.73,
+     "ratioPct": 80,
+     "layout": "방 4개, 욕실 2개",
+     "households": "85세대",
+     "entrance": "계단식 / 복합식",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "주거공용 11.610평",
+     "url": "images/complexes/raemian/plan-57.jpg"
     }
    ]
   },
@@ -552,9 +708,109 @@
      "url": "images/complexes/epyeonhan/layout.jpg"
     },
     {
-     "type": "floorplan",
+     "type": "unitplans",
      "label": "면적별 평면도",
-     "url": "images/complexes/epyeonhan/floorplan.jpg"
+     "url": "images/complexes/epyeonhan/plan-25a.jpg"
+    }
+   ],
+   "unitPlans": [
+    {
+     "type": "25A",
+     "supplyM2": 84.24,
+     "exclusiveM2": 59.91,
+     "supplyPyeong": 25.482,
+     "exclusivePyeong": 18.123,
+     "ratioPct": 71,
+     "layout": "방 3개, 욕실 2개",
+     "households": "278세대",
+     "entrance": "계단식 / 복합식",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "주거공용 7.360평",
+     "url": "images/complexes/epyeonhan/plan-25a.jpg"
+    },
+    {
+     "type": "25B",
+     "supplyM2": 85.51,
+     "exclusiveM2": 59.91,
+     "supplyPyeong": 25.867,
+     "exclusivePyeong": 18.123,
+     "ratioPct": 70,
+     "layout": "방 3개, 욕실 2개",
+     "households": "36세대",
+     "entrance": "계단식 / 복합식",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "주거공용 7.744평",
+     "url": "images/complexes/epyeonhan/plan-25b.jpg"
+    },
+    {
+     "type": "33A",
+     "supplyM2": 110.76,
+     "exclusiveM2": 84.96,
+     "supplyPyeong": 33.505,
+     "exclusivePyeong": 25.7,
+     "ratioPct": 77,
+     "layout": "방 3개, 욕실 2개",
+     "households": "294세대",
+     "entrance": "계단식 / 복합식",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "주거공용 7.804평",
+     "url": "images/complexes/epyeonhan/plan-33a.jpg"
+    },
+    {
+     "type": "33B",
+     "supplyM2": 112.11,
+     "exclusiveM2": 84.69,
+     "supplyPyeong": 33.913,
+     "exclusivePyeong": 25.619,
+     "ratioPct": 76,
+     "layout": "방 3개, 욕실 2개",
+     "households": "322세대",
+     "entrance": "계단식 / 복합식",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "주거공용 8.295평",
+     "url": "images/complexes/epyeonhan/plan-33b.jpg"
+    },
+    {
+     "type": "43",
+     "supplyM2": 145.02,
+     "exclusiveM2": 112.28,
+     "supplyPyeong": 43.868,
+     "exclusivePyeong": 33.965,
+     "ratioPct": 77,
+     "layout": "방 4개, 욕실 2개",
+     "households": "276세대",
+     "entrance": "계단식 / 복합식",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "주거공용 9.904평",
+     "url": "images/complexes/epyeonhan/plan-43.jpg"
+    },
+    {
+     "type": "48",
+     "supplyM2": 161.32,
+     "exclusiveM2": 125.28,
+     "supplyPyeong": 48.799,
+     "exclusivePyeong": 37.897,
+     "ratioPct": 78,
+     "layout": "방 4개, 욕실 2개",
+     "households": "100세대",
+     "entrance": "계단식 / 복합식",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "주거공용 10.902평",
+     "url": "images/complexes/epyeonhan/plan-48.jpg"
+    },
+    {
+     "type": "53",
+     "supplyM2": 178.33,
+     "exclusiveM2": 141.52,
+     "supplyPyeong": 53.945,
+     "exclusivePyeong": 42.81,
+     "ratioPct": 79,
+     "layout": "방 4개, 욕실 2개",
+     "households": "180세대",
+     "entrance": "계단식 / 복합식",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "주거공용 11.135평",
+     "url": "images/complexes/epyeonhan/plan-53.jpg"
     }
    ]
   },
