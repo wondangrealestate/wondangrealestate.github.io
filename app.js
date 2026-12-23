@@ -2294,6 +2294,7 @@ function aptInfoCardHTML(c, info) {
   var rows = [
     ["준공", formatAptDate(info.approvalDate)],
     ["세대수", info.households],
+    ["층수", info.floors],
     ["주차", info.parking],
     ["난방", info.heating],
     ["건설사", info.builder],

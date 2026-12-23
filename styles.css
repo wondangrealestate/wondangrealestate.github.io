@@ -960,7 +960,7 @@ body.modal-open { overflow: hidden; }
 .apt-card-addr { margin: 0; font-size: 12.5px; font-weight: 600; color: #C9CDD6; line-height: 1.5; word-break: keep-all; }
 .apt-card-note { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--gold-light); line-height: 1.5; word-break: keep-all; }
 .apt-card-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px; margin: 12px 0 0;
 }
 .apt-card-item {
@@ -974,6 +974,9 @@ body.modal-open { overflow: hidden; }
   background: rgba(255, 255, 255, .055); font-size: 13px; font-weight: 600; color: #D6D9E0; text-align: center; line-height: 1.5;
 }
 .apt-card-foot { margin: 10px 0 0; font-size: 10.5px; font-weight: 500; color: #8A8F9C; text-align: right; line-height: 1.5; }
+@media (max-width: 960px) {
+  .apt-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 /* ───────────── 매물 지도 + 목록 (네이버 부동산 스타일) ───────────── */
 .explorer-layout {
