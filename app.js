@@ -3082,7 +3082,12 @@ function bindEvents() {
   // 빠른 카테고리 · 전문분야 · 푸터 카테고리 · 카드 열기 · 지도 핀 (문서 전체 위임)
   document.addEventListener("click", function (e) {
     // 단지 선택 패널 바깥을 누르면 닫는다 (패널 내부 클릭은 각자 처리).
-    if (state.aptOpen && state.category === "아파트" && !e.target.closest("#apt-picker")) {
+    // 지역 탭처럼 클릭한 버튼이 재렌더링으로 DOM에서 떨어져도 판별할 수 있도록
+    // 이벤트 전파 경로(composedPath)로 패널 내부 여부를 확인한다.
+    const path = e.composedPath ? e.composedPath() : [];
+    const inPicker = (e.target.closest && e.target.closest("#apt-picker")) ||
+      path.some(function (n) { return n && n.id === "apt-picker"; });
+    if (state.aptOpen && state.category === "아파트" && !inPicker) {
       state.aptOpen = false;
       renderAptPicker(true);
     }
