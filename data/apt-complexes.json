@@ -591,9 +591,114 @@
      "url": "images/complexes/lotte/units.jpg"
     },
     {
-     "type": "floorplan",
+     "type": "unitplans",
      "label": "면적별 평면도",
-     "url": "images/complexes/lotte/floorplan.jpg"
+     "url": "images/complexes/lotte/plan-35.jpg"
+    },
+    {
+     "type": "aerial",
+     "label": "조감도",
+     "url": "images/complexes/lotte/aerial.jpg"
+    }
+   ],
+   "unitPlans": [
+    {
+     "type": "35",
+     "supplyM2": 55.29,
+     "exclusiveM2": 35.08,
+     "supplyPyeong": 16.72,
+     "exclusivePyeong": 10.61,
+     "ratioPct": 63,
+     "layout": "방 1개, 욕실 1개",
+     "households": "124세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "대략 10만원",
+     "note": "",
+     "url": "images/complexes/lotte/plan-35.jpg"
+    },
+    {
+     "type": "47",
+     "supplyM2": 72.36,
+     "exclusiveM2": 47.99,
+     "supplyPyeong": 21.88,
+     "exclusivePyeong": 14.51,
+     "ratioPct": 66,
+     "layout": "방 2개, 욕실 1개",
+     "households": "26세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "대략 14만원",
+     "note": "",
+     "url": "images/complexes/lotte/plan-47.jpg"
+    },
+    {
+     "type": "59A",
+     "supplyM2": 81.56,
+     "exclusiveM2": 59.99,
+     "supplyPyeong": 24.67,
+     "exclusivePyeong": 18.14,
+     "ratioPct": 74,
+     "layout": "방 3개, 욕실 2개",
+     "households": "463세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "대략 17만원",
+     "note": "",
+     "url": "images/complexes/lotte/plan-59a.jpg"
+    },
+    {
+     "type": "59B",
+     "supplyM2": 82.07,
+     "exclusiveM2": 59.98,
+     "supplyPyeong": 24.82,
+     "exclusivePyeong": 18.14,
+     "ratioPct": 73,
+     "layout": "방 3개, 욕실 2개",
+     "households": "262세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "대략 17만원",
+     "note": "",
+     "url": "images/complexes/lotte/plan-59b.jpg"
+    },
+    {
+     "type": "74",
+     "supplyM2": 100.62,
+     "exclusiveM2": 74.95,
+     "supplyPyeong": 30.43,
+     "exclusivePyeong": 22.67,
+     "ratioPct": 74,
+     "layout": "방 3개, 욕실 2개",
+     "households": "93세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "대략 21만원",
+     "note": "",
+     "url": "images/complexes/lotte/plan-74.jpg"
+    },
+    {
+     "type": "84A",
+     "supplyM2": 109.54,
+     "exclusiveM2": 84.96,
+     "supplyPyeong": 33.13,
+     "exclusivePyeong": 25.7,
+     "ratioPct": 78,
+     "layout": "방 3개, 욕실 2개",
+     "households": "247세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "대략 24만원",
+     "note": "",
+     "url": "images/complexes/lotte/plan-84a.jpg"
+    },
+    {
+     "type": "84B",
+     "supplyM2": 110.07,
+     "exclusiveM2": 84.88,
+     "supplyPyeong": 33.29,
+     "exclusivePyeong": 25.67,
+     "ratioPct": 77,
+     "layout": "방 3개, 욕실 2개",
+     "households": "21세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "대략 24만원",
+     "note": "",
+     "url": "images/complexes/lotte/plan-84b.jpg"
     }
    ]
   },

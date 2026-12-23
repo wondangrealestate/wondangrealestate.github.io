@@ -2431,11 +2431,12 @@ let aptInfoMap = null;
 let aptInfoState = "idle"; // idle | loading | ready | error
 let aptInfoPromise = null;
 let aptDiagramState = { key: "", index: 0 }; // 현재 선택한 도면 탭 (단지별로 기억)
+let aptUnitPlanState = { key: "", index: 0 }; // 면적별 평면도에서 선택한 평형(타입)
 
 function loadAptInfo() {
   if (aptInfoPromise) return aptInfoPromise;
   aptInfoState = "loading";
-  aptInfoPromise = fetch("data/apt-complexes.json?v=20261223-1350", { cache: "force-cache" })
+  aptInfoPromise = fetch("data/apt-complexes.json?v=20261223-1416", { cache: "force-cache" })
     .then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
@@ -2510,33 +2511,97 @@ function aptInfoCardHTML(c, info) {
   return html;
 }
 
+/* ── 면적별 평면도(평형 타입) ───────────────────────────────────────────────
+   info.unitPlans 배열(타입별 도면·면적·구조·세대수·현관구조·평균 관리비)을
+   평형 칩으로 골라 보여 주고, 면적은 ㎡↔평 토글에 맞춰 바꾼다. */
+function aptUnitPlansOf(info) {
+  return (info && Array.isArray(info.unitPlans) ? info.unitPlans : []).filter(function (p) { return p && p.url; });
+}
+
+function formatUnitPlanArea(p) {
+  if (!p) return "";
+  var W = "\u2060"; /* 숫자·단위 사이 줄바꿈 방지 */
+  if (isPyeongUnit()) {
+    return "공급 " + p.supplyPyeong + W + "평 / 전용 " + p.exclusivePyeong + W + "평 (전용률 " + p.ratioPct + "%)";
+  }
+  return "공급 " + p.supplyM2 + W + "㎡ / 전용 " + p.exclusiveM2 + W + "㎡ (전용률 " + p.ratioPct + "%)";
+}
+
+function aptUnitPlanHTML(c, plans, planIndex, diagramIndex) {
+  var i = Math.min(Math.max(Number(planIndex) || 0, 0), plans.length - 1);
+  var p = plans[i];
+  var chips = plans.map(function (u, j) {
+    var on = j === i;
+    return '<button type="button" class="apt-unitplan-chip' + (on ? " is-active" : "") + '" data-unitplan-chip="' + j + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(u.type || ("타입 " + (j + 1))) + "</button>";
+  }).join("");
+  var rows = [
+    ["구조", p.layout],
+    ["해당면적 세대수", p.households],
+    ["현관구조", p.entrance],
+    ["평균 관리비", p.avgMaintenanceFee]
+  ].filter(function (r) { return r[1]; });
+  var grid = '<div class="apt-unitplan-item is-wide"><dt>면적</dt><dd data-unitplan-area>' + esc(formatUnitPlanArea(p)) + "</dd></div>" +
+    rows.map(function (r) {
+      return '<div class="apt-unitplan-item"><dt>' + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>";
+    }).join("");
+  return '<div class="apt-unitplans" data-unitplans>' +
+    '<div class="apt-unitplan-chips" role="group" aria-label="평형 선택">' + chips + "</div>" +
+    '<button type="button" class="apt-diagram-open apt-unitplan-open" data-diagram-open="' + diagramIndex + '" aria-label="' + esc(c.name + " " + (p.type || "") + "타입 평면도 크게 보기") + '">' +
+      '<img class="apt-diagram-img apt-unitplan-img" data-diagram-img src="' + esc(p.url) + '" alt="' + esc(c.name + " " + (p.type || "") + "타입 평면도") + '" loading="lazy" decoding="async" draggable="false">' +
+      '<span class="apt-diagram-cta" aria-hidden="true">＋ 크게 보기 · 확대</span>' +
+    "</button>" +
+    '<div class="apt-unitplan-info" data-unitplan-info>' +
+      '<div class="apt-unitplan-head"><span class="apt-unitplan-type">' + esc(p.type || "") + " 타입</span>" +
+        (p.note ? '<span class="apt-unitplan-badge">' + esc(p.note) + "</span>" : "") +
+      "</div>" +
+      '<dl class="apt-unitplan-grid">' + grid + "</dl>" +
+      '<p class="apt-unitplan-note">※ 수도·전기·난방 등은 사용량에 따라 달라질 수 있습니다.</p>' +
+    "</div>" +
+  "</div>";
+}
+
 /* ── 단지 도면 뷰어 (단지배치도 · 동·호수 배치도 · 면적별 평면도 · 조감도) ──
-   data/apt-complexes.json 의 info.diagrams 에 있는 도면만 탭으로 노출한다. */
+   data/apt-complexes.json 의 info.diagrams 에 있는 도면만 탭으로 노출한다.
+   type 이 unitplans 인 탭은 info.unitPlans 의 평형 칩·정보 박스를 함께 그린다. */
 function aptDiagramsHTML(c, info) {
   var dgs = (info && Array.isArray(info.diagrams) ? info.diagrams : []).filter(function (d) { return d && d.url; });
   if (!dgs.length) return "";
   var key = aptInfoKeyOf(c);
   if (aptDiagramState.key !== key) aptDiagramState = { key: key, index: 0 };
+  if (aptUnitPlanState.key !== key) aptUnitPlanState = { key: key, index: 0 };
   var idx = Math.min(Math.max(aptDiagramState.index || 0, 0), dgs.length - 1);
   aptDiagramState.index = idx;
   var cur = dgs[idx];
+  var plans = aptUnitPlansOf(info);
+  var isUnitPlans = cur.type === "unitplans" && plans.length > 0;
+  var planIdx = Math.min(Math.max(aptUnitPlanState.index || 0, 0), Math.max(plans.length - 1, 0));
+  aptUnitPlanState.index = planIdx;
   var tabs = dgs.map(function (d, i) {
     var on = i === idx;
     return '<button type="button" class="apt-diagram-tab' + (on ? " is-active" : "") + '" role="tab" id="apt-dtab-' + i + '" aria-selected="' + on + '" aria-controls="apt-diagram-panel" tabindex="' + (on ? "0" : "-1") + '" data-diagram-tab="' + i + '">' + esc(d.label || "도면") + "</button>";
   }).join("");
+  var panel, caption;
+  if (isUnitPlans) {
+    panel = '<div class="apt-diagram-panel" id="apt-diagram-panel" role="tabpanel" aria-labelledby="apt-dtab-' + idx + '" data-diagram-panel>' +
+      aptUnitPlanHTML(c, plans, planIdx, idx) + "</div>";
+    caption = "면적별 평면도 · " + (plans[planIdx].type || "") + "타입 · 탭하면 확대";
+  } else {
+    panel = '<div class="apt-diagram-panel" id="apt-diagram-panel" role="tabpanel" aria-labelledby="apt-dtab-' + idx + '" data-diagram-panel>' +
+      '<button type="button" class="apt-diagram-open" data-diagram-open="' + idx + '" aria-label="' + esc(c.name + " " + (cur.label || "도면") + " 크게 보기") + '">' +
+        '<img class="apt-diagram-img" data-diagram-img src="' + esc(cur.url) + '" alt="' + esc(c.name + " " + (cur.label || "도면")) + '" loading="lazy" decoding="async" draggable="false">' +
+        '<span class="apt-diagram-cta" aria-hidden="true">＋ 크게 보기 · 확대</span>' +
+      "</button>" +
+    "</div>";
+    caption = (cur.label || "도면") + " · 탭하면 확대";
+  }
   return '<div class="apt-diagrams" data-diagrams>' +
     '<div class="apt-diagrams-head">' +
       '<span class="apt-diagrams-title">단지 도면</span>' +
       '<span class="apt-diagrams-hint">탭을 눌러 도면을 바꾸고, 도면을 누르면 전체 화면으로 크게 볼 수 있어요</span>' +
     "</div>" +
     '<div class="apt-diagram-tabs" role="tablist" aria-label="단지 도면 종류">' + tabs + "</div>" +
-    '<div class="apt-diagram-panel" id="apt-diagram-panel" role="tabpanel" aria-labelledby="apt-dtab-' + idx + '" data-diagram-panel>' +
-      '<button type="button" class="apt-diagram-open" data-diagram-open="' + idx + '" aria-label="' + esc(c.name + " " + (cur.label || "도면") + " 크게 보기") + '">' +
-        '<img class="apt-diagram-img" data-diagram-img src="' + esc(cur.url) + '" alt="' + esc(c.name + " " + (cur.label || "도면")) + '" loading="lazy" decoding="async" draggable="false">' +
-        '<span class="apt-diagram-cta" aria-hidden="true">＋ 크게 보기 · 확대</span>' +
-      "</button>" +
-    "</div>" +
-    '<p class="apt-diagram-caption" data-diagram-caption>' + esc((cur.label || "도면") + " · 탭하면 확대") + "</p>" +
+    panel +
+    '<p class="apt-diagram-caption" data-diagram-caption>' + esc(caption) + "</p>" +
   "</div>";
 }
 
@@ -2563,7 +2628,19 @@ function selectAptDiagram(index) {
   var cur = currentAptDiagrams();
   if (!cur.c || !cur.list.length) return;
   index = Math.min(Math.max(Number(index) || 0, 0), cur.list.length - 1);
+  var prev = cur.list[aptDiagramState.index];
+  var next = cur.list[index];
+  var info = aptInfoMap[aptInfoKeyOf(cur.c)] || {};
+  var usesPlans = !!((next && next.type === "unitplans" && aptUnitPlansOf(info).length) || (prev && prev.type === "unitplans" && aptUnitPlansOf(info).length));
   aptDiagramState = { key: aptInfoKeyOf(cur.c), index: index };
+  if (usesPlans) {
+    /* 면적별 평면도 탭은 평형 칩·정보 박스까지 함께 바뀌므로 카드를 다시 그린다 */
+    renderAptInfoCard();
+    var reWrap = $("#apt-info-card .apt-diagrams");
+    var tabBtn = reWrap ? reWrap.querySelector('[data-diagram-tab="' + index + '"]') : null;
+    if (tabBtn) tabBtn.focus();
+    return;
+  }
   var wrap = $("#apt-info-card .apt-diagrams");
   if (!wrap) return;
   var d = cur.list[index];
@@ -2584,6 +2661,20 @@ function selectAptDiagram(index) {
   if (img) { img.src = d.url; img.alt = cur.c.name + " " + (d.label || "도면"); }
   var cap = $("[data-diagram-caption]", wrap);
   if (cap) cap.textContent = (d.label || "도면") + " · 탭하면 확대";
+}
+
+function selectUnitPlan(index) {
+  var cur = currentAptDiagrams();
+  if (!cur.c || !cur.list.length) return;
+  var info = aptInfoMap[aptInfoKeyOf(cur.c)] || {};
+  var plans = aptUnitPlansOf(info);
+  if (!plans.length) return;
+  var next = Math.min(Math.max(Number(index) || 0, 0), plans.length - 1);
+  aptUnitPlanState = { key: aptInfoKeyOf(cur.c), index: next };
+  renderAptInfoCard();
+  var wrap = $("#apt-info-card .apt-diagrams");
+  var chip = wrap ? wrap.querySelector('[data-unitplan-chip="' + next + '"]') : null;
+  if (chip) chip.focus();
 }
 
 /* 도면 확대 라이트박스 상태: scale 은 원본 픽셀 대비 배율 */
@@ -2645,15 +2736,26 @@ function openDiagramLightbox(index) {
   if (!cur.c || !cur.list.length || !e.modal || !e.img) return;
   var i = Math.min(Math.max(Number(index) || 0, 0), cur.list.length - 1);
   var d = cur.list[i];
+  var url = d.url, label = d.label || "단지 도면";
+  if (d.type === "unitplans") {
+    /* 면적별 평면도는 현재 선택한 평형의 도면을 크게 연다 */
+    var info = aptInfoMap[aptInfoKeyOf(cur.c)] || {};
+    var plans = aptUnitPlansOf(info);
+    if (plans.length) {
+      var pi = Math.min(Math.max(aptUnitPlanState.index || 0, 0), plans.length - 1);
+      url = plans[pi].url;
+      label = (d.label || "면적별 평면도") + " · " + (plans[pi].type || "") + "타입";
+    }
+  }
   aptDiagramState = { key: aptInfoKeyOf(cur.c), index: i };
   diagramZoom = { scale: 1, fit: 1, nw: 0, nh: 0 };
-  if (e.title) e.title.textContent = d.label || "단지 도면";
+  if (e.title) e.title.textContent = label;
   if (e.sub) e.sub.textContent = cur.c.name + (cur.c.district ? " · " + cur.c.district : "");
   if (e.label) e.label.textContent = "100%";
   e.img.style.width = "";
   e.img.style.height = "";
-  e.img.alt = cur.c.name + " " + (d.label || "도면");
-  e.img.src = d.url;
+  e.img.alt = cur.c.name + " " + label;
+  e.img.src = url;
   if (e.vp) { e.vp.scrollLeft = 0; e.vp.scrollTop = 0; }
   if (typeof e.modal.showModal === "function") { if (!e.modal.open) e.modal.showModal(); }
   else e.modal.setAttribute("open", "");
@@ -4110,6 +4212,8 @@ function bindEvents() {
     aptInfoCardEl.addEventListener("click", function (e) {
       const tab = e.target.closest("[data-diagram-tab]");
       if (tab) { e.preventDefault(); selectAptDiagram(parseInt(tab.dataset.diagramTab, 10)); return; }
+      const chip = e.target.closest("[data-unitplan-chip]");
+      if (chip) { e.preventDefault(); selectUnitPlan(parseInt(chip.dataset.unitplanChip, 10)); return; }
       const openBtn = e.target.closest("[data-diagram-open]");
       if (openBtn) { e.preventDefault(); openDiagramLightbox(parseInt(openBtn.dataset.diagramOpen, 10)); return; }
     });

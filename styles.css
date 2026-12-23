@@ -1040,6 +1040,38 @@ body.modal-open { overflow: hidden; }
 }
 .apt-diagram-caption { margin: 6px 0 0; font-size: 11px; font-weight: 600; color: #9BA0AD; text-align: center; line-height: 1.4; }
 
+/* 면적별 평면도 — 평형 칩 · 구조화 정보 박스 */
+.apt-unitplan-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.apt-unitplan-chip {
+  appearance: none; border: 1px solid rgba(229, 184, 75, .38); background: rgba(255, 255, 255, .05);
+  color: #E8D7A6; font-size: 12.5px; font-weight: 800; line-height: 1.2; padding: 7px 12px; border-radius: 10px;
+  cursor: pointer; white-space: nowrap; letter-spacing: .01em; min-width: 44px;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.apt-unitplan-chip:hover { background: rgba(229, 184, 75, .16); color: #fff; }
+.apt-unitplan-chip.is-active { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); box-shadow: 0 4px 12px rgba(229, 184, 75, .25); }
+.apt-unitplan-chip:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.apt-unitplan-open { background: #0C0E13; }
+.apt-unitplan-img { max-height: 340px; }
+.apt-unitplan-info {
+  margin-top: 10px; padding: 11px 12px 10px; border-radius: 12px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, .065), rgba(255, 255, 255, .025));
+  border: 1px solid rgba(229, 184, 75, .28);
+}
+.apt-unitplan-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.apt-unitplan-type { font-size: 15px; font-weight: 800; color: var(--gold-light); letter-spacing: -.01em; line-height: 1.3; }
+.apt-unitplan-badge { font-size: 11px; font-weight: 700; color: #D6D9E0; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); border-radius: 999px; padding: 2px 8px; }
+.apt-unitplan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 0; }
+.apt-unitplan-item {
+  min-width: 0; padding: 8px 10px; border-radius: 10px;
+  background: rgba(255, 255, 255, .055); border: 1px solid rgba(255, 255, 255, .085);
+}
+.apt-unitplan-item.is-wide { grid-column: 1 / -1; border-color: rgba(229, 184, 75, .3); background: rgba(229, 184, 75, .075); }
+.apt-unitplan-item dt { margin: 0; font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: .01em; line-height: 1.4; }
+.apt-unitplan-item dd { margin: 3px 0 0; font-size: 13.5px; font-weight: 700; color: #F2F3F5; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+.apt-unitplan-item.is-wide dd { font-size: 15px; font-weight: 800; color: #fff; letter-spacing: -.01em; }
+.apt-unitplan-note { margin: 8px 2px 0; font-size: 11px; font-weight: 500; color: #9BA0AD; line-height: 1.45; word-break: keep-all; }
+
 /* 도면 확대 라이트박스 (전체 화면) */
 .diagram-modal {
   padding: 0; border: 0; margin: 0; background: #0C0E13; color: #fff;
@@ -1084,6 +1116,10 @@ body.modal-open { overflow: hidden; }
 }
 @media (max-width: 720px) {
   .apt-diagram-img { max-height: 230px; }
+  .apt-unitplan-img { max-height: 300px; }
+  .apt-unitplan-chip { padding: 7px 11px; font-size: 12px; }
+  .apt-unitplan-item dd { font-size: 12.5px; }
+  .apt-unitplan-item.is-wide dd { font-size: 14px; }
   .diagram-bar {
     display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title close" "controls controls";
     row-gap: 6px; column-gap: 6px; padding: 8px 10px; padding-top: max(8px, env(safe-area-inset-top));
