@@ -2424,6 +2424,158 @@ function renderListings() {
   renderAptInfoCard();
 }
 
+/* ── 재개발 구역 사업 정보 카드 (원당2구역) ──────────────────────────────────
+   고양시 고시 제2026-138호(2026.5.12. 관리처분계획 인가)와 조합 안내 자료 기준.
+   아파트 단지 정보 카드(#apt-info-card)의 도면 탭·확대 라이트박스를 그대로 쓴다. */
+const REDEV2_COMPLEX = { name: "원당2구역", district: "재개발", redev: true };
+const REDEV2_EST_NOTE = "조합원 분양가는 평균 평당 단가 1,850만원 기준 추정치이며, 실제 분양가·사업 일정은 조합 고지 및 실시설계 과정에서 변경될 수 있습니다. (단위세대 도면 세대수 표기는 건축심의안 기준, 본 표 세대수는 2026.05.12 관리처분계획인가 고시 기준)";
+const REDEV2_INFO = {
+  kind: "redev",
+  name: "원당2구역 주택재개발정비사업",
+  district: "주교동",
+  address: "경기도 고양시 덕양구 주교동 596번지 일원",
+  note: "고양시 고시 제2026-138호 · 2026.5.12 관리처분계획 인가 고시 기준 · 시공사 DL이앤씨(e편한세상)",
+  chips: ["관리처분계획 인가", "DL이앤씨 e편한세상", "1,326세대"],
+  overview: [
+    ["사업명", "원당2구역 주택재개발정비사업"],
+    ["시행자", "원당2구역 주택재개발정비사업조합 (조합장 김숙희)"],
+    ["시행자 주소", "고양시 덕양구 고양대로 1304, 2층"],
+    ["시공사", "DL이앤씨 (e편한세상)"],
+    ["사업시행인가", "2023.03.28 (고양시 고시 제2023-125호)"],
+    ["관리처분계획 인가", "2026.05.12 (고양시 고시 제2026-138호)"],
+    ["이주 예정", "관리처분계획인가 후 이주비대출 실행일로부터 1년"],
+    ["철거 예정", "이주 완료 후 6개월"],
+    ["문의", "조합 031-968-1477 · 고양시청 도시정비과 031-8075-3442"]
+  ],
+  building: [
+    ["구역면적", "65,051㎡"],
+    ["대지면적", "42,962㎡ (공동주택 42,857.46 · 상가 104.54)"],
+    ["건축면적", "7,030.0683㎡"],
+    ["연면적", "187,566.2616㎡"],
+    ["용적률", "278.65%"],
+    ["건폐율", "16.36%"],
+    ["규모", "아파트 10개동 · 지하 3층 / 지상 35층"],
+    ["최고높이", "101.05m"],
+    ["세대수", "1,326세대 (분양 1,191 · 임대 135)"],
+    ["상가", "1동 · 지상 1층 · 9호 (조합원 4 · 일반 5)"]
+  ],
+  buildingNote: "토지이용계획: 택지 42,962㎡(공동주택 42,857.46 · 그 밖의 건축시설 104.54) / 공공시설 22,089㎡(도로 8,622.3 · 주차장 3,468 · 공원 8,568.7 · 미래공공용지 4,898). 신설 정비기반시설: 도로 8,622.3㎡ · 주차장 3,468㎡ · 공원 8,568.7㎡.",
+  unitPlans: [
+    { type: "36", pyeongType: "16평형", exclusiveM2: 36.9335, supplyM2: 52.9168, join: 0, hold: 0, general: 0, rent: 122, total: 122, estPrice: "-", url: "images/redev/wondang2/plan-36.jpg" },
+    { type: "46", pyeongType: "20평형", exclusiveM2: 46.8284, supplyM2: 65.9992, join: 8, hold: 4, general: 38, rent: 0, total: 50, estPrice: "3억 5,942만원", url: "images/redev/wondang2/plan-46.jpg" },
+    { type: "59A", pyeongType: "26평형", exclusiveM2: 59.9613, supplyM2: 84.9136, join: 299, hold: 4, general: 150, rent: 13, total: 466, estPrice: "4억 8,262만원", url: "images/redev/wondang2/plan-59a.jpg" },
+    { type: "59B", pyeongType: "26평형", exclusiveM2: 59.9581, supplyM2: 87.3550, join: 183, hold: 0, general: 24, rent: 0, total: 207, estPrice: "4억 8,617만원", url: "images/redev/wondang2/plan-59b.jpg" },
+    { type: "59C", pyeongType: "26평형", exclusiveM2: 59.9867, supplyM2: 85.1941, join: 10, hold: 0, general: 142, rent: 0, total: 152, estPrice: "4억 8,408만원", url: "images/redev/wondang2/plan-59c.jpg" },
+    { type: "74", pyeongType: "32평형", exclusiveM2: 74.9763, supplyM2: 106.0165, join: 87, hold: 0, general: 0, rent: 0, total: 87, estPrice: "5억 9,301만원", url: "images/redev/wondang2/plan-74.jpg" },
+    { type: "84A", pyeongType: "36평형", exclusiveM2: 84.9401, supplyM2: 117.4856, join: 166, hold: 0, general: 0, rent: 0, total: 166, estPrice: "6억 5,312만원", url: "images/redev/wondang2/plan-84a.jpg" },
+    { type: "84B", pyeongType: "36평형", exclusiveM2: 84.9122, supplyM2: 118.2837, join: 76, hold: 0, general: 0, rent: 0, total: 76, estPrice: "6억 5,509만원", url: "images/redev/wondang2/plan-84b.jpg" }
+  ],
+  diagrams: [
+    { type: "layout", label: "단지배치도", url: "images/redev/wondang2/layout.jpg" },
+    { type: "unitplans", label: "면적별 평면도", url: "images/redev/wondang2/plan-36.jpg" },
+    { type: "process", label: "추진절차", url: "images/redev/wondang2/process.jpg" },
+    { type: "notice", label: "인가 고시문", url: "images/redev/wondang2/notice-2026-138.jpg" }
+  ]
+};
+const REDEV2_TOTALS = { join: 829, hold: 8, general: 354, rent: 135, total: 1326 };
+
+function redev2Pyeong(m2) { return Math.round((Number(m2) / SQM_PER_PYEONG) * 100) / 100; }
+function redev2Ratio(p) { return Math.round((p.exclusiveM2 / p.supplyM2) * 100); }
+function redev2MixText(p) {
+  var parts = [];
+  if (p.join) parts.push("조합원 " + p.join);
+  if (p.hold) parts.push("보류 " + p.hold);
+  if (p.general) parts.push("일반분양 " + p.general);
+  if (p.rent) parts.push("임대 " + p.rent);
+  return parts.join(" · ");
+}
+function redev2SectionHTML(title, rows, note) {
+  return '<section class="redev2-sec"><h4 class="redev2-h">' + esc(title) + "</h4>" +
+    '<dl class="apt-card-grid">' + rows.map(function (r) {
+      return '<div class="apt-card-item"><dt>' + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>";
+    }).join("") + "</dl>" +
+    (note ? '<p class="redev2-note">' + esc(note) + "</p>" : "") + "</section>";
+}
+function redev2SupplyHTML() {
+  var py = isPyeongUnit();
+  var u = py ? "평" : "㎡";
+  var rows = REDEV2_INFO.unitPlans.map(function (p) {
+    var ex = py ? redev2Pyeong(p.exclusiveM2).toFixed(1) : p.exclusiveM2.toFixed(4);
+    var sp = py ? redev2Pyeong(p.supplyM2).toFixed(1) : p.supplyM2.toFixed(4);
+    return "<tr>" +
+      '<th scope="row">' + esc(p.type) + '<span class="redev2-py">' + esc(p.pyeongType) + "</span></th>" +
+      "<td>" + ex + "</td><td>" + sp + "</td>" +
+      "<td>" + (p.join || "-") + "</td><td>" + (p.hold || "-") + "</td><td>" + (p.general || "-") + "</td><td>" + (p.rent || "-") + "</td>" +
+      '<td class="redev2-strong">' + p.total + "</td>" +
+      '<td class="redev2-price">' + esc(p.estPrice) + "</td></tr>";
+  }).join("");
+  var total = '<tr class="redev2-total"><th scope="row">합계</th><td></td><td></td><td>' + REDEV2_TOTALS.join + "</td><td>" + REDEV2_TOTALS.hold +
+    "</td><td>" + REDEV2_TOTALS.general + "</td><td>" + REDEV2_TOTALS.rent + '</td><td class="redev2-strong">' + REDEV2_TOTALS.total + "</td><td>-</td></tr>";
+  return '<section class="redev2-sec">' +
+    '<h4 class="redev2-h">평형별 공급계획 · 조합원 추정 분양가</h4>' +
+    '<p class="redev2-sub">전용·공급면적 단위: ' + u + " · 세대수는 관리처분계획 인가 고시(2026.5.12) 기준 · 표는 좌우로 밀어 전체를 볼 수 있어요</p>" +
+    '<div class="redev2-table-wrap" tabindex="0" role="region" aria-label="평형별 공급계획 표">' +
+      '<table class="redev2-table"><thead><tr>' +
+        "<th>평형</th><th>전용(" + u + ")</th><th>공급(" + u + ")</th><th>조합원</th><th>보류</th><th>일반</th><th>임대</th><th>계</th><th>추정 분양가</th>" +
+      "</tr></thead><tbody>" + rows + total + "</tbody></table></div>" +
+    '<p class="redev2-note">' + esc(REDEV2_EST_NOTE) + "</p></section>";
+}
+function redev2CardHTML(c) {
+  var info = REDEV2_INFO;
+  var html = '<article class="apt-card redev2-card" aria-label="원당2구역 사업 정보">' +
+    '<div class="apt-card-head">' +
+      '<div class="apt-card-title">' +
+        '<h3 class="apt-card-name">' + esc(info.name) + "</h3>" +
+        '<span class="apt-card-badge">' + esc(info.district) + "</span>" +
+        info.chips.map(function (ch) { return '<span class="apt-card-chip">' + esc(ch) + "</span>"; }).join("") +
+        '<span class="apt-card-tools">' + unitToggleHTML("is-sm") + "</span>" +
+      "</div>" +
+      '<p class="apt-card-addr">' + esc(info.address) + "</p>" +
+      '<p class="apt-card-note">' + esc(info.note) + "</p>" +
+    "</div>";
+  html += redev2SectionHTML("사업 개요", info.overview);
+  html += redev2SectionHTML("건축계획", info.building, info.buildingNote);
+  html += redev2SupplyHTML();
+  html += aptDiagramsHTML(c, info);
+  html += '<p class="apt-card-foot">공개 자료 기준 · 실제 계약 전 관리처분계획·감정평가 확인 권장 · 도면은 조합 안내 자료 참고용</p></article>';
+  return html;
+}
+function redev2UnitPlanHTML(c, plans, planIndex, diagramIndex) {
+  var i = Math.min(Math.max(Number(planIndex) || 0, 0), plans.length - 1);
+  var p = plans[i];
+  var py = isPyeongUnit();
+  var W = "\u2060";
+  var areaText = py
+    ? "공급 " + redev2Pyeong(p.supplyM2) + W + "평 / 전용 " + redev2Pyeong(p.exclusiveM2) + W + "평 (전용률 " + redev2Ratio(p) + "%)"
+    : "공급 " + p.supplyM2 + W + "㎡ / 전용 " + p.exclusiveM2 + W + "㎡ (전용률 " + redev2Ratio(p) + "%)";
+  var chips = plans.map(function (u, j) {
+    var on = j === i;
+    return '<button type="button" class="apt-unitplan-chip' + (on ? " is-active" : "") + '" data-unitplan-chip="' + j + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(u.type) + "</button>";
+  }).join("");
+  var mix = redev2MixText(p);
+  var priceHtml = p.estPrice && p.estPrice !== "-"
+    ? esc(p.estPrice) + " <small>(평균 평당 1,850만원 기준 추정)</small>"
+    : "임대 전용 (조합원 분양 없음)";
+  return '<div class="apt-unitplans" data-unitplans>' +
+    '<div class="apt-unitplan-chips" role="group" aria-label="평형 선택">' + chips + "</div>" +
+    '<button type="button" class="apt-diagram-open apt-unitplan-open" data-diagram-open="' + diagramIndex + '" aria-label="' + esc(c.name + " " + p.type + "타입 평면도 크게 보기") + '">' +
+      '<img class="apt-diagram-img apt-unitplan-img" data-diagram-img src="' + esc(p.url) + '" alt="' + esc(c.name + " " + p.type + "타입 평면도") + '" loading="lazy" decoding="async" draggable="false">' +
+      '<span class="apt-diagram-cta" aria-hidden="true">＋ 크게 보기 · 확대</span>' +
+    "</button>" +
+    '<div class="apt-unitplan-info" data-unitplan-info>' +
+      '<div class="apt-unitplan-head"><span class="apt-unitplan-type">' + esc(p.type) + " 타입 · " + esc(p.pyeongType) + '</span>' +
+        '<span class="apt-unitplan-badge">관리처분 인가 기준</span></div>' +
+      '<dl class="apt-unitplan-grid">' +
+        '<div class="apt-unitplan-item is-wide"><dt>면적</dt><dd data-unitplan-area>' + esc(areaText) + "</dd></div>" +
+        '<div class="apt-unitplan-item"><dt>공급세대수</dt><dd>' + esc(p.total + "세대") + "</dd></div>" +
+        '<div class="apt-unitplan-item"><dt>조합원 추정 분양가</dt><dd>' + priceHtml + "</dd></div>" +
+        '<div class="apt-unitplan-item is-wide"><dt>세대 구성</dt><dd>' + esc(mix) + "</dd></div>" +
+      "</dl>" +
+      '<p class="apt-unitplan-note">' + esc(REDEV2_EST_NOTE) + "</p>" +
+    "</div>" +
+  "</div>";
+}
+
 /* ── 아파트 '단지 정보 카드' (단지 선택 시 '단지 선택' 바 아래 표시) ──────────
    data/apt-complexes.json 을 한 번만 불러와 캐시한다.
    파일이 없거나 오류가 나도 사이트는 평소대로 정상 동작한다. */
@@ -2436,7 +2588,7 @@ let aptUnitPlanState = { key: "", index: 0 }; // 면적별 평면도에서 선�
 function loadAptInfo() {
   if (aptInfoPromise) return aptInfoPromise;
   aptInfoState = "loading";
-  aptInfoPromise = fetch("data/apt-complexes.json?v=20261223-1615", { cache: "force-cache" })
+  aptInfoPromise = fetch("data/apt-complexes.json?v=20261223-1740", { cache: "force-cache" })
     .then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
@@ -2458,6 +2610,12 @@ function loadAptInfo() {
 function aptInfoKeyOf(c) {
   if (!c || !c.district) return "";
   return c.district + "::" + c.name;
+}
+
+/* 단지 · 재개발 구역 상세정보 조회 (원당2구역은 apt-complexes.json 로딩과 무관하게 항상 표시) */
+function aptInfoOf(c) {
+  if (c && c.redev) return REDEV2_INFO;
+  return (aptInfoMap && aptInfoMap[aptInfoKeyOf(c)]) || {};
 }
 
 function formatAptDate(s) {
@@ -2584,7 +2742,7 @@ function aptDiagramsHTML(c, info) {
   var panel, caption;
   if (isUnitPlans) {
     panel = '<div class="apt-diagram-panel" id="apt-diagram-panel" role="tabpanel" aria-labelledby="apt-dtab-' + idx + '" data-diagram-panel>' +
-      aptUnitPlanHTML(c, plans, planIdx, idx, info) + "</div>";
+      (info.kind === "redev" ? redev2UnitPlanHTML(c, plans, planIdx, idx) : aptUnitPlanHTML(c, plans, planIdx, idx, info)) + "</div>";
     caption = "면적별 평면도 · " + (plans[planIdx].type || "") + "타입 · 탭하면 확대";
   } else {
     panel = '<div class="apt-diagram-panel" id="apt-diagram-panel" role="tabpanel" aria-labelledby="apt-dtab-' + idx + '" data-diagram-panel>' +
@@ -2597,7 +2755,7 @@ function aptDiagramsHTML(c, info) {
   }
   return '<div class="apt-diagrams" data-diagrams>' +
     '<div class="apt-diagrams-head">' +
-      '<span class="apt-diagrams-title">단지 도면</span>' +
+      '<span class="apt-diagrams-title">' + (info.kind === "redev" ? "사업 자료 · 도면" : "단지 도면") + "</span>" +
       '<span class="apt-diagrams-hint">탭을 눌러 도면을 바꾸고, 도면을 누르면 전체 화면으로 크게 볼 수 있어요</span>' +
     "</div>" +
     '<div class="apt-diagram-tabs" role="tablist" aria-label="단지 도면 종류">' + tabs + "</div>" +
@@ -2608,6 +2766,8 @@ function aptDiagramsHTML(c, info) {
 
 function currentAptInfoComplex() {
   if (state.complex === "전체") return null;
+  /* 재개발 → 원당2구역: 매물 유무와 상관없이 사업 정보 카드 표시 */
+  if (state.category === "재개발" && state.complex === "원당2구역" && redevZoneById("원당2구역")) return REDEV2_COMPLEX;
   if (state.category === "아파트") return aptComplexByName(state.complex);
   if (state.category === "입주권·분양권") {
     /* 입주권·분양권 → 고양더샵포레나(원당1구역) 선택 시에도 같은 단지 정보·도면 카드를 보여준다 */
@@ -2619,8 +2779,8 @@ function currentAptInfoComplex() {
 
 function currentAptDiagrams() {
   var c = currentAptInfoComplex();
-  if (!c || !aptInfoMap) return { c: null, list: [] };
-  var info = aptInfoMap[aptInfoKeyOf(c)] || {};
+  if (!c || (!c.redev && !aptInfoMap)) return { c: null, list: [] };
+  var info = aptInfoOf(c);
   var list = (Array.isArray(info.diagrams) ? info.diagrams : []).filter(function (d) { return d && d.url; });
   return { c: c, list: list };
 }
@@ -2631,7 +2791,7 @@ function selectAptDiagram(index) {
   index = Math.min(Math.max(Number(index) || 0, 0), cur.list.length - 1);
   var prev = cur.list[aptDiagramState.index];
   var next = cur.list[index];
-  var info = aptInfoMap[aptInfoKeyOf(cur.c)] || {};
+  var info = aptInfoOf(cur.c);
   var usesPlans = !!((next && next.type === "unitplans" && aptUnitPlansOf(info).length) || (prev && prev.type === "unitplans" && aptUnitPlansOf(info).length));
   aptDiagramState = { key: aptInfoKeyOf(cur.c), index: index };
   if (usesPlans) {
@@ -2667,7 +2827,7 @@ function selectAptDiagram(index) {
 function selectUnitPlan(index) {
   var cur = currentAptDiagrams();
   if (!cur.c || !cur.list.length) return;
-  var info = aptInfoMap[aptInfoKeyOf(cur.c)] || {};
+  var info = aptInfoOf(cur.c);
   var plans = aptUnitPlansOf(info);
   if (!plans.length) return;
   var next = Math.min(Math.max(Number(index) || 0, 0), plans.length - 1);
@@ -2740,7 +2900,7 @@ function openDiagramLightbox(index) {
   var url = d.url, label = d.label || "단지 도면";
   if (d.type === "unitplans") {
     /* 면적별 평면도는 현재 선택한 평형의 도면을 크게 연다 */
-    var info = aptInfoMap[aptInfoKeyOf(cur.c)] || {};
+    var info = aptInfoOf(cur.c);
     var plans = aptUnitPlansOf(info);
     if (plans.length) {
       var pi = Math.min(Math.max(aptUnitPlanState.index || 0, 0), plans.length - 1);
@@ -2751,7 +2911,7 @@ function openDiagramLightbox(index) {
   aptDiagramState = { key: aptInfoKeyOf(cur.c), index: i };
   diagramZoom = { scale: 1, fit: 1, nw: 0, nh: 0 };
   if (e.title) e.title.textContent = label;
-  if (e.sub) e.sub.textContent = cur.c.name + (cur.c.district ? " · " + cur.c.district : "");
+  if (e.sub) e.sub.textContent = cur.c.redev ? "원당2구역 주택재개발정비사업" : cur.c.name + (cur.c.district ? " · " + cur.c.district : "");
   if (e.label) e.label.textContent = "100%";
   e.img.style.width = "";
   e.img.style.height = "";
@@ -2770,6 +2930,12 @@ function renderAptInfoCard() {
   var wrap = $("#apt-info-card");
   if (!wrap) return;
   var c = currentAptInfoComplex();
+  if (c && c.redev) {
+    /* 원당2구역: 매물이 없어도 사업 정보 카드를 항상 보여준다 */
+    wrap.innerHTML = redev2CardHTML(c);
+    wrap.hidden = false;
+    return;
+  }
   if (!c || aptInfoState !== "ready" || !aptInfoMap) {
     wrap.hidden = true;
     wrap.innerHTML = "";
