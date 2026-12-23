@@ -2250,7 +2250,7 @@ let aptInfoPromise = null;
 function loadAptInfo() {
   if (aptInfoPromise) return aptInfoPromise;
   aptInfoState = "loading";
-  aptInfoPromise = fetch("data/apt-complexes.json?v=20261223-1220", { cache: "force-cache" })
+  aptInfoPromise = fetch("data/apt-complexes.json?v=20261223-1245", { cache: "force-cache" })
     .then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
@@ -2377,6 +2377,440 @@ function applyCategoryShortcut(category) {
   if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+/* ───────────────────────── 9-1. 예상 중개보수 · 취득세 계산기 ─────────────────────────
+   근거 법령·조례 (2026-12-23 공식 원문·공고 확인)
+   - 중개보수(주택): 「공인중개사법 시행규칙」 별표 1(시행 2021.10.19) ·
+     「경기도 주택 중개보수 등에 관한 조례」 별표 1(시행 2025.9.26.) — 매매·교환 0.6/0.5/0.4/0.5/0.6/0.7%,
+     임대차 등 0.5/0.4/0.3/0.4/0.5/0.6% (5천만원 미만 25만·20만원, 5천만~2억 80만원, 5천만~1억 30만원 한도)
+   - 중개보수(오피스텔): 같은 규칙 제20조 제4항·별표 2 — 전용 85㎡ 이하 + 전용 입식 부엌·전용 수세식 화장실·목욕시설:
+     매매·교환 0.5%, 임대차 0.4% / 그 외 0.9% 이내 협의
+   - 중개보수(그 외 토지·상가): 같은 규칙 제20조 제4항 제2호 — 0.9% 이내 협의
+   - 월세 거래금액: 같은 규칙 제20조 제5항 — 보증금 + (월세×100), 합산 5천만원 미만이면 보증금 + (월세×70)
+   - 취득세(주택 유상취득): 「지방세법」 제11조 제1항 제8호 — 6억 이하 1%, 6억 초과 9억 이하 (취득가액×2/3억−3)%,
+     9억 초과 3% (소수점 다섯째 자리 반올림)
+   - 취득세 중과: 같은 법 제13조의2 — 조정대상지역 2주택 8%·3주택 이상 12%,
+     비조정대상지역 3주택 8%·4주택 이상 12% (비조정 2주택은 일반세율)
+   - 지방교육세: 같은 법 제151조 제1항 제1호 — 주택 유상취득 취득세율의 10%(×50%×20%), 중과 0.4%,
+     그 외 (세율−2%)×20% (4% → 0.4%, 농지 3% → 0.2%)
+   - 농어촌특별세: 「농어촌특별세법」 제5조 — 전용 85㎡ 초과 주택만: 일반 0.2%, 8% 중과 0.6%, 12% 중과 1.0%
+     (85㎡ 이하 주택 비과세) / 상가·토지·오피스텔 0.2%
+   - 비주택·오피스텔 취득세: 취득세 4.0% + 지방교육세 0.4% + 농어촌특별세 0.2% = 4.6%
+     (오피스텔은 주거용·업무용 구분 없이 4.6%, 농지는 3.0% + 0.2% + 0.2% = 3.4%)
+   - 조정대상지역: 고양시 덕양구는 2022.11.14 해제 이후 미지정 (국토교통부 2026.12.18 보도자료·공고 2026-882호 기준)
+*/
+const BROKERAGE_HOUSING_SALE_TIERS = [
+  { below: 5000, label: "5천만원 미만", ratePct: 0.6, capWon: 250000 },
+  { below: 20000, label: "5천만원 이상 2억원 미만", ratePct: 0.5, capWon: 800000 },
+  { below: 90000, label: "2억원 이상 9억원 미만", ratePct: 0.4, capWon: 0 },
+  { below: 120000, label: "9억원 이상 12억원 미만", ratePct: 0.5, capWon: 0 },
+  { below: 150000, label: "12억원 이상 15억원 미만", ratePct: 0.6, capWon: 0 },
+  { below: Infinity, label: "15억원 이상", ratePct: 0.7, capWon: 0 }
+];
+const BROKERAGE_HOUSING_LEASE_TIERS = [
+  { below: 5000, label: "5천만원 미만", ratePct: 0.5, capWon: 200000 },
+  { below: 10000, label: "5천만원 이상 1억원 미만", ratePct: 0.4, capWon: 300000 },
+  { below: 60000, label: "1억원 이상 6억원 미만", ratePct: 0.3, capWon: 0 },
+  { below: 120000, label: "6억원 이상 12억원 미만", ratePct: 0.4, capWon: 0 },
+  { below: 150000, label: "12억원 이상 15억원 미만", ratePct: 0.5, capWon: 0 },
+  { below: Infinity, label: "15억원 이상", ratePct: 0.6, capWon: 0 }
+];
+
+/* 매물 카테고리 → 계산 구분: housing(주택) · officetel(오피스텔) · nonhousing(상가·토지·상가주택) · rights(입주권·분양권) */
+function calcListingKind(l) {
+  const cat = String(l && l.category || "");
+  if (cat === "오피스텔") return "officetel";
+  if (cat === "입주권·분양권") return "rights";
+  if (cat === "상가" || cat === "상가주택" || cat === "토지") return "nonhousing";
+  if (cat === "재개발") {
+    return /대지|토지|나대지|임야/.test(String(l.buildingUse || "")) ? "nonhousing" : "housing";
+  }
+  return "housing";
+}
+
+/* 월세 거래금액(환산보증금, 만원): 보증금 + 월세×100, 합산 5천만원 미만이면 보증금 + 월세×70 */
+function calcMonthlyRentDeposit(depositManwon, rentManwon) {
+  const dep = Number(depositManwon) || 0;
+  const rent = Number(rentManwon) || 0;
+  const firstPass = dep + rent * 100;
+  if (firstPass < 5000) return { amount: dep + rent * 70, multiplier: 70, firstPass: firstPass };
+  return { amount: firstPass, multiplier: 100, firstPass: firstPass };
+}
+
+/* 중개보수 상한 계산 (금액 단위: 만원 → 결과: 원) */
+function calcBrokerageQuote(l) {
+  const tx = effectiveTransaction(l);
+  let amountManwon = 0;
+  let conv = null;
+  if (tx === "월세") {
+    const dep = Number(l.deposit) || 0;
+    const rent = Number(l.rent) || 0;
+    if (dep <= 0 && rent <= 0) return null;
+    conv = calcMonthlyRentDeposit(dep, rent);
+    amountManwon = conv.amount;
+    if (amountManwon <= 0) return null;
+  } else {
+    amountManwon = Number(l.price) || 0;
+    if (amountManwon <= 0) return null;
+  }
+
+  const kind = calcListingKind(l);
+  const isSale = tx === "매매";
+  const area = Number(l.area) || 0;
+  let tiers = null;
+  let ratePct = 0;
+  let label = "";
+  let tierLabel = "";
+  let capWon = 0;
+  let officetelResidential = false;
+  let basis = "";
+
+  if (kind === "officetel") {
+    if (area > 0 && area <= 85) {
+      officetelResidential = true;
+      ratePct = isSale ? 0.5 : 0.4;
+      label = isSale ? "오피스텔 매매·교환" : "오피스텔 임대차";
+      tierLabel = "전용 85㎡ 이하(주거용 요건 충족 시)";
+    } else {
+      ratePct = 0.9;
+      label = "오피스텔(주택 외)";
+      tierLabel = area > 85 ? "전용 85㎡ 초과 · 0.9% 이내 협의" : "전용면적 확인 필요 · 0.9% 이내 협의";
+      basis = tierLabel;
+    }
+  } else if (kind === "nonhousing") {
+    ratePct = 0.9;
+    label = "주택 외(상가·토지 등)";
+    tierLabel = "0.9% 이내 협의";
+    basis = tierLabel;
+  } else {
+    tiers = isSale ? BROKERAGE_HOUSING_SALE_TIERS : BROKERAGE_HOUSING_LEASE_TIERS;
+    label = isSale ? "주택 매매·교환" : "주택 임대차";
+  }
+
+  let feeWon = 0;
+  if (tiers) {
+    let tier = tiers[tiers.length - 1];
+    for (let i = 0; i < tiers.length; i++) {
+      if (amountManwon < tiers[i].below) { tier = tiers[i]; break; }
+    }
+    ratePct = tier.ratePct;
+    capWon = tier.capWon || 0;
+    tierLabel = tier.label;
+    feeWon = Math.floor(amountManwon * 10000 * ratePct / 100 + 1e-6);
+    if (capWon && feeWon > capWon) feeWon = capWon;
+  } else {
+    feeWon = Math.floor(amountManwon * 10000 * ratePct / 100 + 1e-6);
+  }
+
+  return {
+    tx: tx, isSale: isSale, amountManwon: amountManwon, conv: conv,
+    kind: kind, area: area, ratePct: ratePct, label: label, tierLabel: tierLabel,
+    capWon: capWon, feeWon: feeWon, officetelResidential: officetelResidential
+  };
+}
+
+/* 주택 유상취득 기본세율(%) — 6억 이하 1%, 6~9억 누진, 9억 초과 3% */
+function calcHousingGeneralRatePct(priceManwon) {
+  if (priceManwon <= 60000) return 1;
+  if (priceManwon <= 90000) {
+    const pct = (priceManwon / 10000) * (2 / 3) - 3;
+    return Math.round(pct * 10000) / 10000;
+  }
+  return 3;
+}
+
+/* 예상 취득세 계산 (금액 단위: 만원 → 결과: 원)
+   opts = { kind, priceManwon, houseCount(1|2|3), adjusted(bool), over85(bool), farm(bool) } */
+function calcAcquisitionTax(opts) {
+  const priceManwon = Number(opts.priceManwon) || 0;
+  if (priceManwon <= 0) return null;
+  const kind = opts.kind;
+  const priceWon = priceManwon * 10000;
+
+  if (kind === "rights") return { applicable: false, reason: "rights" };
+
+  if (kind === "nonhousing" || kind === "officetel") {
+    const farm = !!opts.farm && kind === "nonhousing";
+    const acqRatePct = farm ? 3 : 4;
+    const eduRatePct = farm ? 0.2 : 0.4;
+    const ruralRatePct = 0.2;
+    const acqWon = Math.floor(priceWon * acqRatePct / 100 + 1e-6);
+    const eduWon = Math.floor(priceWon * eduRatePct / 100 + 1e-6);
+    const ruralWon = Math.floor(priceWon * ruralRatePct / 100 + 1e-6);
+    return {
+      applicable: true, kind: kind, tier: "flat", farm: farm,
+      acqRatePct: acqRatePct, eduRatePct: eduRatePct, ruralRatePct: ruralRatePct,
+      acqWon: acqWon, eduWon: eduWon, ruralWon: ruralWon,
+      totalWon: acqWon + eduWon + ruralWon
+    };
+  }
+
+  const generalPct = calcHousingGeneralRatePct(priceManwon);
+  const houseCount = Number(opts.houseCount) || 1;
+  const adjusted = !!opts.adjusted;
+  let tier = "general";
+  let acqRatePct = generalPct;
+  if (houseCount === 2 && adjusted) { tier = "mid8"; acqRatePct = 8; }
+  else if (houseCount >= 3) { tier = adjusted ? "heavy12" : "mid8"; acqRatePct = adjusted ? 12 : 8; }
+
+  const acqWon = Math.floor(priceWon * acqRatePct / 100 + 1e-6);
+  let eduRatePct, eduWon;
+  if (tier === "general") {
+    eduRatePct = Math.round(acqRatePct * 0.1 * 10000) / 10000;
+    eduWon = Math.floor(priceWon * acqRatePct * 0.5 * 0.2 / 100 + 1e-6);
+  } else {
+    eduRatePct = 0.4;
+    eduWon = Math.floor(priceWon * 0.4 / 100 + 1e-6);
+  }
+  let ruralRatePct = 0;
+  let ruralWon = 0;
+  if (opts.over85) {
+    ruralRatePct = tier === "general" ? 0.2 : (tier === "mid8" ? 0.6 : 1.0);
+    ruralWon = Math.floor(priceWon * ruralRatePct / 100 + 1e-6);
+  }
+  return {
+    applicable: true, kind: "housing", tier: tier, houseCount: houseCount, adjusted: adjusted,
+    over85: !!opts.over85, acqRatePct: acqRatePct, generalRatePct: generalPct,
+    eduRatePct: eduRatePct, ruralRatePct: ruralRatePct,
+    acqWon: acqWon, eduWon: eduWon, ruralWon: ruralWon,
+    totalWon: acqWon + eduWon + ruralWon
+  };
+}
+
+function formatCalcRate(pct) {
+  const n = Math.round(Number(pct) * 10000) / 10000;
+  return String(n) + "%";
+}
+
+function calcComma(value) {
+  return String(Math.round(Number(value) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+/* 계산기 전용 만원 표기 — 기기·브라우저 로케일에 관계없이 동일하게 표시 (78000 → 7억 8,000만원) */
+function calcManwonText(value) {
+  const v = Math.round(Number(value) || 0);
+  if (v <= 0) return "0만원";
+  const eok = Math.floor(v / 10000);
+  const man = v % 10000;
+  if (eok && man) return eok + "억 " + calcComma(man) + "만원";
+  if (eok) return eok + "억원";
+  return calcComma(man) + "만원";
+}
+
+/* 원 → { main: "약 OO만원", exact: "O,OOO,OOO원" } */
+function formatCalcMoney(won) {
+  const w = Math.max(0, Math.round(Number(won) || 0));
+  if (w < 10000) return { main: calcComma(w) + "원", exact: "" };
+  const man = Math.round(w / 10000);
+  return { main: "약 " + calcManwonText(man), exact: calcComma(w) + "원" };
+}
+
+function calcMoneyInnerHTML(won) {
+  const m = formatCalcMoney(won);
+  return '<strong class="calc-amt-main">' + esc(m.main) + '</strong>' +
+    (m.exact ? '<span class="calc-amt-exact">' + esc(m.exact) + '</span>' : '');
+}
+
+function calcChipHTML(field, value, label, active) {
+  return '<button type="button" class="calc-chip' + (active ? " is-active" : "") + '"' +
+    ' data-calc-chip="' + esc(field) + '" data-value="' + esc(value) + '"' +
+    ' aria-pressed="' + (active ? "true" : "false") + '">' + esc(label) + '</button>';
+}
+
+function calcReceiptRowHTML(label, rateText, amountHTML) {
+  return '<div class="calc-receipt-row"><dt>' + esc(label) +
+    (rateText ? '<span class="calc-rate">' + esc(rateText) + '</span>' : "") +
+    '</dt><dd>' + amountHTML + '</dd></div>';
+}
+
+function calcFeeFormulaHTML(quote, l) {
+  const amountText = calcManwonText(quote.amountManwon);
+  if (quote.tx === "월세") {
+    const dep = Number(l.deposit) || 0;
+    const rent = Number(l.rent) || 0;
+    const mulNote = quote.conv.multiplier === 70 ? " (×100 합산액 5,000만원 미만 → 70배 적용)" : "";
+    return '<p class="calc-formula">환산보증금 <strong>' + esc(amountText) + '</strong> = 보증금 ' +
+      esc(calcManwonText(dep)) + " + 월세 " + esc(calcManwonText(rent)) + " × " + quote.conv.multiplier + esc(mulNote) + '</p>' +
+      '<p class="calc-formula calc-formula-sub">' + esc(amountText) + " × " + esc(formatCalcRate(quote.ratePct)) +
+      (quote.tierLabel ? " · " + esc(quote.tierLabel) : "") +
+      (quote.capWon ? " · 한도액 " + esc(calcManwonText(quote.capWon / 10000)) : "") + '</p>';
+  }
+  const priceWord = quote.tx === "전세" ? "전세금" : "매매가";
+  const txLabel = quote.tx === "전세" ? "주택 임대차" : quote.label;
+  return '<p class="calc-formula">' + esc(priceWord) + " " + esc(amountText) + " × " + esc(formatCalcRate(quote.ratePct)) +
+    " · " + esc(txLabel) + " · " + esc(quote.tierLabel) +
+    (quote.capWon ? " · 한도액 " + esc(calcManwonText(quote.capWon / 10000)) : "") + '</p>';
+}
+
+function calcHousingTaxHTML(l, quote, tax, state) {
+  const houseChips = calcChipHTML("house", "1", "1주택", state.houseCount === 1) +
+    calcChipHTML("house", "2", "2주택", state.houseCount === 2) +
+    calcChipHTML("house", "3", "3주택 이상", state.houseCount >= 3);
+  const adjustedChips = calcChipHTML("adjusted", "0", "비조정", !state.adjusted) +
+    calcChipHTML("adjusted", "1", "조정대상", state.adjusted);
+  const overChips = calcChipHTML("over85", "0", "아니오", !state.over85) +
+    calcChipHTML("over85", "1", "예 (85㎡ 초과)", state.over85);
+
+  let pill = "";
+  if (tax.tier === "general") {
+    pill = (tax.houseCount === 1 ? "1주택" : "2주택 · 비조정 일반세율") + " · " + formatCalcRate(tax.acqRatePct);
+  } else if (tax.tier === "mid8") {
+    pill = (state.adjusted ? "조정대상 2주택" : "비조정 3주택") + " · 8%";
+  } else {
+    pill = "조정대상 3주택 이상 · 12%";
+  }
+
+  const hints = [];
+  hints.push("고양시 덕양구는 현행 조정대상지역이 아닙니다(2022.11.14 해제 · 2026.12 기준).");
+  if (tax.tier === "general" && state.houseCount === 2 && !state.adjusted) {
+    hints.push("비조정지역 2주택은 1주택과 같은 일반세율입니다(조정대상지역 2주택부터 8% 중과).");
+  }
+  if (tax.tier === "general" && quote.amountManwon > 60000 && quote.amountManwon <= 90000) {
+    hints.push("6억 초과 9억 이하 세율 = (취득가액 × 2/3억 − 3)% (소수점 다섯째 자리 반올림).");
+  }
+  if (tax.tier === "mid8" && !state.adjusted && state.houseCount >= 3) {
+    hints.push("비조정지역 4주택 이상은 12%가 적용됩니다.");
+  }
+  if (tax.tier !== "general") {
+    hints.push("다주택 중과는 일시적 2주택 등 예외가 있으며, 조정대상지역 여부는 취득일 기준입니다.");
+  }
+  hints.push("전용 85㎡ 초과 주택만 농어촌특별세가 부과되며, 85㎡ 이하는 비과세입니다.");
+
+  const ruralHTML = tax.over85
+    ? calcMoneyInnerHTML(tax.ruralWon)
+    : '<strong class="calc-amt-main">0원</strong><span class="calc-amt-note">전용 85㎡ 이하 비과세</span>';
+
+  return '<div class="calc-block calc-tax">' +
+    '<div class="calc-block-head"><h4 class="calc-block-title">예상 취득세</h4>' +
+      '<span class="calc-pill calc-pill-tax">' + esc(pill) + '</span></div>' +
+    '<div class="calc-chip-group"><span class="calc-chip-label">주택 수</span>' +
+      '<div class="calc-chip-row" role="group" aria-label="주택 수">' + houseChips + '</div></div>' +
+    '<div class="calc-chip-group"><span class="calc-chip-label">조정대상지역</span>' +
+      '<div class="calc-chip-row" role="group" aria-label="조정대상지역">' + adjustedChips + '</div></div>' +
+    '<div class="calc-chip-group"><span class="calc-chip-label">전용 85㎡ 초과</span>' +
+      '<div class="calc-chip-row" role="group" aria-label="전용면적 85제곱미터 초과 여부">' + overChips + '</div></div>' +
+    '<dl class="calc-receipt">' +
+      calcReceiptRowHTML("취득세", formatCalcRate(tax.acqRatePct), calcMoneyInnerHTML(tax.acqWon)) +
+      calcReceiptRowHTML("지방교육세", tax.tier === "general" ? "취득세율의 10%" : formatCalcRate(tax.eduRatePct), calcMoneyInnerHTML(tax.eduWon)) +
+      calcReceiptRowHTML("농어촌특별세", tax.over85 ? formatCalcRate(tax.ruralRatePct) : "비과세", ruralHTML) +
+      '<div class="calc-receipt-row calc-receipt-total"><dt>취득세 합계</dt><dd>' + calcMoneyInnerHTML(tax.totalWon) + '</dd></div>' +
+    '</dl>' +
+    hints.map(function (t) { return '<p class="calc-hint">※ ' + esc(t) + '</p>'; }).join("") +
+  '</div>';
+}
+
+function calcFlatTaxHTML(l, quote, tax) {
+  const kind = quote.kind;
+  let pill = tax.farm ? "농지 유상취득 3.4%" : "비주택 유상취득 4.6%";
+  let note = "";
+  if (kind === "officetel") {
+    pill = "오피스텔 유상취득 4.6%";
+    note = "오피스텔은 건축물대장상 업무시설로 취득세 4.6%(주거용·업무용 동일, 다주택 중과 없음)가 적용됩니다. 주거용으로 주택분 재산세를 내는 오피스텔은 이후 다른 주택 취득 시 주택 수에 가산됩니다.";
+  } else if (l.category === "상가주택") {
+    note = "주택 면적이 건물 면적의 1/2 이상인 상가주택은 주택 요율·주택 취득세율이 적용됩니다.";
+  } else if (l.category === "토지") {
+    note = "토지가 농지인 경우 취득세 3.0% + 지방교육세 0.2% + 농어촌특별세 0.2% = 3.4%가 적용됩니다.";
+  }
+  return '<div class="calc-block calc-tax">' +
+    '<div class="calc-block-head"><h4 class="calc-block-title">예상 취득세</h4>' +
+      '<span class="calc-pill calc-pill-tax">' + esc(pill) + '</span></div>' +
+    '<dl class="calc-receipt">' +
+      calcReceiptRowHTML("취득세", formatCalcRate(tax.acqRatePct), calcMoneyInnerHTML(tax.acqWon)) +
+      calcReceiptRowHTML("지방교육세", formatCalcRate(tax.eduRatePct), calcMoneyInnerHTML(tax.eduWon)) +
+      calcReceiptRowHTML("농어촌특별세", formatCalcRate(tax.ruralRatePct), calcMoneyInnerHTML(tax.ruralWon)) +
+      '<div class="calc-receipt-row calc-receipt-total"><dt>취득세 합계</dt><dd>' + calcMoneyInnerHTML(tax.totalWon) + '</dd></div>' +
+    '</dl>' +
+    (note ? '<p class="calc-hint">※ ' + esc(note) + '</p>' : "") +
+  '</div>';
+}
+
+function calcBodyHTML(l, quote, state) {
+  if (!quote) {
+    return '<p class="calc-empty">가격 협의 매물은 상담 시 안내해 드립니다.</p>';
+  }
+
+  const feeMain = formatCalcMoney(quote.feeWon);
+  let h = "";
+
+  /* 1) 중개보수 상한 */
+  h += '<div class="calc-block calc-fee">' +
+    '<div class="calc-block-head"><h4 class="calc-block-title">예상 중개보수 상한</h4>' +
+      '<span class="calc-pill">' + esc(quote.label) + ' ' + esc(formatCalcRate(quote.ratePct)) + '</span></div>' +
+    '<div class="calc-figure"><strong class="calc-figure-main">' + esc(feeMain.main) + '</strong>' +
+      (feeMain.exact ? '<span class="calc-figure-exact">' + esc(feeMain.exact) + '</span>' : "") + '</div>' +
+    calcFeeFormulaHTML(quote, l) +
+    (quote.kind === "officetel"
+      ? '<p class="calc-hint">※ 전용 85㎡ 이하이면서 전용입식 부엌·전용수세식 화장실·목욕시설을 갖춘 오피스텔은 매매 0.5%·임대차 0.4%, 그 외(업무용 등)는 0.9% 이내 협의입니다.</p>'
+      : "") +
+    (l.transaction === "단기임대" ? '<p class="calc-hint">※ 단기임대는 월세로 계산했습니다.</p>' : "") +
+  '</div>';
+
+  /* 2) 취득세 (매매만) */
+  let tax = null;
+  if (quote.isSale) {
+    const farm = quote.kind === "nonhousing" && /농지/.test(String(l.buildingUse || "") + " " + String(l.title || ""));
+    tax = calcAcquisitionTax({
+      kind: quote.kind, priceManwon: quote.amountManwon,
+      houseCount: state.houseCount, adjusted: state.adjusted, over85: state.over85, farm: farm
+    });
+    if (tax && tax.applicable && tax.kind === "housing") h += calcHousingTaxHTML(l, quote, tax, state);
+    else if (tax && tax.applicable) h += calcFlatTaxHTML(l, quote, tax);
+    else if (tax && tax.reason === "rights") {
+      h += '<p class="calc-hint calc-hint-box">※ 입주권·분양권 자체는 취득세 과세대상이 아니며, 주택 완공·취득 시점에 취득세가 부과됩니다.</p>';
+    }
+  }
+
+  /* 3) 총 예상 부대비용 / 임대차 안내 */
+  if (quote.isSale && tax && tax.applicable) {
+    const grand = formatCalcMoney(quote.feeWon + tax.totalWon);
+    h += '<div class="calc-grand">' +
+      '<div class="calc-grand-row"><span>중개보수 상한</span><span>' + esc(feeMain.main) + '</span></div>' +
+      '<div class="calc-grand-row"><span>취득세 합계</span><span>' + esc(formatCalcMoney(tax.totalWon).main) + '</span></div>' +
+      '<div class="calc-grand-total"><span>총 예상 부대비용(참고)</span><strong>' + esc(grand.main) + '</strong></div>' +
+      '<p class="calc-grand-note">중개보수는 매도인·매수인 각각 부담(한쪽 기준 상한)이며, 합계는 매수인 부담 기준 참고 금액입니다.</p>' +
+    '</div>';
+  } else if (!quote.isSale) {
+    h += '<p class="calc-hint calc-hint-box">※ 전세·월세(임대차)는 취득세가 발생하지 않습니다. (취득세는 매매 시 발생)</p>';
+  }
+
+  /* 4) 공통 안내 */
+  const isHousingSale = quote.isSale && tax && tax.applicable && tax.kind === "housing";
+  h += '<ul class="calc-notes">' +
+    '<li>법정 상한 기준 · 실제 보수는 한도 내 협의 · 부가세(VAT 10%) 별도(간이과세자는 별도 안내)</li>' +
+    (isHousingSale
+      ? '<li>※ 생애최초 주택구입 취득세 감면: 본인·배우자 무주택, 취득가액 12억원 이하 주택은 최대 200만원(전용 60㎡ 이하 공동주택 등 일부 300만원) 감면 가능 — 조건 충족 시에만 적용되므로 위 금액에는 반영하지 않았습니다.</li>'
+      : "") +
+    '<li>※ 소유권 이전등기 ‘등록세’는 현재 취득세에 통합되어 별도 부과되지 않으며, 국민주택채권·인지세·법무사 보수 등 등기 부대비용은 별도입니다.</li>' +
+    '<li>예상 참고 금액입니다. 실제 세액·보수는 계약 조건·감면 여부 등에 따라 달라지므로 위택스·세무사·중개사무소 확인을 권장합니다.</li>' +
+  '</ul>';
+
+  return h;
+}
+
+function modalCalcHTML(l) {
+  const quote = calcBrokerageQuote(l);
+  const state = { houseCount: 1, adjusted: false, over85: (Number(l.area) || 0) > 85 };
+  return '<section class="modal-calc" data-calc data-listing-id="' + esc(l.id) + '"' +
+      ' data-house="' + state.houseCount + '" data-adjusted="' + (state.adjusted ? "1" : "0") + '"' +
+      ' data-over85="' + (state.over85 ? "1" : "0") + '" aria-label="예상 중개보수 · 취득세 안내">' +
+    '<div class="calc-head">' +
+      '<h3 class="modal-h3"><span class="calc-ico" aria-hidden="true">🧮</span>예상 중개보수 · 취득세 안내</h3>' +
+      '<span class="calc-law">경기도 법정 상한 기준</span>' +
+    '</div>' +
+    '<div class="calc-body" data-calc-body>' + calcBodyHTML(l, quote, state) + '</div>' +
+  '</section>';
+}
+
+function refreshCalcSection(calcEl, l) {
+  const body = $("[data-calc-body]", calcEl);
+  if (!body || !l) return;
+  const state = {
+    houseCount: Number(calcEl.dataset.house) || 1,
+    adjusted: calcEl.dataset.adjusted === "1",
+    over85: calcEl.dataset.over85 === "1"
+  };
+  body.innerHTML = calcBodyHTML(l, calcBrokerageQuote(l), state);
+}
+
 /* ───────────────────────── 10. 상세 모달 ───────────────────────── */
 function modalMediaHTML(l, meta) {
   const photos = normalizePhotos(l.photos);
@@ -2498,6 +2932,7 @@ function modalHTML(l) {
       '<dl class="modal-specs">' +
         specs.map(function (s) { return "<div><dt>" + esc(s.label) + "</dt><dd>" + esc(s.val) + "</dd></div>"; }).join("") +
       "</dl>" +
+      modalCalcHTML(l) +
       '<h3 class="modal-h3">매물 소개</h3>' +
       '<p class="modal-desc">' + esc(l.description || "자세한 매물 설명은 상담 시 안내해 드립니다.").replace(/\n/g, "<br>") + "</p>" +
       (listingTagsForDisplay(l).length
@@ -3266,6 +3701,22 @@ function bindEvents() {
   }
   if (modalContent) {
     modalContent.addEventListener("click", function (e) {
+      const calcChip = e.target.closest("[data-calc-chip]");
+      if (calcChip) {
+        const calcEl = calcChip.closest("[data-calc]");
+        if (calcEl) {
+          const field = calcChip.dataset.calcChip;
+          const value = calcChip.dataset.value;
+          if (field === "house") calcEl.dataset.house = value;
+          else if (field === "adjusted") calcEl.dataset.adjusted = value;
+          else if (field === "over85") calcEl.dataset.over85 = value;
+          const calcListing = listings.find(function (x) { return x.id === calcEl.dataset.listingId; });
+          refreshCalcSection(calcEl, calcListing);
+          const restored = calcEl.querySelector('[data-calc-chip="' + field + '"][data-value="' + value + '"]');
+          if (restored) restored.focus({ preventScroll: true });
+        }
+        return;
+      }
       const prevBtn = e.target.closest("[data-gallery-prev]");
       if (prevBtn) { stepGallery(-1); return; }
       const nextBtn = e.target.closest("[data-gallery-next]");

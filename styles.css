@@ -1390,3 +1390,74 @@ body.modal-open { overflow: hidden; }
 .modal-agency-note { margin: 10px 0 0; padding-top: 9px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: 11px; line-height: 1.55; color: rgba(255, 255, 255, .55); }
 .modal-specs dd { overflow-wrap: anywhere; }
 .source-badge[data-state="local"] { background: var(--bg); border-color: var(--line-strong); color: var(--gray-700); }
+
+/* ───────────── 예상 중개보수 · 취득세 계산기 (매물 상세 모달) ───────────── */
+.modal-calc {
+  margin: 0 0 18px; padding: 15px 15px 13px;
+  background: linear-gradient(180deg, #FFFDF7 0%, var(--gold-soft) 100%);
+  border: 1px solid #E9D9AE; border-radius: 14px; color: var(--charcoal-950);
+}
+.calc-head { display: flex; align-items: center; justify-content: space-between; gap: 6px 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.calc-head .modal-h3 { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 14.5px; letter-spacing: -.01em; }
+.calc-ico { font-size: 16px; line-height: 1; }
+.calc-law { flex-shrink: 0; font-size: 10.5px; font-weight: 800; color: var(--gold-dark); background: #fff; border: 1px solid #EAD9AE; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.calc-empty { margin: 2px 0; font-size: 13px; line-height: 1.6; color: var(--gray-600); }
+.calc-block { margin-top: 8px; padding: 12px 12px 10px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.calc-block:first-child { margin-top: 0; }
+.calc-block-head { display: flex; align-items: center; justify-content: space-between; gap: 5px 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.calc-block-title { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--charcoal-900); letter-spacing: -.01em; }
+.calc-pill { font-size: 11px; font-weight: 800; color: var(--gold-dark); background: var(--gold-soft); border: 1px solid #EAD9AE; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.calc-pill-tax { color: var(--charcoal-900); background: var(--charcoal-100); border-color: var(--line-strong); }
+.calc-figure { display: flex; align-items: baseline; gap: 4px 8px; flex-wrap: wrap; margin: 2px 0 4px; }
+.calc-figure-main { font-size: 25px; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; color: var(--charcoal-950); }
+.calc-figure-exact { font-size: 12px; font-weight: 600; color: var(--gray-500); }
+.calc-formula { margin: 2px 0 0; font-size: 12px; line-height: 1.55; color: var(--gray-600); word-break: keep-all; overflow-wrap: anywhere; }
+.calc-formula strong { font-weight: 800; color: var(--charcoal-900); }
+.calc-formula-sub { margin-top: 1px; color: var(--gray-500); }
+.calc-chip-group { display: flex; align-items: center; gap: 4px 8px; flex-wrap: wrap; margin: 0 0 6px; }
+.calc-chip-label { flex: 0 0 86px; font-size: 11.5px; font-weight: 700; color: var(--gray-500); }
+.calc-chip-row { display: flex; flex: 1 1 190px; flex-wrap: wrap; gap: 5px; min-width: 0; }
+.calc-chip {
+  appearance: none; -webkit-appearance: none; border: 1px solid var(--line-strong); background: #fff;
+  color: var(--charcoal-800); font-family: inherit; font-size: 12px; font-weight: 700; line-height: 1.2;
+  padding: 6px 9px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.calc-chip:hover { border-color: var(--gold-hover); }
+.calc-chip:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(229, 184, 75, .42); }
+.calc-chip.is-active { background: var(--charcoal-900); border-color: var(--charcoal-900); color: #fff; }
+.calc-receipt { margin: 8px 0 0; padding: 8px 0 0; border-top: 1px dashed var(--line-strong); }
+.calc-receipt > div { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 5px 0; }
+.calc-receipt dt { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 600; color: var(--gray-700); line-height: 1.45; }
+.calc-receipt dt .calc-rate { margin-left: 4px; font-size: 11px; font-weight: 700; color: var(--gray-500); }
+.calc-receipt dd { flex: 0 1 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; margin: 0; text-align: right; }
+.calc-amt-main { font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; color: var(--charcoal-950); white-space: nowrap; }
+.calc-amt-exact { font-size: 11px; font-weight: 600; color: var(--gray-500); white-space: nowrap; }
+.calc-amt-note { font-size: 10.5px; font-weight: 600; color: var(--gray-500); }
+.calc-receipt-total { margin-top: 4px; padding-top: 8px !important; border-top: 1px solid var(--line-strong); }
+.calc-receipt-total dt { font-weight: 800; color: var(--charcoal-950); }
+.calc-receipt-total .calc-amt-main { font-size: 15.5px; }
+.calc-hint { margin: 6px 0 0; font-size: 11px; line-height: 1.55; color: var(--gray-500); word-break: keep-all; overflow-wrap: anywhere; }
+.calc-hint-box { padding: 9px 10px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.calc-grand { margin-top: 8px; padding: 11px 12px 10px; background: var(--charcoal-900); color: #F3F1EA; border-radius: 12px; }
+.calc-grand-row { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; font-size: 12px; color: rgba(255, 255, 255, .72); }
+.calc-grand-row span:last-child { color: #fff; font-weight: 700; white-space: nowrap; }
+.calc-grand-total { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 7px; padding-top: 9px; border-top: 1px solid rgba(255, 255, 255, .16); font-size: 12.5px; font-weight: 700; color: var(--gold-light); }
+.calc-grand-total strong { font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: var(--gold); white-space: nowrap; }
+.calc-grand-note { margin: 7px 0 0; font-size: 10.5px; line-height: 1.5; color: rgba(255, 255, 255, .55); word-break: keep-all; }
+.calc-notes { margin: 10px 0 0; padding: 0 0 0 14px; list-style: disc; }
+.calc-notes li { margin: 0 0 4px; font-size: 10.5px; line-height: 1.55; color: var(--gray-500); word-break: keep-all; overflow-wrap: anywhere; }
+.calc-notes li:last-child { margin-bottom: 0; }
+
+@media (max-width: 720px) {
+  .modal-calc { padding: 13px 11px 11px; border-radius: 13px; }
+  .calc-head .modal-h3 { font-size: 14px; }
+  .calc-law { font-size: 10px; }
+  .calc-block { padding: 11px 10px 9px; }
+  .calc-chip-label { flex: 0 0 100%; }
+  .calc-chip-row { flex: 1 1 100%; }
+  .calc-chip { font-size: 11.5px; padding: 6px 8px; }
+  .calc-figure-main { font-size: 22px; }
+  .calc-grand-total { font-size: 12px; }
+  .calc-grand-total strong { font-size: 17px; }
+}
