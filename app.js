@@ -588,13 +588,14 @@ function areaTypesText(list) {
 function formatArea(area) {
   const n = Number(area) || 0;
   if (!n) return "-";
+  const W = "\u2060"; /* 숫자·단위 사이 줄바꿈 방지 (예: 83.5㎡ 가 두 줄로 찢어지지 않게) */
   const num = Number(n.toFixed(2)).toLocaleString("ko-KR");
   if (isPyeongUnit()) {
     const py = Number((n / SQM_PER_PYEONG).toFixed(1)).toLocaleString("ko-KR");
-    return py + "평 (" + num + "㎡)";
+    return py + W + "평 (" + num + W + "㎡)";
   }
   const pyeong = Math.round(n / SQM_PER_PYEONG);
-  return num + "㎡ (" + pyeong + "평)";
+  return num + W + "㎡ (" + pyeong + W + "평)";
 }
 
 function syncUnitToggles() {
@@ -2350,7 +2351,7 @@ let aptInfoPromise = null;
 function loadAptInfo() {
   if (aptInfoPromise) return aptInfoPromise;
   aptInfoState = "loading";
-  aptInfoPromise = fetch("data/apt-complexes.json?v=20261223-1254", { cache: "force-cache" })
+  aptInfoPromise = fetch("data/apt-complexes.json?v=20261223-1258", { cache: "force-cache" })
     .then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
