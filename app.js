@@ -544,6 +544,12 @@ let areaUnit = "sqm";
 try {
   if (window.localStorage && localStorage.getItem(AREA_UNIT_KEY) === "pyeong") areaUnit = "pyeong";
 } catch (e) { /* 저장소 접근 불가 시 기본값 ㎡ */ }
+function markAreaUnit() {
+  try {
+    if (typeof document !== "undefined" && document.documentElement) document.documentElement.setAttribute("data-area-unit", areaUnit);
+  } catch (e) { /* 무시 */ }
+}
+markAreaUnit();
 
 function isPyeongUnit() { return areaUnit === "pyeong"; }
 
@@ -634,6 +640,7 @@ function setAreaUnit(unit) {
   try {
     if (window.localStorage) localStorage.setItem(AREA_UNIT_KEY, areaUnit);
   } catch (e) { /* 저장 실패해도 이번 화면에서는 적용 */ }
+  markAreaUnit();
   refreshAreaUnitViews();
 }
 
@@ -2343,7 +2350,7 @@ let aptInfoPromise = null;
 function loadAptInfo() {
   if (aptInfoPromise) return aptInfoPromise;
   aptInfoState = "loading";
-  aptInfoPromise = fetch("data/apt-complexes.json?v=20261223-1251", { cache: "force-cache" })
+  aptInfoPromise = fetch("data/apt-complexes.json?v=20261223-1254", { cache: "force-cache" })
     .then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();

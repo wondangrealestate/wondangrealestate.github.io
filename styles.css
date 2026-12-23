@@ -530,6 +530,8 @@ svg:not(.art):not(.map-svg) {
 .card-specs li:first-child { padding-left: 0; border-left: 0; }
 .card-specs span { color: var(--gray-400); font-size: 11px; font-weight: 600; }
 .card-specs strong { color: var(--gray-800); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 평 모드 카드의 면적 "25.3평 (83.5㎡)" 이 잘리지 않도록 첫 항목(면적)은 줄바꿈 허용 */
+html[data-area-unit="pyeong"] .card-specs li:first-child strong { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; }
 
 .card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
 .tag { font-size: 12px; font-weight: 600; color: var(--charcoal-800); background: var(--charcoal-100); padding: 3px 8px; border-radius: 999px; }
