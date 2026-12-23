@@ -1200,9 +1200,9 @@ body.modal-open { overflow: hidden; }
   #listings .section-head { margin-bottom: 12px; gap: 8px 12px; align-items: center; }
   #listings .section-eyebrow, #listings .section-desc { display: none; }
   #listings .section-head h2 { margin: 0; font-size: 24px; }
-  .category-tabs { flex-wrap: wrap; overflow: visible; gap: 4px; margin: 0; padding: 0; }
+  .category-tabs { flex-wrap: wrap; overflow: visible; gap: 3px; margin: 0; padding: 0; }
   .cat-break { display: block; flex: 0 0 100%; width: 100%; height: 0; }
-  .cat-tab { flex-shrink: 0; gap: 4px; padding: 6px 8px; font-size: 12.5px; }
+  .cat-tab { flex-shrink: 0; gap: 3px; padding: 6px 6px; font-size: 12.5px; letter-spacing: -.01em; }
   .cat-tab .cat-count { font-size: 11px; padding: 1px 4px; }
   .region-row { gap: 8px 10px; }
   .search-box input { padding: 0 38px; }
