@@ -2235,6 +2235,104 @@ function renderListings() {
 
   // 샘플 매물이 실제로 표시될 때만 샘플 안내 문구를 보여줍니다.
   if (sampleNotice) sampleNotice.hidden = !(dataSource !== "sheet" && listings.some(function (l) { return l.isSample; }));
+
+  // 아파트 단지 선택 시 '단지 정보 카드' 갱신
+  renderAptInfoCard();
+}
+
+/* ── 아파트 '단지 정보 카드' (단지 선택 시 '단지 선택' 바 아래 표시) ──────────
+   data/apt-complexes.json 을 한 번만 불러와 캐시한다.
+   파일이 없거나 오류가 나도 사이트는 평소대로 정상 동작한다. */
+let aptInfoMap = null;
+let aptInfoState = "idle"; // idle | loading | ready | error
+let aptInfoPromise = null;
+
+function loadAptInfo() {
+  if (aptInfoPromise) return aptInfoPromise;
+  aptInfoState = "loading";
+  aptInfoPromise = fetch("data/apt-complexes.json", { cache: "force-cache" })
+    .then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      aptInfoMap = (data && data.complexes) ? data.complexes : {};
+      aptInfoState = "ready";
+      renderAptInfoCard();
+    })
+    .catch(function (err) {
+      aptInfoState = "error";
+      aptInfoMap = null;
+      console.warn("[원당역 부동산] 단지 상세정보를 불러오지 못했습니다:", err);
+      renderAptInfoCard();
+    });
+  return aptInfoPromise;
+}
+
+function aptInfoKeyOf(c) {
+  if (!c || !c.district) return "";
+  return c.district + "::" + c.name;
+}
+
+function formatAptDate(s) {
+  var t = String(s || "").trim();
+  if (/^\d{4}$/.test(t)) return t + "년";
+  if (/^\d{4}-\d{2}$/.test(t)) return t.replace("-", ".");
+  if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t.replace(/-/g, ".");
+  return t;
+}
+
+function aptInfoCardHTML(c, info) {
+  var chips = [];
+  if (c.district === "성사동" || c.district === "주교동") {
+    chips.push('<span class="apt-card-badge">' + esc(c.district) + "</span>");
+  }
+  (info.chips || []).forEach(function (ch) {
+    if (!ch) return;
+    chips.push('<span class="apt-card-chip">' + esc(ch) + "</span>");
+  });
+  var rows = [
+    ["준공", formatAptDate(info.approvalDate)],
+    ["세대수", info.households],
+    ["주차", info.parking],
+    ["난방", info.heating],
+    ["건설사", info.builder],
+    ["용적률 · 건폐율", info.farBcr ? String(info.farBcr).replace(/^용적률\s*/, "").replace(" · 건폐율 ", " / ") : ""],
+    ["원당역 거리", info.stationWalk]
+  ].filter(function (r) { return r[1]; });
+
+  var html = '<article class="apt-card" aria-label="단지 정보">' +
+    '<div class="apt-card-head">' +
+      '<div class="apt-card-title">' +
+        '<h3 class="apt-card-name">' + esc(c.name) + "</h3>" +
+        chips.join("") +
+      "</div>" +
+      (info.address ? '<p class="apt-card-addr">' + esc(info.address) + "</p>" : "") +
+      (info.note ? '<p class="apt-card-note">' + esc(info.note) + "</p>" : "") +
+    "</div>";
+  if (rows.length) {
+    html += '<dl class="apt-card-grid">' + rows.map(function (r) {
+      return '<div class="apt-card-item"><dt>' + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>";
+    }).join("") + "</dl>";
+  } else {
+    html += '<p class="apt-card-empty">상세정보 확인 중입니다. 전화/문자로 문의 주세요.</p>';
+  }
+  html += '<p class="apt-card-foot">공개 자료 기준 · 실제 계약 전 건축물대장 확인 권장</p></article>';
+  return html;
+}
+
+function renderAptInfoCard() {
+  var wrap = $("#apt-info-card");
+  if (!wrap) return;
+  var c = (state.category === "아파트" && state.complex !== "전체") ? aptComplexByName(state.complex) : null;
+  if (!c || aptInfoState !== "ready" || !aptInfoMap) {
+    wrap.hidden = true;
+    wrap.innerHTML = "";
+    return;
+  }
+  var info = aptInfoMap[aptInfoKeyOf(c)] || { name: c.name, district: c.district, chips: [] };
+  wrap.innerHTML = aptInfoCardHTML(c, info);
+  wrap.hidden = false;
 }
 
 function resetFilters() {
@@ -3381,4 +3479,5 @@ document.addEventListener("DOMContentLoaded", function () {
   renderQuickCats({});
   loadLeaflet();
   loadListings();
+  loadAptInfo();
 });

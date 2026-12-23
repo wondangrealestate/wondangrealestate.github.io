@@ -11,7 +11,7 @@
       clients.claim().
    ========================================================================== */
 
-const SW_VERSION = 'v1-20261223-1142';
+const SW_VERSION = 'v1-20261223-1206';
 const CACHE_PREFIX = 'wondang-static-';
 const CACHE_NAME = CACHE_PREFIX + SW_VERSION;
 
@@ -21,6 +21,7 @@ const PRECACHE_URLS = [
   '/index.html',
   '/styles.css',
   '/app.js',
+  '/data/apt-complexes.json',
   '/manifest.webmanifest',
   '/images/icons/icon-192.png',
   '/images/icons/icon-512.png',

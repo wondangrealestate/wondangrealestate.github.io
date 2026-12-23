@@ -931,6 +931,50 @@ body.modal-open { overflow: hidden; }
 .apt-row-check { color: var(--gold-dark); font-weight: 800; font-size: 15px; flex-shrink: 0; }
 .apt-list-empty { margin: 0; padding: 22px 8px; text-align: center; font-size: 13px; color: var(--gray-500); font-weight: 600; }
 
+/* ───────────── 아파트 '단지 정보 카드' (단지 선택 시 표시) ───────────── */
+.apt-info-card { margin-top: 2px; }
+.apt-info-card[hidden] { display: none; }
+.apt-card {
+  position: relative; overflow: hidden;
+  border-radius: 16px; padding: 16px 18px 11px;
+  background: linear-gradient(150deg, var(--charcoal-900) 0%, var(--charcoal-950) 72%);
+  border: 1px solid #2E323D;
+  box-shadow: 0 10px 26px rgba(21, 23, 28, .18);
+  color: #fff;
+}
+.apt-card::before {
+  content: ""; position: absolute; left: 0; top: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold-light), var(--gold), #B98B22);
+}
+.apt-card-head { display: flex; flex-direction: column; gap: 4px; }
+.apt-card-title { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
+.apt-card-name { margin: 0; font-size: 18px; font-weight: 800; color: #fff; letter-spacing: -.02em; line-height: 1.35; }
+.apt-card-badge {
+  font-size: 11px; font-weight: 800; color: var(--charcoal-950); background: var(--gold);
+  border-radius: 999px; padding: 2px 8px; line-height: 1.5;
+}
+.apt-card-chip {
+  font-size: 11px; font-weight: 700; color: var(--gold-light); background: rgba(229, 184, 75, .12);
+  border: 1px solid rgba(229, 184, 75, .42); border-radius: 999px; padding: 2px 8px; line-height: 1.5;
+}
+.apt-card-addr { margin: 0; font-size: 12.5px; font-weight: 600; color: #C9CDD6; line-height: 1.5; word-break: keep-all; }
+.apt-card-note { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--gold-light); line-height: 1.5; word-break: keep-all; }
+.apt-card-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px; margin: 12px 0 0;
+}
+.apt-card-item {
+  min-width: 0; padding: 8px 10px; border-radius: 10px;
+  background: rgba(255, 255, 255, .055); border: 1px solid rgba(255, 255, 255, .085);
+}
+.apt-card-item dt { margin: 0; font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: .01em; line-height: 1.4; }
+.apt-card-item dd { margin: 2px 0 0; font-size: 13.5px; font-weight: 700; color: #F2F3F5; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+.apt-card-empty {
+  margin: 12px 0 0; padding: 12px; border-radius: 10px;
+  background: rgba(255, 255, 255, .055); font-size: 13px; font-weight: 600; color: #D6D9E0; text-align: center; line-height: 1.5;
+}
+.apt-card-foot { margin: 10px 0 0; font-size: 10.5px; font-weight: 500; color: #8A8F9C; text-align: right; line-height: 1.5; }
+
 /* ───────────── 매물 지도 + 목록 (네이버 부동산 스타일) ───────────── */
 .explorer-layout {
   display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
@@ -1295,6 +1339,14 @@ body.modal-open { overflow: hidden; }
   .apt-list { max-height: min(360px, calc(80vh - 170px)); }
   .apt-row { padding: 11px 8px; }
   .apt-row-name { font-size: 14.5px; }
+
+  /* 단지 정보 카드: 모바일에서는 2열 그리드 */
+  .apt-card { padding: 14px 13px 9px; border-radius: 14px; }
+  .apt-card-name { font-size: 16.5px; }
+  .apt-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+  .apt-card-item { padding: 7px 8px; border-radius: 9px; }
+  .apt-card-item dt { font-size: 10.5px; }
+  .apt-card-item dd { font-size: 12.5px; }
 
   .map-collapse-btn { display: inline-flex; align-items: center; }
   .listing-map { height: 240px; }
