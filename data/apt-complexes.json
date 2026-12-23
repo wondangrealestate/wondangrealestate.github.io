@@ -884,7 +884,8 @@
     39.95,
     46.85,
     59.99,
-    74.99
+    74.99,
+    84.99
    ],
    "diagrams": [
     {
@@ -898,11 +899,103 @@
      "url": "images/complexes/thesharp/units.jpg"
     },
     {
-     "type": "floorplan",
+     "type": "unitplans",
      "label": "면적별 평면도",
-     "url": "images/complexes/thesharp/floorplan.jpg"
+     "url": "images/complexes/thesharp/plan-59a.jpg"
+    },
+    {
+     "type": "aerial",
+     "label": "조감도",
+     "url": "images/complexes/thesharp/aerial.jpg"
     }
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "59A",
+     "supplyM2": 82.6462,
+     "exclusiveM2": 59.9921,
+     "supplyPyeong": 25.0,
+     "exclusivePyeong": 18.15,
+     "ratioPct": 73,
+     "layout": "방 3개, 욕실 2개",
+     "households": "1,274세대",
+     "entrance": "계단식 / 복합식",
+     "avgMaintenanceFee": "미등기(건설 중 신축) · 확인 불가",
+     "note": "",
+     "url": "images/complexes/thesharp/plan-59a.jpg"
+    },
+    {
+     "type": "59B",
+     "supplyM2": 83.2551,
+     "exclusiveM2": 59.9874,
+     "supplyPyeong": 25.18,
+     "exclusivePyeong": 18.15,
+     "ratioPct": 72,
+     "layout": "방 3개, 욕실 2개",
+     "households": "169세대",
+     "entrance": "계단식 / 복합식",
+     "avgMaintenanceFee": "미등기(건설 중 신축) · 확인 불가",
+     "note": "",
+     "url": "images/complexes/thesharp/plan-59b.jpg"
+    },
+    {
+     "type": "74A",
+     "supplyM2": 102.486,
+     "exclusiveM2": 74.9738,
+     "supplyPyeong": 31.0,
+     "exclusivePyeong": 22.68,
+     "ratioPct": 73,
+     "layout": "방 3개, 욕실 2개",
+     "households": "239세대",
+     "entrance": "계단식 / 복합식",
+     "avgMaintenanceFee": "미등기(건설 중 신축) · 확인 불가",
+     "note": "",
+     "url": "images/complexes/thesharp/plan-74a.jpg"
+    },
+    {
+     "type": "74B",
+     "supplyM2": 102.9621,
+     "exclusiveM2": 74.9917,
+     "supplyPyeong": 31.15,
+     "exclusivePyeong": 22.68,
+     "ratioPct": 73,
+     "layout": "방 3개, 욕실 2개",
+     "households": "119세대",
+     "entrance": "계단식 / 복합식",
+     "avgMaintenanceFee": "미등기(건설 중 신축) · 확인 불가",
+     "note": "",
+     "url": "images/complexes/thesharp/plan-74b.jpg"
+    },
+    {
+     "type": "84A",
+     "supplyM2": 115.8538,
+     "exclusiveM2": 84.9936,
+     "supplyPyeong": 35.05,
+     "exclusivePyeong": 25.71,
+     "ratioPct": 73,
+     "layout": "방 3개, 욕실 2개",
+     "households": "229세대",
+     "entrance": "계단식 / 복합식",
+     "avgMaintenanceFee": "미등기(건설 중 신축) · 확인 불가",
+     "note": "",
+     "url": "images/complexes/thesharp/plan-84a.jpg"
+    },
+    {
+     "type": "84B",
+     "supplyM2": 116.4706,
+     "exclusiveM2": 84.9784,
+     "supplyPyeong": 35.23,
+     "exclusivePyeong": 25.71,
+     "ratioPct": 73,
+     "layout": "방 3개, 욕실 2개",
+     "households": "167세대",
+     "entrance": "계단식 / 복합식",
+     "avgMaintenanceFee": "미등기(건설 중 신축) · 확인 불가",
+     "note": "",
+     "url": "images/complexes/thesharp/plan-84b.jpg"
+    }
+   ],
+   "unitPlanNote": "※ 39타입(264세대)·46타입(140세대)은 도면 미등록 상태입니다."
   },
   "주교동::고양원당줌시티(도시형)": {
    "name": "고양원당줌시티(도시형)",

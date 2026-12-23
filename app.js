@@ -2436,7 +2436,7 @@ let aptUnitPlanState = { key: "", index: 0 }; // 면적별 평면도에서 선�
 function loadAptInfo() {
   if (aptInfoPromise) return aptInfoPromise;
   aptInfoState = "loading";
-  aptInfoPromise = fetch("data/apt-complexes.json?v=20261223-1425", { cache: "force-cache" })
+  aptInfoPromise = fetch("data/apt-complexes.json?v=20261223-1615", { cache: "force-cache" })
     .then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
@@ -2527,9 +2527,10 @@ function formatUnitPlanArea(p) {
   return "공급 " + p.supplyM2 + W + "㎡ / 전용 " + p.exclusiveM2 + W + "㎡ (전용률 " + p.ratioPct + "%)";
 }
 
-function aptUnitPlanHTML(c, plans, planIndex, diagramIndex) {
+function aptUnitPlanHTML(c, plans, planIndex, diagramIndex, info) {
   var i = Math.min(Math.max(Number(planIndex) || 0, 0), plans.length - 1);
   var p = plans[i];
+  var planNote = (info && info.unitPlanNote) ? info.unitPlanNote : "※ 수도·전기·난방 등은 사용량에 따라 달라질 수 있습니다.";
   var chips = plans.map(function (u, j) {
     var on = j === i;
     return '<button type="button" class="apt-unitplan-chip' + (on ? " is-active" : "") + '" data-unitplan-chip="' + j + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(u.type || ("타입 " + (j + 1))) + "</button>";
@@ -2555,7 +2556,7 @@ function aptUnitPlanHTML(c, plans, planIndex, diagramIndex) {
         (p.note ? '<span class="apt-unitplan-badge">' + esc(p.note) + "</span>" : "") +
       "</div>" +
       '<dl class="apt-unitplan-grid">' + grid + "</dl>" +
-      '<p class="apt-unitplan-note">※ 수도·전기·난방 등은 사용량에 따라 달라질 수 있습니다.</p>' +
+      '<p class="apt-unitplan-note">' + esc(planNote) + "</p>" +
     "</div>" +
   "</div>";
 }
@@ -2583,7 +2584,7 @@ function aptDiagramsHTML(c, info) {
   var panel, caption;
   if (isUnitPlans) {
     panel = '<div class="apt-diagram-panel" id="apt-diagram-panel" role="tabpanel" aria-labelledby="apt-dtab-' + idx + '" data-diagram-panel>' +
-      aptUnitPlanHTML(c, plans, planIdx, idx) + "</div>";
+      aptUnitPlanHTML(c, plans, planIdx, idx, info) + "</div>";
     caption = "면적별 평면도 · " + (plans[planIdx].type || "") + "타입 · 탭하면 확대";
   } else {
     panel = '<div class="apt-diagram-panel" id="apt-diagram-panel" role="tabpanel" aria-labelledby="apt-dtab-' + idx + '" data-diagram-panel>' +
