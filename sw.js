@@ -11,7 +11,7 @@
       clients.claim().
    ========================================================================== */
 
-const SW_VERSION = 'v1-20261223-1840';
+const SW_VERSION = 'v1-20261223-1855';
 const CACHE_PREFIX = 'wondang-static-';
 const CACHE_NAME = CACHE_PREFIX + SW_VERSION;
 
