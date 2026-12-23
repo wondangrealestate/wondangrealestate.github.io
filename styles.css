@@ -1456,7 +1456,7 @@ body.modal-open { overflow: hidden; }
   .calc-block { padding: 11px 10px 9px; }
   .calc-chip-label { flex: 0 0 100%; }
   .calc-chip-row { flex: 1 1 100%; }
-  .calc-chip { font-size: 11.5px; padding: 6px 8px; }
+  .calc-chip { font-size: 12px; padding: 8px 11px; }
   .calc-figure-main { font-size: 22px; }
   .calc-grand-total { font-size: 12px; }
   .calc-grand-total strong { font-size: 17px; }
