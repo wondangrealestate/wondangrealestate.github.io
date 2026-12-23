@@ -1051,8 +1051,8 @@ body.modal-open { overflow: hidden; }
 .apt-unitplan-chip:hover { background: rgba(229, 184, 75, .16); color: #fff; }
 .apt-unitplan-chip.is-active { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); box-shadow: 0 4px 12px rgba(229, 184, 75, .25); }
 .apt-unitplan-chip:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
-.apt-unitplan-open { background: #0C0E13; }
-.apt-unitplan-img { max-height: 340px; }
+.apt-unitplan-open { background: #0C0E13; max-width: 460px; margin-left: auto; margin-right: auto; }
+.apt-unitplan-img { max-height: 400px; }
 .apt-unitplan-info {
   margin-top: 10px; padding: 11px 12px 10px; border-radius: 12px;
   background: linear-gradient(150deg, rgba(255, 255, 255, .065), rgba(255, 255, 255, .025));
