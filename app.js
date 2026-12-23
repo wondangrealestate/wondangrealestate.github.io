@@ -143,7 +143,7 @@ const APT_COMPLEXES = [
   { name: "성진힐스(주상복합)", district: "주교동" },
   { name: "스카이팰리스(주상복합)", district: "주교동" },
   { name: "신정베스트빌(602-15,주상복합)", district: "주교동" },
-  { name: "신정베스트빌(603-3,주상복합)", district: "주교동" },
+  { name: "신정베스트빌(608-3,주상복합)", district: "주교동" },
   { name: "영신", district: "주교동" },
   { name: "예중파크뷰", district: "주교동" },
   { name: "오익", district: "주교동" },
@@ -1568,7 +1568,7 @@ function listingTagsForDisplay(l) {
    58개 단지 목록에 정규화 매칭한다.
    ① 공백 제거 · 샾→샵 · BK펠리스→BK팰리스 보정
    ② 단지명(전체/괄호 제외 기본명) 접두 매칭 + 동 번호 접미사로 (1,2동)/(3,5동) 구분
-   ③ 지번 숫자(602/603)와 지역(성사동/주교동) 일치를 가점으로 반영 */
+   ③ 지번 숫자(602/608)와 지역(성사동/주교동) 일치를 가점으로 반영 */
 function aptComplexMatchScore(c, z, hay, loc) {
   let score = 0;
   const full = c._norm;
@@ -1599,7 +1599,7 @@ function aptComplexMatchScore(c, z, hay, loc) {
       else if (score <= 70) score -= 26;
     }
   }
-  // 지번 숫자 구분: 예) 신정베스트빌(602-15)/(603-3)
+  // 지번 숫자 구분: 예) 신정베스트빌(602-15)/(608-3)
   if (c._addrNums && c._addrNums.length && c._addrNums.some(function (n) { return hay.indexOf(n) !== -1; })) score += 12;
   // 같은 동네 단지를 우선한다.
   if (loc === c.district) score += 20;
@@ -2250,7 +2250,7 @@ let aptInfoPromise = null;
 function loadAptInfo() {
   if (aptInfoPromise) return aptInfoPromise;
   aptInfoState = "loading";
-  aptInfoPromise = fetch("data/apt-complexes.json", { cache: "force-cache" })
+  aptInfoPromise = fetch("data/apt-complexes.json?v=20261223-1220", { cache: "force-cache" })
     .then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
