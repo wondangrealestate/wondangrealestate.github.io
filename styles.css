@@ -1012,6 +1012,86 @@ body.modal-open { overflow: hidden; }
   .apt-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* ───────────── 단지 도면 뷰어 (단지 정보 카드 내) ───────────── */
+.apt-diagrams { margin-top: 12px; padding-top: 11px; border-top: 1px solid rgba(255, 255, 255, .1); }
+.apt-diagrams-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 10px; margin-bottom: 8px; }
+.apt-diagrams-title { font-size: 12.5px; font-weight: 800; color: var(--gold); letter-spacing: .01em; line-height: 1.4; }
+.apt-diagrams-hint { font-size: 11px; font-weight: 500; color: #9BA0AD; line-height: 1.45; word-break: keep-all; }
+.apt-diagram-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.apt-diagram-tab {
+  appearance: none; border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .06);
+  color: #D6D9E0; font-size: 12px; font-weight: 700; line-height: 1.3; padding: 6px 10px; border-radius: 999px;
+  cursor: pointer; white-space: nowrap; transition: background .15s, color .15s, border-color .15s;
+}
+.apt-diagram-tab:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.apt-diagram-tab.is-active { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
+.apt-diagram-tab:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.apt-diagram-panel { position: relative; }
+.apt-diagram-open {
+  display: block; width: 100%; padding: 0; border: 1px solid rgba(255, 255, 255, .14); border-radius: 12px;
+  background: #0C0E13; overflow: hidden; cursor: zoom-in; position: relative; text-align: center;
+}
+.apt-diagram-open:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.apt-diagram-img { display: block; width: 100%; height: auto; max-height: 300px; object-fit: contain; background: #0C0E13; }
+.apt-diagram-cta {
+  position: absolute; right: 8px; bottom: 8px; padding: 4px 9px; border-radius: 999px;
+  background: rgba(21, 23, 28, .84); border: 1px solid rgba(229, 184, 75, .55); color: var(--gold-light);
+  font-size: 11px; font-weight: 800; line-height: 1.4; pointer-events: none;
+}
+.apt-diagram-caption { margin: 6px 0 0; font-size: 11px; font-weight: 600; color: #9BA0AD; text-align: center; line-height: 1.4; }
+
+/* 도면 확대 라이트박스 (전체 화면) */
+.diagram-modal {
+  padding: 0; border: 0; margin: 0; background: #0C0E13; color: #fff;
+  width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none;
+}
+.diagram-modal::backdrop { background: rgba(5, 6, 9, .9); }
+.diagram-shell { display: flex; flex-direction: column; height: 100%; }
+.diagram-bar {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 10px 12px; padding-top: max(10px, env(safe-area-inset-top));
+  background: #15171C; border-bottom: 1px solid #2A2E38;
+}
+.diagram-title-wrap { display: flex; flex-direction: column; min-width: 0; margin-right: auto; }
+.diagram-title { font-size: 15px; font-weight: 800; color: #fff; line-height: 1.3; }
+.diagram-sub { font-size: 11.5px; font-weight: 600; color: #A9AEBB; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.diagram-controls { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.diagram-btn {
+  appearance: none; border: 1px solid #3A3F4D; background: #23262E; color: #fff;
+  height: 34px; min-width: 34px; padding: 0 9px; border-radius: 10px;
+  font-size: 15px; font-weight: 800; line-height: 1; cursor: pointer; white-space: nowrap;
+}
+.diagram-btn.is-wide { font-size: 11.5px; font-weight: 700; padding: 0 8px; }
+.diagram-btn:hover { background: #2E323D; }
+.diagram-btn:active { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
+.diagram-zoom-label { min-width: 44px; text-align: center; font-size: 12px; font-weight: 800; color: var(--gold-light); font-variant-numeric: tabular-nums; }
+.diagram-close {
+  appearance: none; border: 0; background: #2A2E38; color: #fff; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
+}
+.diagram-close:hover { background: var(--gold); color: var(--gold-ink); }
+.diagram-close svg { width: 18px; height: 18px; stroke-width: 2.3; }
+.diagram-viewport {
+  position: relative; flex: 1 1 auto; min-height: 0; display: flex; overflow: auto;
+  background: #0C0E13; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; cursor: grab;
+}
+.diagram-viewport.is-dragging { cursor: grabbing; user-select: none; }
+.diagram-img { flex: 0 0 auto; margin: auto; max-width: none; max-height: none; background: #fff; user-select: none; -webkit-user-drag: none; }
+.diagram-foot {
+  margin: 0; padding: 8px 12px; padding-bottom: max(8px, env(safe-area-inset-bottom));
+  text-align: center; font-size: 11px; font-weight: 600; color: #8A8F9C;
+  background: #15171C; border-top: 1px solid #2A2E38; line-height: 1.4;
+}
+@media (max-width: 720px) {
+  .apt-diagram-img { max-height: 230px; }
+  .diagram-bar { padding: 8px 10px; gap: 6px; padding-top: max(8px, env(safe-area-inset-top)); }
+  .diagram-title { font-size: 14px; }
+  .diagram-btn { height: 32px; min-width: 32px; padding: 0 7px; font-size: 14px; }
+  .diagram-btn.is-wide { font-size: 11px; }
+  .diagram-zoom-label { min-width: 38px; font-size: 11.5px; }
+  .diagram-close { width: 32px; height: 32px; }
+}
+
 /* ───────────── 매물 지도 + 목록 (네이버 부동산 스타일) ───────────── */
 .explorer-layout {
   display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr);

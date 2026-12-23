@@ -1,7 +1,7 @@
 {
  "meta": {
   "updated": "2026-12-23",
-  "source": "공개 자료 기준 — 국토교통부 건축물대장·공동주택관리정보시스템(K-apt)·실거래가 공개자료, 각 단지 공개 정보 종합(아파트손품 평형별 세대수·단지정보, 당근부동산·내집스캔·KB부동산·부동산지인·부피디·청약홈, 고양시 아파트 사용검사일 공개데이터), H님 매물 시트(아파트 23건) 기입값 — 2026-12-23 정밀 보강(사용승인일·면적타입·주차·난방·건설사)",
+  "source": "공개 자료 기준 — 국토교통부 건축물대장·공동주택관리정보시스템(K-apt)·실거래가 공개자료, 각 단지 공개 정보 종합(아파트손품 평형별 세대수·단지정보, 당근부동산·내집스캔·KB부동산·부동산지인·부피디·청약홈, 고양시 아파트 사용검사일 공개데이터), H님 매물 시트(아파트 23건) 기입값 — 2026-12-23 정밀 보강(사용승인일·면적타입·주차·난방·건설사) · 2026-12-23 4개 대단지 도면(단지배치도·동·호수 배치도·면적별 평면도·조감도) 추가",
   "disclaimer": "공개 자료 기준 · 실제 계약 전 건축물대장 확인 권장 · 면적타입은 전용면적(㎡) 기준"
  },
  "complexes": {
@@ -87,6 +87,28 @@
     117.2,
     132.5,
     151.2
+   ],
+   "diagrams": [
+    {
+     "type": "layout",
+     "label": "단지배치도",
+     "url": "images/complexes/raemian/layout.jpg"
+    },
+    {
+     "type": "units",
+     "label": "동·호수 배치도",
+     "url": "images/complexes/raemian/units.jpg"
+    },
+    {
+     "type": "floorplan",
+     "label": "면적별 평면도",
+     "url": "images/complexes/raemian/floorplan.jpg"
+    },
+    {
+     "type": "aerial",
+     "label": "조감도",
+     "url": "images/complexes/raemian/aerial.jpg"
+    }
    ]
   },
   "성사동::명지캐럿86(주상복합)": {
@@ -522,6 +544,18 @@
     112.2,
     125.3,
     141.6
+   ],
+   "diagrams": [
+    {
+     "type": "layout",
+     "label": "단지배치도",
+     "url": "images/complexes/epyeonhan/layout.jpg"
+    },
+    {
+     "type": "floorplan",
+     "label": "면적별 평면도",
+     "url": "images/complexes/epyeonhan/floorplan.jpg"
+    }
    ]
   },
   "성사동::원당역롯데캐슬스카이엘": {
@@ -544,6 +578,23 @@
     59.99,
     74.95,
     84.96
+   ],
+   "diagrams": [
+    {
+     "type": "layout",
+     "label": "단지배치도",
+     "url": "images/complexes/lotte/layout.jpg"
+    },
+    {
+     "type": "units",
+     "label": "동·호수 배치도",
+     "url": "images/complexes/lotte/units.jpg"
+    },
+    {
+     "type": "floorplan",
+     "label": "면적별 평면도",
+     "url": "images/complexes/lotte/floorplan.jpg"
+    }
    ]
   },
   "성사동::임창(1,2동)": {
@@ -729,6 +780,23 @@
     46.85,
     59.99,
     74.99
+   ],
+   "diagrams": [
+    {
+     "type": "layout",
+     "label": "단지배치도",
+     "url": "images/complexes/thesharp/layout.jpg"
+    },
+    {
+     "type": "units",
+     "label": "동·호수 배치도",
+     "url": "images/complexes/thesharp/units.jpg"
+    },
+    {
+     "type": "floorplan",
+     "label": "면적별 평면도",
+     "url": "images/complexes/thesharp/floorplan.jpg"
+    }
    ]
   },
   "주교동::고양원당줌시티(도시형)": {

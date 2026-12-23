@@ -46,7 +46,7 @@
   <!-- 웹폰트: Pretendard (CDN) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="styles.css?v=20261223-1258">
+  <link rel="stylesheet" href="styles.css?v=20261223-1345">
 
   <!-- 구조화 데이터: RealEstateAgent (구글/네이버 검색 노출용) -->
   <script type="application/ld+json" id="structured-data">
@@ -947,6 +947,32 @@
   </div>
 </dialog>
 
+<!-- ======================= 단지 도면 확대 라이트박스 ======================= -->
+<dialog id="diagram-modal" class="diagram-modal" aria-labelledby="diagram-modal-title">
+  <div class="diagram-shell">
+    <div class="diagram-bar">
+      <div class="diagram-title-wrap">
+        <strong class="diagram-title" id="diagram-modal-title">단지 도면</strong>
+        <span class="diagram-sub" id="diagram-modal-sub"></span>
+      </div>
+      <div class="diagram-controls" role="group" aria-label="도면 확대·축소">
+        <button type="button" class="diagram-btn" data-diagram-zoom="out" aria-label="축소">−</button>
+        <span class="diagram-zoom-label" data-diagram-zoom-label aria-live="polite">100%</span>
+        <button type="button" class="diagram-btn" data-diagram-zoom="in" aria-label="확대">＋</button>
+        <button type="button" class="diagram-btn is-wide" data-diagram-zoom="fit">화면 맞춤</button>
+        <button type="button" class="diagram-btn is-wide" data-diagram-zoom="actual">원본 100%</button>
+      </div>
+      <button type="button" class="diagram-close" id="diagram-close" aria-label="도면 닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="diagram-viewport" id="diagram-viewport" tabindex="0" aria-label="도면 확대 보기">
+      <img class="diagram-img" id="diagram-img" alt="" draggable="false">
+    </div>
+    <p class="diagram-foot">＋ / − 로 확대·축소 · 드래그하거나 스크롤해 이동 · ESC 닫기</p>
+  </div>
+</dialog>
+
 <!-- ======================= 개인정보 처리방침 모달 ======================= -->
 <dialog id="privacy-modal" class="modal modal-text" aria-labelledby="privacy-title">
   <div class="modal-shell">
@@ -976,7 +1002,7 @@
 <!-- 토스트 알림 -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261223-1258"></script>
+<script src="app.js?v=20261223-1345"></script>
 
 <!-- PWA Service Worker 등록 (지원 브라우저에서만 안전하게 실행) -->
 <script>

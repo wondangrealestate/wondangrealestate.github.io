@@ -598,6 +598,58 @@ function formatArea(area) {
   return num + W + "㎡ (" + pyeong + W + "평)";
 }
 
+/* ── 공급면적 · 대지면적 분리 표시 ───────────────────────────────────────────
+   시트의 기존 한 칸 '공급·대지면적'은 카테고리에 따라 뜻이 다르다.
+   · 토지·상가주택·다가구·재개발 → 그 값이 '대지면적'
+   · 아파트·빌라·오피스텔·원룸·상가(계약면적)·입주권·LH·GH 전세 등 → '공급면적'
+   시트에 별도 '대지면적' 열이 추가되면 그 값(landArea)을 우선 사용하고,
+   설명 글에 '대지면적 248㎡'처럼 숫자가 명확히 적힌 경우도 대지면적으로 읽는다. */
+const LAND_NATIVE_CATEGORIES = ["토지", "상가주택", "다가구", "재개발"];
+
+function landAreaFromText(l) {
+  const m = String((l && l.description) || "").match(/대지\s*면적\s*[:：]?\s*([\d,]+(?:\.\d+)?)\s*(㎡|m²|제곱미터|평)/);
+  if (!m) return 0;
+  const n = parseFloat(m[1].replace(/,/g, ""));
+  if (!isFinite(n) || n <= 0) return 0;
+  return /평/.test(m[2]) ? Number((n * SQM_PER_PYEONG).toFixed(2)) : n;
+}
+
+function effectiveLandArea(l) {
+  if (!l) return 0;
+  const explicit = Number(l.landArea) || 0;
+  if (explicit > 0) return explicit;
+  if (LAND_NATIVE_CATEGORIES.indexOf(l.category) !== -1) {
+    const v = Number(l.supplyArea) || 0;
+    if (v > 0) return v;
+  }
+  return landAreaFromText(l);
+}
+
+function effectiveSupplyArea(l) {
+  if (!l) return 0;
+  const v = Number(l.supplyArea) || 0;
+  if (v <= 0) return 0;
+  const explicit = Number(l.landArea) || 0;
+  /* 대지면적 성격 카테고리에서 별도 대지면적 값이 없으면 '공급·대지면적' 칸 값은 대지면적으로만 쓴다 */
+  if (LAND_NATIVE_CATEGORIES.indexOf(l.category) !== -1 && !(explicit > 0)) return 0;
+  return v;
+}
+
+function supplyAreaLabel(l) {
+  return l && l.category === "상가" ? "계약면적" : "공급면적";
+}
+
+/* 감정가·권리가·프리미엄: 숫자(만원) 또는 "협의"·"확인필요" 같은 자유 텍스트 모두 표시 */
+function formatRedevMoney(v) {
+  if (v == null || v === "") return "";
+  if (typeof v === "number") return v > 0 ? formatManwon(v) : "";
+  const s = String(v).trim();
+  if (!s) return "";
+  const digits = s.replace(/[,\s]/g, "");
+  if (/^\d+(\.\d+)?$/.test(digits)) return formatManwon(parseFloat(digits));
+  return s;
+}
+
 function syncUnitToggles() {
   document.querySelectorAll("[data-unit-toggle]").forEach(function (box) {
     box.querySelectorAll("[data-unit]").forEach(function (btn) {
@@ -687,10 +739,14 @@ function floorText(l) {
 
 function specItems(l) {
   const items = [];
+  const supply = effectiveSupplyArea(l);
+  const land = effectiveLandArea(l);
   if (l.area) {
     items.push({ label: l.category === "재개발" && !l.rooms ? "대지" : "면적", val: formatArea(l.area) });
-  } else if (l.supplyArea) {
-    items.push({ label: l.category === "재개발" ? "대지" : "공급면적", val: formatArea(l.supplyArea) });
+  } else if (supply) {
+    items.push({ label: l.category === "재개발" ? "대지" : supplyAreaLabel(l), val: formatArea(supply) });
+  } else if (land) {
+    items.push({ label: "대지면적", val: formatArea(land) });
   }
   const fl = floorText(l);
   if (fl) {
@@ -756,7 +812,14 @@ function detailSpecItems(l) {
   add("소재지", l.address);
   add("건축물 용도", l.buildingUse);
   add("전용면적", l.area ? formatArea(l.area) : "");
-  add("공급·대지면적", l.supplyArea ? formatArea(l.supplyArea) : "");
+  const supplyAreaVal = effectiveSupplyArea(l);
+  const landAreaVal = effectiveLandArea(l);
+  if (supplyAreaVal) add(supplyAreaLabel(l), formatArea(supplyAreaVal));
+  if (landAreaVal) add("대지면적", formatArea(landAreaVal));
+  /* 재개발·입주권(또는 값이 입력된 매물)의 감정가 · 권리가 · 프리미엄 (추측값 없음 — 시트에 값이 있을 때만 노출) */
+  add("감정가", formatRedevMoney(l.appraisalPrice));
+  add("권리가", formatRedevMoney(l.rightValue));
+  add("프리미엄", formatRedevMoney(l.premiumPrice));
   add("층수", floorText(l));
   add("방 수", l.rooms > 0 ? l.rooms + "개" : l.roomsText);
   add("욕실 수", l.baths > 0 ? l.baths + "개" : l.bathsText);
@@ -1020,7 +1083,12 @@ const HEADER_ALIASES = {
   complexOrZone: ["단지·구역", "단지구역", "단지/구역", "단지명", "단지", "구역", "구역명", "단지및구역", "임대유형", "complexorzone", "complex", "zone"],
   buildingUse: ["건축물용도", "용도", "buildinguse", "use"],
   area: ["면적", "전용면적", "area", "면적㎡", "평수"],
-  supplyArea: ["공급·대지면적", "공급면적", "대지면적", "supplyarea", "landarea"],
+  supplyArea: ["공급·대지면적", "공급면적", "계약면적", "supplyarea"],
+  /* 시트에 별도 열을 추가하면 자동 인식: 대지면적 / 감정가 / 권리가 / 프리미엄(재개발) */
+  landArea: ["대지면적", "대지", "토지면적", "landarea"],
+  appraisalPrice: ["감정가", "감정평가액", "종전자산감정가", "appraisalprice", "appraisal"],
+  rightValue: ["권리가", "권리가액", "rightvalue"],
+  premiumPrice: ["프리미엄", "피", "p", "premiumprice", "redevpremium"],
   price: ["매매가", "가격", "price", "매매가격", "전세가"],
   deposit: ["보증금", "deposit"],
   rent: ["월세", "rent", "monthly", "monthlyrent", "월세금액"],
@@ -1116,6 +1184,16 @@ function parseMaybeNumber(raw) {
   if (!s) return null;
   const n = parseFloat(s.replace(/[^\d.+-]/g, ""));
   return isFinite(n) ? n : null;
+}
+
+/* 감정가·권리가·프리미엄: "15,000"·"1억 5,000만원" → 15000(만원), "협의"·"확인필요" → 글자 그대로 */
+function parsePriceOrText(raw) {
+  const s = String(raw == null ? "" : raw).replace(/\s+/g, " ").trim();
+  if (!s) return "";
+  const compact = s.replace(/[\s,]/g, "");
+  if (/^\d+(\.\d+)?(만원|만|원)?$/.test(compact)) return parsePriceNumber(compact);
+  if (/^[\d.억만원]+$/.test(compact) && /억|만/.test(compact)) return parsePriceNumber(compact);
+  return s;
 }
 
 /* 관리비: "210000" → "210,000원" (원 단위), "21만원" 같은 자유 표기는 그대로 */
@@ -1396,6 +1474,7 @@ function mapSheetRow(raw) {
 
   const areaNum = parseFloat(String(row.area || "").replace(/[^\d.]/g, ""));
   const supplyAreaNum = parseMaybeNumber(row.supplyArea);
+  const landAreaNum = parseMaybeNumber(row.landArea);
   const roomsRaw = String(row.rooms || "").trim();
   const roomsNum = parseInt(roomsRaw.replace(/[^\d]/g, ""), 10);
   const bathsRaw = String(row.baths || "").trim();
@@ -1433,6 +1512,10 @@ function mapSheetRow(raw) {
     buildingUse: (row.buildingUse || "").trim(),
     area: isFinite(areaNum) ? areaNum : 0,
     supplyArea: supplyAreaNum || 0,
+    landArea: landAreaNum || 0,
+    appraisalPrice: parsePriceOrText(row.appraisalPrice),
+    rightValue: parsePriceOrText(row.rightValue),
+    premiumPrice: parsePriceOrText(row.premiumPrice),
     floor: (row.floor || "").trim(),
     totalFloors: totalFloorsNum,
     rooms: isFinite(roomsNum) ? roomsNum : 0,
@@ -2347,11 +2430,12 @@ function renderListings() {
 let aptInfoMap = null;
 let aptInfoState = "idle"; // idle | loading | ready | error
 let aptInfoPromise = null;
+let aptDiagramState = { key: "", index: 0 }; // 현재 선택한 도면 탭 (단지별로 기억)
 
 function loadAptInfo() {
   if (aptInfoPromise) return aptInfoPromise;
   aptInfoState = "loading";
-  aptInfoPromise = fetch("data/apt-complexes.json?v=20261223-1258", { cache: "force-cache" })
+  aptInfoPromise = fetch("data/apt-complexes.json?v=20261223-1345", { cache: "force-cache" })
     .then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
@@ -2421,14 +2505,168 @@ function aptInfoCardHTML(c, info) {
   } else {
     html += '<p class="apt-card-empty">상세정보 확인 중입니다. 전화/문자로 문의 주세요.</p>';
   }
-  html += '<p class="apt-card-foot">공개 자료 기준 · 실제 계약 전 건축물대장 확인 권장</p></article>';
+  html += aptDiagramsHTML(c, info);
+  html += '<p class="apt-card-foot">공개 자료 기준 · 실제 계약 전 건축물대장 확인 권장 · 도면은 현장 브로마이드 참고용</p></article>';
   return html;
+}
+
+/* ── 단지 도면 뷰어 (단지배치도 · 동·호수 배치도 · 면적별 평면도 · 조감도) ──
+   data/apt-complexes.json 의 info.diagrams 에 있는 도면만 탭으로 노출한다. */
+function aptDiagramsHTML(c, info) {
+  var dgs = (info && Array.isArray(info.diagrams) ? info.diagrams : []).filter(function (d) { return d && d.url; });
+  if (!dgs.length) return "";
+  var key = aptInfoKeyOf(c);
+  if (aptDiagramState.key !== key) aptDiagramState = { key: key, index: 0 };
+  var idx = Math.min(Math.max(aptDiagramState.index || 0, 0), dgs.length - 1);
+  aptDiagramState.index = idx;
+  var cur = dgs[idx];
+  var tabs = dgs.map(function (d, i) {
+    var on = i === idx;
+    return '<button type="button" class="apt-diagram-tab' + (on ? " is-active" : "") + '" role="tab" id="apt-dtab-' + i + '" aria-selected="' + on + '" aria-controls="apt-diagram-panel" tabindex="' + (on ? "0" : "-1") + '" data-diagram-tab="' + i + '">' + esc(d.label || "도면") + "</button>";
+  }).join("");
+  return '<div class="apt-diagrams" data-diagrams>' +
+    '<div class="apt-diagrams-head">' +
+      '<span class="apt-diagrams-title">단지 도면</span>' +
+      '<span class="apt-diagrams-hint">탭을 눌러 도면을 바꾸고, 도면을 누르면 전체 화면으로 크게 볼 수 있어요</span>' +
+    "</div>" +
+    '<div class="apt-diagram-tabs" role="tablist" aria-label="단지 도면 종류">' + tabs + "</div>" +
+    '<div class="apt-diagram-panel" id="apt-diagram-panel" role="tabpanel" aria-labelledby="apt-dtab-' + idx + '" data-diagram-panel>' +
+      '<button type="button" class="apt-diagram-open" data-diagram-open="' + idx + '" aria-label="' + esc(c.name + " " + (cur.label || "도면") + " 크게 보기") + '">' +
+        '<img class="apt-diagram-img" data-diagram-img src="' + esc(cur.url) + '" alt="' + esc(c.name + " " + (cur.label || "도면")) + '" loading="lazy" decoding="async" draggable="false">' +
+        '<span class="apt-diagram-cta" aria-hidden="true">＋ 크게 보기 · 확대</span>' +
+      "</button>" +
+    "</div>" +
+    '<p class="apt-diagram-caption" data-diagram-caption>' + esc((cur.label || "도면") + " · 탭하면 확대") + "</p>" +
+  "</div>";
+}
+
+function currentAptInfoComplex() {
+  if (state.complex === "전체") return null;
+  if (state.category === "아파트") return aptComplexByName(state.complex);
+  if (state.category === "입주권·분양권") {
+    /* 입주권·분양권 → 고양더샵포레나(원당1구역) 선택 시에도 같은 단지 정보·도면 카드를 보여준다 */
+    var rc = rightsComplexById(state.complex);
+    if (rc) return aptComplexByName(rc.label) || aptComplexByName(rc.id);
+  }
+  return null;
+}
+
+function currentAptDiagrams() {
+  var c = currentAptInfoComplex();
+  if (!c || !aptInfoMap) return { c: null, list: [] };
+  var info = aptInfoMap[aptInfoKeyOf(c)] || {};
+  var list = (Array.isArray(info.diagrams) ? info.diagrams : []).filter(function (d) { return d && d.url; });
+  return { c: c, list: list };
+}
+
+function selectAptDiagram(index) {
+  var cur = currentAptDiagrams();
+  if (!cur.c || !cur.list.length) return;
+  index = Math.min(Math.max(Number(index) || 0, 0), cur.list.length - 1);
+  aptDiagramState = { key: aptInfoKeyOf(cur.c), index: index };
+  var wrap = $("#apt-info-card .apt-diagrams");
+  if (!wrap) return;
+  var d = cur.list[index];
+  $all("[data-diagram-tab]", wrap).forEach(function (t, i) {
+    var on = i === index;
+    t.classList.toggle("is-active", on);
+    t.setAttribute("aria-selected", on ? "true" : "false");
+    t.setAttribute("tabindex", on ? "0" : "-1");
+  });
+  var panel = $("[data-diagram-panel]", wrap);
+  if (panel) panel.setAttribute("aria-labelledby", "apt-dtab-" + index);
+  var openBtn = $("[data-diagram-open]", wrap);
+  if (openBtn) {
+    openBtn.dataset.diagramOpen = String(index);
+    openBtn.setAttribute("aria-label", cur.c.name + " " + (d.label || "도면") + " 크게 보기");
+  }
+  var img = $("[data-diagram-img]", wrap);
+  if (img) { img.src = d.url; img.alt = cur.c.name + " " + (d.label || "도면"); }
+  var cap = $("[data-diagram-caption]", wrap);
+  if (cap) cap.textContent = (d.label || "도면") + " · 탭하면 확대";
+}
+
+/* 도면 확대 라이트박스 상태: scale 은 원본 픽셀 대비 배율 */
+let diagramZoom = { scale: 1, fit: 1, nw: 0, nh: 0 };
+
+function diagramEls() {
+  return {
+    modal: $("#diagram-modal"),
+    vp: $("#diagram-viewport"),
+    img: $("#diagram-img"),
+    label: $("[data-diagram-zoom-label]"),
+    title: $("#diagram-modal-title"),
+    sub: $("#diagram-modal-sub")
+  };
+}
+
+function fitDiagram() {
+  var e = diagramEls();
+  if (!e.modal || !e.modal.open || !e.img || !e.vp) return;
+  var nw = e.img.naturalWidth, nh = e.img.naturalHeight;
+  if (!nw || !nh) return;
+  diagramZoom.nw = nw;
+  diagramZoom.nh = nh;
+  var vw = Math.max(e.vp.clientWidth - 16, 80);
+  var vh = Math.max(e.vp.clientHeight - 16, 80);
+  var fit = Math.min(vw / nw, vh / nh);
+  diagramZoom.fit = fit;
+  diagramZoom.scale = fit;
+  e.img.style.width = Math.max(1, Math.round(nw * fit)) + "px";
+  e.img.style.height = "auto";
+  if (e.label) e.label.textContent = Math.round(fit * 100) + "%";
+  e.vp.scrollLeft = 0;
+  e.vp.scrollTop = 0;
+}
+
+function applyDiagramScale(next) {
+  var e = diagramEls();
+  if (!e.modal || !e.modal.open || !e.img || !e.vp) return;
+  if (!diagramZoom.nw) { fitDiagram(); return; }
+  var minScale = Math.min(diagramZoom.fit, 1) * 0.9;
+  var s = Math.max(minScale, Math.min(4, next));
+  var img = e.img, vp = e.vp;
+  var ow = img.offsetWidth || Math.round(diagramZoom.nw * diagramZoom.scale);
+  var oh = img.offsetHeight || Math.round(diagramZoom.nh * diagramZoom.scale);
+  var cx = ow ? (vp.scrollLeft + vp.clientWidth / 2) / ow : 0.5;
+  var cy = oh ? (vp.scrollTop + vp.clientHeight / 2) / oh : 0.5;
+  diagramZoom.scale = s;
+  img.style.width = Math.max(1, Math.round(diagramZoom.nw * s)) + "px";
+  img.style.height = "auto";
+  if (e.label) e.label.textContent = Math.round(s * 100) + "%";
+  /* 확대·축소 전에 보던 지점이 화면 가운데에 유지되도록 스크롤 보정 */
+  vp.scrollLeft = Math.max(0, cx * img.offsetWidth - vp.clientWidth / 2);
+  vp.scrollTop = Math.max(0, cy * img.offsetHeight - vp.clientHeight / 2);
+}
+
+function openDiagramLightbox(index) {
+  var cur = currentAptDiagrams();
+  var e = diagramEls();
+  if (!cur.c || !cur.list.length || !e.modal || !e.img) return;
+  var i = Math.min(Math.max(Number(index) || 0, 0), cur.list.length - 1);
+  var d = cur.list[i];
+  aptDiagramState = { key: aptInfoKeyOf(cur.c), index: i };
+  diagramZoom = { scale: 1, fit: 1, nw: 0, nh: 0 };
+  if (e.title) e.title.textContent = d.label || "단지 도면";
+  if (e.sub) e.sub.textContent = cur.c.name + (cur.c.district ? " · " + cur.c.district : "");
+  if (e.label) e.label.textContent = "100%";
+  e.img.style.width = "";
+  e.img.style.height = "";
+  e.img.alt = cur.c.name + " " + (d.label || "도면");
+  e.img.src = d.url;
+  if (e.vp) { e.vp.scrollLeft = 0; e.vp.scrollTop = 0; }
+  if (typeof e.modal.showModal === "function") { if (!e.modal.open) e.modal.showModal(); }
+  else e.modal.setAttribute("open", "");
+  document.body.classList.add("modal-open");
+  /* 이미지가 캐시에 있어 load 이벤트가 이미 지나갔을 수 있으므로 두 번에 걸쳐 맞춤 배율 계산 */
+  requestAnimationFrame(function () { fitDiagram(); });
+  setTimeout(function () { if (e.modal.open) fitDiagram(); }, 60);
 }
 
 function renderAptInfoCard() {
   var wrap = $("#apt-info-card");
   if (!wrap) return;
-  var c = (state.category === "아파트" && state.complex !== "전체") ? aptComplexByName(state.complex) : null;
+  var c = currentAptInfoComplex();
   if (!c || aptInfoState !== "ready" || !aptInfoMap) {
     wrap.hidden = true;
     wrap.innerHTML = "";
@@ -3864,6 +4102,89 @@ function bindEvents() {
     if (!listingModalIsOpen()) return;
     if (e.key === "ArrowLeft") { if (stepGallery(-1)) e.preventDefault(); }
     else if (e.key === "ArrowRight") { if (stepGallery(1)) e.preventDefault(); }
+  });
+
+  // 단지 도면: 탭 전환 + 확대 라이트박스
+  const aptInfoCardEl = $("#apt-info-card");
+  if (aptInfoCardEl) {
+    aptInfoCardEl.addEventListener("click", function (e) {
+      const tab = e.target.closest("[data-diagram-tab]");
+      if (tab) { e.preventDefault(); selectAptDiagram(parseInt(tab.dataset.diagramTab, 10)); return; }
+      const openBtn = e.target.closest("[data-diagram-open]");
+      if (openBtn) { e.preventDefault(); openDiagramLightbox(parseInt(openBtn.dataset.diagramOpen, 10)); return; }
+    });
+    aptInfoCardEl.addEventListener("keydown", function (e) {
+      const tab = e.target.closest && e.target.closest("[data-diagram-tab]");
+      if (!tab) return;
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const cur = currentAptDiagrams();
+      if (!cur.list.length) return;
+      e.preventDefault();
+      let i = parseInt(tab.dataset.diagramTab, 10) + (e.key === "ArrowRight" ? 1 : -1);
+      i = (i + cur.list.length) % cur.list.length;
+      selectAptDiagram(i);
+      const next = aptInfoCardEl.querySelector('[data-diagram-tab="' + i + '"]');
+      if (next) next.focus();
+    });
+  }
+
+  const dModal = $("#diagram-modal");
+  const dImg = $("#diagram-img");
+  const dVp = $("#diagram-viewport");
+  if (dModal) {
+    dModal.addEventListener("click", function (e) { if (e.target === dModal) closeModal(dModal); });
+    dModal.addEventListener("close", function () {
+      if (!listingModalIsOpen()) document.body.classList.remove("modal-open");
+    });
+    dModal.addEventListener("cancel", function () {
+      if (!listingModalIsOpen()) document.body.classList.remove("modal-open");
+    });
+  }
+  if (dImg) dImg.addEventListener("load", function () { if (dModal && dModal.open) fitDiagram(); });
+  const dClose = $("#diagram-close");
+  if (dClose) dClose.addEventListener("click", function () { closeModal(dModal); });
+  $all("[data-diagram-zoom]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const act = btn.dataset.diagramZoom;
+      if (act === "in") applyDiagramScale(diagramZoom.scale * 1.45);
+      else if (act === "out") applyDiagramScale(diagramZoom.scale / 1.45);
+      else if (act === "actual") applyDiagramScale(1);
+      else if (act === "fit") fitDiagram();
+    });
+  });
+  if (dVp && dImg) {
+    /* 마우스로 드래그해 이동 (터치는 브라우저 기본 스크롤 사용) */
+    let drag = null;
+    dVp.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      drag = { x: e.clientX, y: e.clientY, sl: dVp.scrollLeft, st: dVp.scrollTop };
+      dVp.classList.add("is-dragging");
+      try { dVp.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
+    });
+    dVp.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      dVp.scrollLeft = drag.sl - (e.clientX - drag.x);
+      dVp.scrollTop = drag.st - (e.clientY - drag.y);
+    });
+    const endDrag = function (e) {
+      if (!drag) return;
+      drag = null;
+      dVp.classList.remove("is-dragging");
+      try { if (e && e.pointerId != null) dVp.releasePointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
+    };
+    dVp.addEventListener("pointerup", endDrag);
+    dVp.addEventListener("pointercancel", endDrag);
+    dVp.addEventListener("wheel", function (e) {
+      if (!e.ctrlKey && !e.metaKey) return; /* 일반 휠은 스크롤 이동 */
+      e.preventDefault();
+      applyDiagramScale(diagramZoom.scale * (e.deltaY < 0 ? 1.12 : 1 / 1.12));
+    }, { passive: false });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (!dModal || !dModal.open) return;
+    if (e.key === "+" || e.key === "=") { e.preventDefault(); applyDiagramScale(diagramZoom.scale * 1.25); }
+    else if (e.key === "-" || e.key === "_") { e.preventDefault(); applyDiagramScale(diagramZoom.scale / 1.25); }
+    else if (e.key === "0") { e.preventDefault(); applyDiagramScale(1); }
   });
 
   // 개인정보 처리방침 모달
