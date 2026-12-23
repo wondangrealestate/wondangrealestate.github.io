@@ -481,6 +481,7 @@ svg:not(.art):not(.map-svg) {
 .pill-tx-mae { background: var(--charcoal-900); color: #fff; }
 .pill-tx-jeon { background: var(--emerald); color: #fff; }
 .pill-tx-wol { background: var(--gold); color: var(--gold-ink); }
+.pill-zone { background: var(--gold-soft); color: var(--gold-dark); box-shadow: inset 0 0 0 1px #EAD9AE; }
 
 .card-title { font-size: 17px; font-weight: 800; color: var(--charcoal-950); letter-spacing: -.02em; line-height: 1.4; margin: 10px 0 8px; }
 
@@ -831,6 +832,20 @@ body.modal-open { overflow: hidden; }
 .subfilter-chip.is-active { background: linear-gradient(135deg, #F0C963, var(--gold)); border-color: var(--gold-hover); color: var(--gold-ink); box-shadow: 0 5px 12px rgba(229, 184, 75, .3); }
 .subfilter-chip.is-active .chip-count { background: rgba(31, 34, 41, .14); color: var(--gold-ink); }
 
+/* 재개발 구역 선택 시 칩 바로 아래 한 줄 사업 단계 안내 */
+.redev-zone-bar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px;
+  margin-top: -6px; padding: 9px 14px;
+  border-radius: 12px; border: 1px solid #EAD9AE;
+  background: linear-gradient(135deg, #FDF8EA, var(--gold-soft));
+  color: #5A4610; font-size: 13px; font-weight: 600; line-height: 1.5;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.redev-zone-bar .redev-zone-name { font-weight: 800; color: var(--charcoal-950); letter-spacing: -.01em; }
+.redev-zone-bar .redev-zone-sep { color: var(--gold-dark); font-weight: 800; opacity: .7; }
+.redev-zone-bar .redev-zone-status { font-weight: 700; color: var(--gold-dark); }
+.redev-zone-bar.is-all { background: var(--bg); border-color: var(--line); color: var(--gray-600); font-weight: 600; }
+
 /* ───────────── 매물 지도 + 목록 (네이버 부동산 스타일) ───────────── */
 .explorer-layout {
   display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
@@ -1168,6 +1183,7 @@ body.modal-open { overflow: hidden; }
   .region-row .filter-row-label, .subfilter-row .filter-row-label { flex: 1 1 100%; }
   .region-tabs, .subfilter-tabs { flex-wrap: wrap; overflow: visible; width: 100%; padding: 0; }
   .chip-tab { flex-shrink: 0; padding: 6px 10px; font-size: 12.5px; }
+  .redev-zone-bar { margin-top: -2px; padding: 8px 11px; border-radius: 10px; font-size: 12.5px; gap: 1px 6px; }
 
   .map-collapse-btn { display: inline-flex; align-items: center; }
   .listing-map { height: 240px; }

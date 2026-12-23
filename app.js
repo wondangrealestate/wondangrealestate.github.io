@@ -61,6 +61,22 @@ const TRANSACTIONS = ["매매", "전세", "월세"];
 const REGION_ALL = "전체 지역";
 const REGIONS = ["성사동", "주교동", "원당역세권"];
 
+/* 재개발 구역 (표시 순서 고정) — 사업 단계는 구역별 진행 단계 안내 문구 */
+const REDEV_ZONES = [
+  { id: "원당2구역", label: "원당2구역", status: "관리처분인가" },
+  { id: "원당6구역", label: "원당6구역", status: "민간재개발추진 / 공공재개발후보지" },
+  { id: "원당7구역", label: "원당7구역", status: "민간재개발추진 / 공공재개발후보지" },
+  { id: "원당3구역", label: "원당3구역", status: "가로주택 · 미래타운후보지" }
+];
+/* 시트 특징(태그)에 구역명이 아직 없어도 확정 매물이 정확히 분류되도록 하는 안전망 (시트 텍스트에 구역명이 있으면 그 값이 우선) */
+const REDEV_ZONE_FALLBACK = {
+  "WD-041": "원당3구역",
+  "WD-042": "원당6구역",
+  "WD-048": "원당6구역",
+  "WD-058": "원당6구역",
+  "WD-053": "원당7구역"
+};
+
 const ICONS = {
   pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>',
   camera: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.4"/></svg>',
@@ -467,6 +483,11 @@ function detailSpecItems(l) {
   if (l.complexOrZone) {
     const label = l.category === "아파트" ? "단지명" : (l.category === "재개발" ? "구역" : (l.category === "LH·GH 전세" ? "임대유형" : "구역·단지"));
     add(label, l.complexOrZone);
+  }
+  const redevZoneInfo = redevZoneOf(l) ? redevZoneById(redevZoneOf(l)) : null;
+  if (redevZoneInfo) {
+    add("재개발 구역", redevZoneInfo.label);
+    add("사업 단계", redevZoneInfo.status);
   }
   add("소재지", l.address);
   add("건축물 용도", l.buildingUse);
@@ -1345,8 +1366,44 @@ function complexValue(l) {
   return String(l.complexOrZone || "").trim();
 }
 
+/* 재개발 구역 판별 — ① 시트 텍스트(단지·구역·태그·추가카테고리·제목·설명)에 구역명이 있으면 그 값 우선,
+   ② 없으면 확정 매물 안전망(REDEV_ZONE_FALLBACK) 사용 */
+function redevZoneById(zoneId) {
+  for (var i = 0; i < REDEV_ZONES.length; i++) {
+    if (REDEV_ZONES[i].id === zoneId) return REDEV_ZONES[i];
+  }
+  return null;
+}
+
+function redevZoneFromText(l) {
+  const hay = [l.complexOrZone, (l.tags || []).join(" "), (l.extraCategories || []).join(" "), l.title, l.description].join(" ");
+  if (!hay) return "";
+  for (var i = 0; i < REDEV_ZONES.length; i++) {
+    if (hay.indexOf(REDEV_ZONES[i].id) !== -1) return REDEV_ZONES[i].id;
+  }
+  return "";
+}
+
+function redevZoneOf(l) {
+  return redevZoneFromText(l) || REDEV_ZONE_FALLBACK[l.id] || "";
+}
+
+function matchesRedevZone(l, zoneId) {
+  return redevZoneOf(l) === zoneId;
+}
+
+/* 재개발 구역명은 카드·상세 배지(pill-zone)로 따로 보여주므로 #태그 목록에서는 뺀다 */
+function listingTagsForDisplay(l) {
+  return (l.tags || []).filter(function (t) {
+    const s = String(t).trim();
+    return !REDEV_ZONES.some(function (z) { return z.id === s; });
+  });
+}
+
 function matchesComplex(l) {
-  return state.complex === "전체" || complexValue(l) === state.complex;
+  if (state.complex === "전체") return true;
+  if (state.category === "재개발") return matchesRedevZone(l, state.complex);
+  return complexValue(l) === state.complex;
 }
 
 function hasSubfilter(category) {
@@ -1380,6 +1437,8 @@ function cardHTML(l) {
   const price = priceParts(l);
   const specs = specItems(l);
   const photos = normalizePhotos(l.photos);
+  const zoneId = redevZoneOf(l);
+  const tagsForDisplay = listingTagsForDisplay(l);
   const selected = state.selectedId === l.id;
   const cls = "listing-card cat-" + meta.key + (l.status === "거래완료" ? " is-done" : "") + (l.isSample ? " is-sample" : "") + (selected ? " is-selected" : "");
 
@@ -1403,6 +1462,7 @@ function cardHTML(l) {
         '<div class="badge-row">' +
           '<span class="pill pill-cat">' + esc(l.category) + "</span>" +
           '<span class="pill pill-tx pill-tx-' + txKey(l.transaction) + '">' + esc(l.transaction) + "</span>" +
+          (zoneId ? '<span class="pill pill-zone">' + esc(zoneId) + "</span>" : "") +
         "</div>" +
         '<h3 class="card-title">' + esc(l.title) + "</h3>" +
         '<div class="card-price">' +
@@ -1413,8 +1473,8 @@ function cardHTML(l) {
         '<ul class="card-specs">' +
           specs.map(function (s) { return "<li><span>" + s.label + "</span><strong>" + esc(s.val) + "</strong></li>"; }).join("") +
         "</ul>" +
-        (l.tags && l.tags.length
-          ? '<div class="card-tags">' + l.tags.slice(0, 4).map(function (t) { return '<span class="tag">#' + esc(t) + "</span>"; }).join("") + "</div>"
+        (tagsForDisplay.length
+          ? '<div class="card-tags">' + tagsForDisplay.slice(0, 4).map(function (t) { return '<span class="tag">#' + esc(t) + "</span>"; }).join("") + "</div>"
           : "") +
         '<div class="card-foot">' +
           '<span class="card-date">' + cardDateText(l) + "</span>" +
@@ -1537,6 +1597,30 @@ function renderSubfilterTabs(options, total, label) {
   }
 }
 
+/* 재개발 탭에서 선택한 구역의 진행 단계를 칩 바로 아래 한 줄로 안내 (전체 구역이면 간단한 힌트) */
+function renderRedevZoneBar() {
+  const bar = $("#redev-zone-bar");
+  if (!bar) return;
+  const show = state.category === "재개발" && listings.length > 0;
+  if (!show) {
+    bar.hidden = true;
+    bar.innerHTML = "";
+    bar.className = "redev-zone-bar";
+    return;
+  }
+  const zone = redevZoneById(state.complex);
+  bar.hidden = false;
+  if (zone) {
+    bar.className = "redev-zone-bar is-zone";
+    bar.innerHTML = '<span class="redev-zone-name">' + esc(zone.label) + "</span>" +
+      '<span class="redev-zone-sep" aria-hidden="true">·</span>' +
+      '<span class="redev-zone-status">' + esc(zone.status) + "</span>";
+  } else {
+    bar.className = "redev-zone-bar is-all";
+    bar.innerHTML = '<span class="redev-zone-hint">구역을 선택하면 해당 구역의 사업 단계와 매물을 볼 수 있습니다.</span>';
+  }
+}
+
 function hasActiveFilter() {
   return state.category !== "전체" || state.transaction !== "전체" || state.region !== REGION_ALL ||
     state.complex !== "전체" || state.query.trim() !== "";
@@ -1570,22 +1654,32 @@ function renderListings() {
     const baseForSub = listings.filter(function (l) {
       return matchesTransaction(l) && matchesQuery(l) && matchesRegion(l) && listingInCategory(l, state.category);
     });
-    const groups = {};
-    baseForSub.forEach(function (l) {
-      const v = complexValue(l);
-      if (!v) return;
-      groups[v] = (groups[v] || 0) + 1;
-    });
-    const options = Object.keys(groups).map(function (k) {
-      return { value: k, label: k, count: groups[k] };
-    }).sort(function (a, b) {
-      return b.count - a.count || a.label.localeCompare(b.label, "ko");
-    });
-    if (state.complex !== "전체" && !groups[state.complex]) state.complex = "전체";
-    renderSubfilterTabs(options, baseForSub.length, state.category === "아파트" ? "단지" : (state.category === "재개발" ? "구역" : (state.category === "LH·GH 전세" ? "임대유형" : "구역·단지")));
+    if (state.category === "재개발") {
+      // 재개발은 고정 순서(전체 구역 → 원당2 → 원당6 → 원당7 → 원당3)로 노출하고 0건 구역도 선택 가능
+      const options = REDEV_ZONES.map(function (z) {
+        return { value: z.id, label: z.label, count: baseForSub.filter(function (l) { return matchesRedevZone(l, z.id); }).length };
+      });
+      if (state.complex !== "전체" && !redevZoneById(state.complex)) state.complex = "전체";
+      renderSubfilterTabs(options, baseForSub.length, "구역");
+    } else {
+      const groups = {};
+      baseForSub.forEach(function (l) {
+        const v = complexValue(l);
+        if (!v) return;
+        groups[v] = (groups[v] || 0) + 1;
+      });
+      const options = Object.keys(groups).map(function (k) {
+        return { value: k, label: k, count: groups[k] };
+      }).sort(function (a, b) {
+        return b.count - a.count || a.label.localeCompare(b.label, "ko");
+      });
+      if (state.complex !== "전체" && !groups[state.complex]) state.complex = "전체";
+      renderSubfilterTabs(options, baseForSub.length, state.category === "아파트" ? "단지" : (state.category === "LH·GH 전세" ? "임대유형" : "구역·단지"));
+    }
   } else {
     renderSubfilterTabs(null);
   }
+  renderRedevZoneBar();
 
   // 거래유형 탭 숫자: 카테고리 + 검색어 + 지역 + 단지·구역
   const baseForTx = listings.filter(function (l) {
@@ -1623,6 +1717,23 @@ function renderListings() {
   const emptyFilter = $("#empty-filter");
   if (emptyPrep) emptyPrep.hidden = !(showList && visible.length === 0 && noListings);
   if (emptyFilter) emptyFilter.hidden = !(showList && visible.length === 0 && !noListings);
+
+  // 재개발 구역에 등록된 매물이 아예 없는 경우(예: 원당2구역)에는 구역 맞춤 빈 상태 문구를 보여준다.
+  const emptyTitle = $("#empty-filter-title");
+  const emptyDesc = $("#empty-filter-desc");
+  const activeZone = state.category === "재개발" ? redevZoneById(state.complex) : null;
+  if (emptyTitle && emptyDesc) {
+    const zoneHasAny = activeZone ? listings.some(function (l) {
+      return listingInCategory(l, "재개발") && matchesRedevZone(l, activeZone.id);
+    }) : true;
+    if (activeZone && !zoneHasAny) {
+      emptyTitle.textContent = "현재 등록된 " + activeZone.label + " 매물은 준비 중입니다";
+      emptyDesc.textContent = "전화/문자로 상담 가능합니다.";
+    } else {
+      emptyTitle.textContent = "조건에 맞는 매물이 없습니다";
+      emptyDesc.textContent = "검색어나 필터를 바꿔 다시 찾아보세요. 원하시는 조건을 남겨주시면 맞춤 매물을 찾아드립니다.";
+    }
+  }
 
   // 초기(검색 전)에는 매물 목록을 숨기고 필터·지도만 보여준다. 검색·필터 선택·"전체 매물 보기" 시 펼침.
   const layout = $("#explorer-layout");
@@ -1821,6 +1932,7 @@ function modalHTML(l) {
       '<div class="badge-row">' +
         '<span class="pill pill-cat">' + esc(l.category) + "</span>" +
         '<span class="pill pill-tx pill-tx-' + txKey(l.transaction) + '">' + esc(l.transaction) + "</span>" +
+        (redevZoneOf(l) ? '<span class="pill pill-zone">' + esc(redevZoneOf(l)) + "</span>" : "") +
         '<span class="modal-id">매물번호 ' + esc(l.id) + "</span>" +
       "</div>" +
       '<h2 class="modal-title" id="modal-title">' + esc(l.title) + "</h2>" +
@@ -1834,8 +1946,8 @@ function modalHTML(l) {
       "</dl>" +
       '<h3 class="modal-h3">매물 소개</h3>' +
       '<p class="modal-desc">' + esc(l.description || "자세한 매물 설명은 상담 시 안내해 드립니다.").replace(/\n/g, "<br>") + "</p>" +
-      (l.tags && l.tags.length
-        ? '<h3 class="modal-h3">특징</h3><div class="card-tags">' + l.tags.map(function (t) { return '<span class="tag">#' + esc(t) + "</span>"; }).join("") + "</div>"
+      (listingTagsForDisplay(l).length
+        ? '<h3 class="modal-h3">특징</h3><div class="card-tags">' + listingTagsForDisplay(l).map(function (t) { return '<span class="tag">#' + esc(t) + "</span>"; }).join("") + "</div>"
         : "") +
       '<div class="modal-map">' +
         '<h3 class="modal-h3">주변 지도 · 길찾기</h3>' +
@@ -2304,7 +2416,8 @@ function bindEvents() {
       const btn = e.target.closest("[data-region]");
       if (!btn) return;
       state.region = btn.dataset.region;
-      state.complex = "전체";
+      // 재개발 구역을 선택한 뒤 동네를 바꿔도 구역 선택은 유지한다.
+      if (state.category !== "재개발") state.complex = "전체";
       renderListings();
     });
   }
