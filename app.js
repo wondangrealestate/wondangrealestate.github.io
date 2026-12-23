@@ -56,10 +56,11 @@ const SITE_CONFIG = {
 };
 
 /* ───────────────────────── 2. 공통 상수 ───────────────────────── */
-const CATEGORIES = ["아파트", "빌라", "재개발", "상가", "원룸", "오피스텔", "입주권·분양권", "LH·GH 전세", "상가주택", "다가구", "토지"];
+const CATEGORIES = ["아파트", "빌라", "재개발", "상가", "원룸", "오피스텔", "입주권·분양권", "LH·GH 전세", "상가주택", "다가구", "단독주택", "토지"];
 const TRANSACTIONS = ["매매", "전세", "월세"];
 const REGION_ALL = "전체 지역";
-const REGIONS = ["성사동", "주교동", "원당역세권"];
+const REGION_ETC = "그 외 지역";
+const REGIONS = ["성사동", "주교동", "원당역세권", REGION_ETC];
 
 /* 재개발 구역 (표시 순서 고정) — 사업 단계는 구역별 진행 단계 안내 문구 */
 const REDEV_ZONES = [
@@ -197,6 +198,7 @@ const ICONS = {
   "LH·GH 전세": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M4 21V10l6-4 6 4v11"/><path d="M9 21v-4h3v4"/><circle cx="17.5" cy="14.5" r="3"/><path d="M19.8 16.8 22 19M20.6 18.4l1.6-1.6"/></svg>',
   "상가주택": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-4 7 4v12"/><path d="M3 12h18M5 12l1.2-3h11.6L19 12"/><path d="M8 21v-4h3v4M14 21v-4h3v4"/></svg>',
   "다가구": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M4 21V7h16v14M4 11h16"/><path d="M7 7V4h10v3"/><path d="M8 21v-4h2v4M14 21v-4h2v4M9 14h.01M12 14h.01M15 14h.01"/></svg>',
+  "단독주택": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/><path d="M17.5 4v3M3 20h18"/></svg>',
   "토지": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20 9 9h6l4 11"/><path d="M9 20v-4h6v4"/><path d="M12 9V3"/><path d="M12 5c1.8 0 3-.8 3.2-2-1.9 0-3 .7-3.2 2ZM12 5c-1.8 0-3-.8-3.2-2 1.9 0 3 .7 3.2 2Z"/></svg>'
 };
 
@@ -405,6 +407,23 @@ const CATEGORY_META = {
       '<rect x="0" y="172" width="400" height="8" fill="rgba(255,255,255,.16)"/>'
     )
   },
+  "단독주택": {
+    key: "detached",
+    blurb: "단독주택 매매·전세·월세, 대지·주차·정원까지 함께 살펴드립니다.",
+    art: artWrap(
+      '<circle cx="326" cy="40" r="22" fill="rgba(255,255,255,.14)"/>' +
+      '<path d="M40 172v-52l74-52 74 52v52Z" fill="rgba(255,255,255,.26)"/>' +
+      '<path d="M30 124 114 60l84 64" stroke="rgba(255,255,255,.42)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
+      '<rect x="66" y="126" width="22" height="22" rx="2" fill="rgba(255,255,255,.42)"/>' +
+      '<rect x="140" y="126" width="22" height="22" rx="2" fill="rgba(255,255,255,.42)"/>' +
+      '<rect x="103" y="136" width="24" height="36" rx="2" fill="rgba(255,255,255,.5)"/>' +
+      '<rect x="196" y="46" width="14" height="28" rx="2" fill="rgba(255,255,255,.34)"/>' +
+      '<path d="M232 172v-44l44-30 44 30v44Z" fill="rgba(255,255,255,.20)"/>' +
+      '<path d="M224 132 276 96l52 36" stroke="rgba(255,255,255,.34)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
+      '<rect x="264" y="142" width="22" height="30" rx="2" fill="rgba(255,255,255,.34)"/>' +
+      '<path d="M16 172h368" stroke="rgba(255,255,255,.22)" stroke-width="6" stroke-linecap="round"/>'
+    )
+  },
   "토지": {
     key: "land",
     blurb: "성사동·주교동 대지·나대지, 개발 계획과 입지를 함께 살펴드립니다.",
@@ -600,11 +619,11 @@ function formatArea(area) {
 
 /* ── 공급면적 · 대지면적 분리 표시 ───────────────────────────────────────────
    시트의 기존 한 칸 '공급·대지면적'은 카테고리에 따라 뜻이 다르다.
-   · 토지·상가주택·다가구·재개발 → 그 값이 '대지면적'
+   · 토지·상가주택·다가구·단독주택·재개발 → 그 값이 '대지면적'
    · 아파트·빌라·오피스텔·원룸·상가(계약면적)·입주권·LH·GH 전세 등 → '공급면적'
    시트에 별도 '대지면적' 열이 추가되면 그 값(landArea)을 우선 사용하고,
    설명 글에 '대지면적 248㎡'처럼 숫자가 명확히 적힌 경우도 대지면적으로 읽는다. */
-const LAND_NATIVE_CATEGORIES = ["토지", "상가주택", "다가구", "재개발"];
+const LAND_NATIVE_CATEGORIES = ["토지", "상가주택", "다가구", "단독주택", "재개발"];
 
 function landAreaFromText(l) {
   const m = String((l && l.description) || "").match(/대지\s*면적\s*[:：]?\s*([\d,]+(?:\.\d+)?)\s*(㎡|m²|제곱미터|평)/);
@@ -963,7 +982,7 @@ function buildStructuredData() {
     "@type": "RealEstateAgent",
     "@id": base + "/#agency",
     name: c.agencyName,
-    description: c.addressRegion + " " + c.addressLocality + " " + c.streetAddress + "·원당역 일대 아파트, 빌라, 재개발, 입주권·분양권, 상가, 원룸, 오피스텔, 상가주택, 다가구, 토지, LH공사·GH공사 전세임대 매매·전세·월세 중개 전문 " + c.agencyName + "입니다.",
+    description: c.addressRegion + " " + c.addressLocality + " " + c.streetAddress + "·원당역 일대 아파트, 빌라, 재개발, 입주권·분양권, 상가, 원룸, 오피스텔, 상가주택, 다가구, 단독주택, 토지, LH공사·GH공사 전세임대 매매·전세·월세 중개 전문 " + c.agencyName + "입니다.",
     url: c.siteUrl,
     telephone: toIntlPhone(c.phone),
     image: base + "/images/og-image.jpg",
@@ -995,7 +1014,7 @@ function buildStructuredData() {
     ],
     employee: { "@type": "Person", name: c.representative, jobTitle: "대표 공인중개사" },
     founder: { "@type": "Person", name: c.representative, jobTitle: "대표 공인중개사" },
-    knowsAbout: ["아파트 매매", "아파트 전세", "빌라 매매", "재개발 투자", "입주권·분양권", "상가 임대", "원룸 월세", "오피스텔 매매", "LH공사·GH공사 전세임대", "상가주택", "다가구 임대", "토지 매매"],
+    knowsAbout: ["아파트 매매", "아파트 전세", "빌라 매매", "재개발 투자", "입주권·분양권", "상가 임대", "원룸 월세", "오피스텔 매매", "LH공사·GH공사 전세임대", "상가주택", "다가구 임대", "단독주택", "토지 매매"],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "원당역 일대 부동산 매물",
@@ -1013,15 +1032,15 @@ function buildStructuredData() {
 function syncSeo() {
   const c = SITE_CONFIG;
   const base = (c.siteUrl || "").replace(/\/+$/, "");
-  const title = "원당역 부동산 | 성사동·주교동 아파트·빌라·재개발·입주권·분양권·상가·원룸·오피스텔·상가주택·다가구·토지·LH·GH 전세 매물 - " + c.agencyName;
-  const desc = c.addressRegion + " " + c.addressLocality + " " + c.streetAddress + "·원당역 일대 부동산. 아파트, 빌라, 재개발, 입주권·분양권, 상가, 원룸, 오피스텔, 상가주택, 다가구, 토지, LH공사·GH공사 전세임대 매물을 한눈에 확인하고 공인중개사에게 바로 상담하세요. 원당역 도보 약 13분, " + c.agencyName + ".";
+  const title = "원당역 부동산 | 성사동·주교동 아파트·빌라·재개발·입주권·분양권·상가·원룸·오피스텔·상가주택·다가구·단독주택·토지·LH·GH 전세 매물 - " + c.agencyName;
+  const desc = c.addressRegion + " " + c.addressLocality + " " + c.streetAddress + "·원당역 일대 부동산. 아파트, 빌라, 재개발, 입주권·분양권, 상가, 원룸, 오피스텔, 상가주택, 다가구, 단독주택, 토지, LH공사·GH공사 전세임대 매물을 한눈에 확인하고 공인중개사에게 바로 상담하세요. 원당역 도보 약 13분, " + c.agencyName + ".";
 
   document.title = title;
   setMeta('meta[name="description"]', "content", desc);
   setMeta('meta[property="og:site_name"]', "content", c.agencyName);
   setMeta('meta[property="og:title"]', "content", "원당역 부동산 | 성사동·주교동 매물 전문 - " + c.agencyName);
-  setMeta('meta[property="og:description"]', "content", "아파트·빌라·재개발·입주권·분양권·상가·원룸·오피스텔·상가주택·다가구·토지·LH·GH 전세까지. LH공사·GH공사 전세임대를 포함한 성사동·주교동·원당역 일대 매매·전세·월세 매물을 한눈에 확인하고 공인중개사에게 바로 상담하세요.");
-  setMeta('meta[name="twitter:description"]', "content", "성사동·주교동·원당역 일대 아파트·빌라·재개발·입주권·분양권·상가·원룸·오피스텔·상가주택·다가구·토지·LH·GH 전세 매물 검색 및 상담.");
+  setMeta('meta[property="og:description"]', "content", "아파트·빌라·재개발·입주권·분양권·상가·원룸·오피스텔·상가주택·다가구·단독주택·토지·LH·GH 전세까지. LH공사·GH공사 전세임대를 포함한 성사동·주교동·원당역 일대 매매·전세·월세 매물을 한눈에 확인하고 공인중개사에게 바로 상담하세요.");
+  setMeta('meta[name="twitter:description"]', "content", "성사동·주교동·원당역 일대 아파트·빌라·재개발·입주권·분양권·상가·원룸·오피스텔·상가주택·다가구·단독주택·토지·LH·GH 전세 매물 검색 및 상담.");
   setMeta('meta[property="og:url"]', "content", c.siteUrl);
   setMeta('meta[property="og:image"]', "content", base + "/images/og-image.jpg");
   setMeta('meta[name="twitter:title"]', "content", "원당역 부동산 | 성사동·주교동 매물 전문");
@@ -1693,7 +1712,24 @@ function listingInCategory(l, cat) {
   return listingCategories(l).indexOf(cat) !== -1;
 }
 
-/* 동네 분류: 지역명 + 원당역세권(역세권 태그·제목·원당역 위치) */
+/* 성사동·주교동 외 지역 판별 — 지역(법정동) 칸이 채워져 있고 성사동·주교동이 아니면 '그 외 지역'.
+   지역 칸이 비어 기본값 '원당역'으로 채워진 매물은 원당역 일대(성사·주교)로 보므로 제외한다.
+   (주소에 다른 동이 적혀 있으면 그 동을 기준으로 판단) */
+function isOtherRegionListing(l) {
+  const loc = String(l.location || "").trim();
+  const addr = String(l.address || "").trim();
+  if (loc.indexOf("성사동") !== -1 || loc.indexOf("주교동") !== -1) return false;
+  if (addr.indexOf("성사동") !== -1 || addr.indexOf("주교동") !== -1) return false;
+  if (!loc && !addr) return false;
+  if (!loc || /^원당역(세권|\s*일대)?$/.test(loc)) {
+    // 지역 칸이 없거나 역 이름만 있는 경우: 주소에 다른 동이 있으면 그 지역
+    const m = addr.match(/([가-힣]{1,6}동)/);
+    return !!(m && m[1] !== "성사동" && m[1] !== "주교동");
+  }
+  return true;
+}
+
+/* 동네 분류: 지역명 + 원당역세권(역세권 태그·제목·원당역 위치) + 그 외 지역(성사·주교 외) */
 function listingRegionTags(l) {
   const tags = [];
   const loc = String(l.location || "");
@@ -1702,6 +1738,7 @@ function listingRegionTags(l) {
     (l.tags || []).some(function (t) { return String(t).indexOf("역세권") !== -1; }) ||
     /원당역/.test(String(l.title || ""));
   if (station && tags.indexOf("원당역세권") === -1) tags.push("원당역세권");
+  if (isOtherRegionListing(l) && tags.indexOf(REGION_ETC) === -1) tags.push(REGION_ETC);
   return tags;
 }
 
@@ -1953,7 +1990,7 @@ function renderCategoryTabs(counts) {
   const hadFocus = wrap.contains(document.activeElement);
   const defs = ["전체"].concat(CATEGORIES);
   const showCounts = (counts["전체"] || 0) > 0;
-  const BREAK_AFTER = ["재개발", "입주권·분양권"];
+  const BREAK_AFTER = ["재개발", "입주권·분양권", "다가구"];
   wrap.innerHTML = defs.map(function (cat) {
     const active = state.category === cat;
     return '<button type="button" class="cat-tab' + (active ? " is-active" : "") + '" data-cat="' + esc(cat) + '" aria-pressed="' + active + '">' +
@@ -2350,11 +2387,18 @@ function renderListings() {
     const rightsHasAny = activeRights ? listings.some(function (l) {
       return listingInCategory(l, "입주권·분양권") && matchesRightsComplex(l, activeRights.id);
     }) : true;
-    if (activeRights && !rightsHasAny) {
+    const etcHasAny = listings.some(function (l) { return isOtherRegionListing(l); });
+    if (state.region === REGION_ETC && !etcHasAny) {
+      emptyTitle.textContent = "현재 등록된 그 외 지역 매물이 없습니다";
+      emptyDesc.textContent = "성사동·주교동 외 지역 매물은 전화/문자로 상담 가능합니다.";
+    } else if (activeRights && !rightsHasAny) {
       emptyTitle.textContent = "현재 등록된 고양더샵포레나(원당1구역) 매물은 준비 중입니다";
       emptyDesc.textContent = "전화/문자로 상담 가능합니다.";
     } else if (activeZone && !zoneHasAny) {
       emptyTitle.textContent = "현재 등록된 " + activeZone.label + " 매물은 준비 중입니다";
+      emptyDesc.textContent = "전화/문자로 상담 가능합니다.";
+    } else if (state.category === "단독주택" && !listings.some(function (l) { return listingInCategory(l, "단독주택"); })) {
+      emptyTitle.textContent = "현재 등록된 단독주택 매물은 준비 중입니다";
       emptyDesc.textContent = "전화/문자로 상담 가능합니다.";
     } else {
       emptyTitle.textContent = "조건에 맞는 매물이 없습니다";
@@ -3025,7 +3069,7 @@ const BROKERAGE_HOUSING_LEASE_TIERS = [
   { below: Infinity, label: "15억원 이상", ratePct: 0.6, capWon: 0 }
 ];
 
-/* 매물 카테고리 → 계산 구분: housing(주택) · officetel(오피스텔) · nonhousing(상가·토지·상가주택) · rights(입주권·분양권) */
+/* 매물 카테고리 → 계산 구분: housing(주택: 아파트·빌라·다가구·단독주택·원룸 등) · officetel(오피스텔) · nonhousing(상가·토지·상가주택) · rights(입주권·분양권) */
 function calcListingKind(l) {
   const cat = String(l && l.category || "");
   if (cat === "오피스텔") return "officetel";

@@ -113,6 +113,7 @@ svg:not(.art):not(.map-svg) {
 .cat-lhgh      { --cat-1: #43371F; --cat-2: #B18A38; --cat-soft: #F6EED8; --cat-ink: #6B5216; }
 .cat-house     { --cat-1: #3E3228; --cat-2: #8C6A4A; --cat-soft: #F5ECE3; --cat-ink: #6A4A30; }
 .cat-daga      { --cat-1: #2F3B33; --cat-2: #6C7F6E; --cat-soft: #EAF0EC; --cat-ink: #3F5345; }
+.cat-detached  { --cat-1: #40382C; --cat-2: #9A7B4F; --cat-soft: #F6EFE2; --cat-ink: #6C5330; }
 .cat-land      { --cat-1: #4A3F1E; --cat-2: #9B8433; --cat-soft: #F5F0DC; --cat-ink: #6E5B1A; }
 
 /* ───────────── 버튼 ───────────── */
