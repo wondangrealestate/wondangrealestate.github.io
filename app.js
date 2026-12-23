@@ -569,9 +569,11 @@ function areaTypesText(list) {
     seen[k] = true;
     uniq.push(v);
   });
-  const sqmText = uniq.map(function (v) { return Math.round(v) + "㎡"; }).join(" · ");
+  /* 숫자와 단위 사이에서 줄이 바뀌지 않도록 word joiner(U+2060) 삽입 */
+  const W = "\u2060";
+  const sqmText = uniq.map(function (v) { return Math.round(v) + W + "㎡"; }).join(" · ");
   if (isPyeongUnit()) {
-    const pyeongText = uniq.map(function (v) { return Math.round(v / SQM_PER_PYEONG) + "평"; }).join(" · ");
+    const pyeongText = uniq.map(function (v) { return Math.round(v / SQM_PER_PYEONG) + W + "평"; }).join(" · ");
     return "전용 " + pyeongText + " (" + sqmText + ")";
   }
   return "전용 " + sqmText;
@@ -2341,7 +2343,7 @@ let aptInfoPromise = null;
 function loadAptInfo() {
   if (aptInfoPromise) return aptInfoPromise;
   aptInfoState = "loading";
-  aptInfoPromise = fetch("data/apt-complexes.json?v=20261223-1250", { cache: "force-cache" })
+  aptInfoPromise = fetch("data/apt-complexes.json?v=20261223-1251", { cache: "force-cache" })
     .then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
