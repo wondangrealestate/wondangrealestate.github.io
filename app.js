@@ -536,12 +536,103 @@ function formatManwon(value) {
   return man.toLocaleString("ko-KR") + "만원";
 }
 
+/* ── 면적 단위 ㎡ ↔ 평 전환 (법정 표시 기준은 ㎡, 평은 환산 참고값) ───────────
+   기본값 ㎡ · 사용자가 고른 단위는 localStorage(wondang-area-unit)에 저장 */
+const AREA_UNIT_KEY = "wondang-area-unit";
+const SQM_PER_PYEONG = 3.3058;
+let areaUnit = "sqm";
+try {
+  if (window.localStorage && localStorage.getItem(AREA_UNIT_KEY) === "pyeong") areaUnit = "pyeong";
+} catch (e) { /* 저장소 접근 불가 시 기본값 ㎡ */ }
+
+function isPyeongUnit() { return areaUnit === "pyeong"; }
+
+function unitToggleHTML(extraClass) {
+  const cls = "unit-toggle" + (extraClass ? " " + extraClass : "");
+  const py = isPyeongUnit();
+  return '<span class="' + cls + '" data-unit-toggle role="group" aria-label="면적 단위 ㎡·평 전환">' +
+    '<span class="unit-toggle-label">면적</span>' +
+    '<button type="button" class="unit-btn' + (py ? "" : " is-active") + '" data-unit="sqm" aria-pressed="' + (py ? "false" : "true") + '">㎡</button>' +
+    '<button type="button" class="unit-btn' + (py ? " is-active" : "") + '" data-unit="pyeong" aria-pressed="' + (py ? "true" : "false") + '">평</button>' +
+    "</span>";
+}
+
+/* 단지 정보 카드의 면적타입(전용면적 ㎡ 배열) → 단위별 문자열 */
+function areaTypesText(list) {
+  const arr = (Array.isArray(list) ? list : []).map(Number).filter(function (v) { return v > 0; });
+  if (!arr.length) return "";
+  const uniq = [];
+  const seen = {};
+  arr.forEach(function (v) {
+    const k = Math.round(v);
+    if (seen[k]) return;
+    seen[k] = true;
+    uniq.push(v);
+  });
+  const sqmText = uniq.map(function (v) { return Math.round(v) + "㎡"; }).join(" · ");
+  if (isPyeongUnit()) {
+    const pyeongText = uniq.map(function (v) { return Math.round(v / SQM_PER_PYEONG) + "평"; }).join(" · ");
+    return "전용 " + pyeongText + " (" + sqmText + ")";
+  }
+  return "전용 " + sqmText;
+}
+
 function formatArea(area) {
   const n = Number(area) || 0;
   if (!n) return "-";
   const num = Number(n.toFixed(2)).toLocaleString("ko-KR");
-  const pyeong = Math.round(n / 3.3058);
+  if (isPyeongUnit()) {
+    const py = Number((n / SQM_PER_PYEONG).toFixed(1)).toLocaleString("ko-KR");
+    return py + "평 (" + num + "㎡)";
+  }
+  const pyeong = Math.round(n / SQM_PER_PYEONG);
   return num + "㎡ (" + pyeong + "평)";
+}
+
+function syncUnitToggles() {
+  document.querySelectorAll("[data-unit-toggle]").forEach(function (box) {
+    box.querySelectorAll("[data-unit]").forEach(function (btn) {
+      const on = btn.dataset.unit === areaUnit;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  });
+}
+
+function refreshAreaUnitViews() {
+  // 매물 카드: 현재 그려진 카드 순서를 그대로 두고 면적 표기만 다시 그린다 (지도 재정렬 없음)
+  const grid = $("#listing-grid");
+  if (grid) {
+    const byId = {};
+    listings.forEach(function (l) { byId[l.id] = l; });
+    const ids = Array.prototype.map.call(grid.querySelectorAll("[data-listing-id]"), function (el) { return el.dataset.listingId; });
+    grid.innerHTML = ids.map(function (id) { return byId[id] ? cardHTML(byId[id]) : ""; }).join("");
+  }
+  // 상세 모달이 열려 있으면 열린 채로 다시 그린다
+  const modal = $("#listing-modal");
+  const content = $("#modal-content");
+  if (modal && content && modal.open) {
+    const l = listings.find(function (x) { return x.id === content.dataset.listingId; });
+    if (l) {
+      const scrollTop = content.scrollTop;
+      content.innerHTML = modalHTML(l);
+      applyConfig(content);
+      content.scrollTop = scrollTop;
+    }
+  }
+  // 단지 정보 카드
+  renderAptInfoCard();
+  syncUnitToggles();
+}
+
+function setAreaUnit(unit) {
+  const next = unit === "pyeong" ? "pyeong" : "sqm";
+  if (next === areaUnit) { syncUnitToggles(); return; }
+  areaUnit = next;
+  try {
+    if (window.localStorage) localStorage.setItem(AREA_UNIT_KEY, areaUnit);
+  } catch (e) { /* 저장 실패해도 이번 화면에서는 적용 */ }
+  refreshAreaUnitViews();
 }
 
 function txKey(tx) {
@@ -2250,7 +2341,7 @@ let aptInfoPromise = null;
 function loadAptInfo() {
   if (aptInfoPromise) return aptInfoPromise;
   aptInfoState = "loading";
-  aptInfoPromise = fetch("data/apt-complexes.json?v=20261223-1255", { cache: "force-cache" })
+  aptInfoPromise = fetch("data/apt-complexes.json?v=20261223-1250", { cache: "force-cache" })
     .then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
@@ -2295,6 +2386,7 @@ function aptInfoCardHTML(c, info) {
     ["준공", formatAptDate(info.approvalDate)],
     ["세대수", info.households],
     ["층수", info.floors],
+    ["면적타입", areaTypesText(info.areaTypes)],
     ["주차", info.parking],
     ["난방", info.heating],
     ["건설사", info.builder],
@@ -2307,6 +2399,7 @@ function aptInfoCardHTML(c, info) {
       '<div class="apt-card-title">' +
         '<h3 class="apt-card-name">' + esc(c.name) + "</h3>" +
         chips.join("") +
+        '<span class="apt-card-tools">' + unitToggleHTML("is-sm") + "</span>" +
       "</div>" +
       (info.address ? '<p class="apt-card-addr">' + esc(info.address) + "</p>" : "") +
       (info.note ? '<p class="apt-card-note">' + esc(info.note) + "</p>" : "") +
@@ -2929,6 +3022,7 @@ function modalHTML(l) {
         "<strong>" + price.main + "</strong>" +
         (price.sub ? '<span class="price-sub">' + price.sub + "</span>" : "") +
       "</div>" +
+      '<div class="modal-unit-row">' + unitToggleHTML("is-sm") + "</div>" +
       '<dl class="modal-specs">' +
         specs.map(function (s) { return "<div><dt>" + esc(s.label) + "</dt><dd>" + esc(s.val) + "</dd></div>"; }).join("") +
       "</dl>" +
@@ -3625,6 +3719,9 @@ function bindEvents() {
       state.aptOpen = false;
       renderAptPicker(true);
     }
+    const unitBtn = e.target.closest && e.target.closest("[data-unit-toggle] [data-unit]");
+    if (unitBtn) { e.preventDefault(); setAreaUnit(unitBtn.dataset.unit); return; }
+
     const clusterBtn = e.target.closest("[data-map-cluster]");
     if (clusterBtn) { e.preventDefault(); zoomToMapCluster(parseInt(clusterBtn.dataset.mapCluster, 10)); return; }
 
@@ -3928,6 +4025,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   bindEvents();
   initReveal();
+  syncUnitToggles();
   renderQuickCats({});
   loadLeaflet();
   loadListings();

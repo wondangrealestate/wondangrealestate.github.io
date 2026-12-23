@@ -1,8 +1,8 @@
 {
  "meta": {
   "updated": "2026-12-23",
-  "source": "공개 자료 기준 — 국토교통부 건축물대장·공동주택관리정보시스템(K-apt)·실거래가 공개자료, 각 단지 공개 정보 종합(아파트손품 2026-12-23 조회, KB부동산·당근부동산·모두아파트 등), H님 매물 시트(아파트 23건) 기입값",
-  "disclaimer": "공개 자료 기준 · 실제 계약 전 건축물대장 확인 권장"
+  "source": "공개 자료 기준 — 국토교통부 건축물대장·공동주택관리정보시스템(K-apt)·실거래가 공개자료, 각 단지 공개 정보 종합(아파트손품 평형별 세대수·단지정보, 당근부동산·내집스캔·KB부동산·부동산지인·부피디·청약홈, 고양시 아파트 사용검사일 공개데이터), H님 매물 시트(아파트 23건) 기입값 — 2026-12-23 정밀 보강(사용승인일·면적타입·주차·난방·건설사)",
+  "disclaimer": "공개 자료 기준 · 실제 계약 전 건축물대장 확인 권장 · 면적타입은 전용면적(㎡) 기준"
  },
  "complexes": {
   "성사동::e편한세상시티원당(주상복합)": {
@@ -20,22 +20,31 @@
    "note": "",
    "chips": [
     "주상복합"
+   ],
+   "areaTypes": [
+    49.4
    ]
   },
   "성사동::개나리": {
    "name": "개나리",
    "district": "성사동",
    "address": "경기도 고양시 덕양구 충장로475번길 14-4 (성사동 415)",
-   "approvalDate": "1987",
+   "approvalDate": "1987-04-22",
    "households": "175세대 · 4개동",
    "floors": "최고 5층",
-   "parking": "",
-   "heating": "",
-   "builder": "",
-   "farBcr": "",
+   "parking": "80대 (세대당 0.46대)",
+   "heating": "개별난방 / 도시가스",
+   "builder": "근창주택",
+   "farBcr": "용적률 153% · 건폐율 31%",
    "stationWalk": "원당역 도보 약 3분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    40.3,
+    42.8,
+    45.5,
+    47.3
+   ]
   },
   "성사동::더포레(도시형)": {
    "name": "더포레(도시형)",
@@ -52,6 +61,9 @@
    "note": "",
    "chips": [
     "도시형"
+   ],
+   "areaTypes": [
+    49.99
    ]
   },
   "성사동::래미안휴레스트": {
@@ -67,23 +79,37 @@
    "farBcr": "용적률 266.2% · 건폐율 19.6%",
    "stationWalk": "원당역 도보 약 12분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    60.0,
+    85.0,
+    118.0,
+    117.2,
+    132.5,
+    151.2
+   ]
   },
   "성사동::명지캐럿86(주상복합)": {
    "name": "명지캐럿86(주상복합)",
    "district": "성사동",
    "address": "경기도 고양시 덕양구 호국로 822 (성사동 501-2)",
-   "approvalDate": "2007",
+   "approvalDate": "2007-02-16",
    "households": "86세대 · 1개동",
    "floors": "최고 19층",
    "parking": "223대",
-   "heating": "개별난방",
-   "builder": "",
+   "heating": "개별난방 / 도시가스",
+   "builder": "명지건설(주)",
    "farBcr": "용적률 594.6% · 건폐율 69.1%",
    "stationWalk": "원당역 도보 약 11분",
    "note": "",
    "chips": [
     "주상복합"
+   ],
+   "areaTypes": [
+    85.0,
+    95.2,
+    98.5,
+    118.9
    ]
   },
   "성사동::미도5차(1,2동)": {
@@ -96,11 +122,17 @@
    "parking": "8대 (세대당 0.07대)",
    "heating": "개별난방 / 도시가스",
    "builder": "동문건설",
-   "farBcr": "",
+   "farBcr": "용적률 152% · 건폐율 30%",
    "stationWalk": "원당역 도보 약 5분",
    "note": "원당7구역 재개발 추진",
    "chips": [
     "원당7구역 재개발"
+   ],
+   "areaTypes": [
+    42.03,
+    43.56,
+    47.52,
+    49.95
    ]
   },
   "성사동::미도5차(3,5동)": {
@@ -111,27 +143,38 @@
    "households": "125세대 · 2개동 (3·5동)",
    "floors": "최고 5층",
    "parking": "",
-   "heating": "개별난방",
-   "builder": "",
-   "farBcr": "",
+   "heating": "개별난방 / 도시가스",
+   "builder": "한보건설",
+   "farBcr": "용적률 166% · 건폐율 34%",
    "stationWalk": "원당역 도보 약 5분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    42.03,
+    43.56,
+    47.52,
+    49.95
+   ]
   },
   "성사동::미도6차": {
    "name": "미도6차",
    "district": "성사동",
    "address": "경기도 고양시 덕양구 마상로 194-8 (성사동 422-2)",
-   "approvalDate": "1987",
+   "approvalDate": "1987-05-11",
    "households": "99세대 · 2개동",
    "floors": "최고 5층",
    "parking": "",
-   "heating": "",
-   "builder": "",
+   "heating": "개별난방 / 도시가스",
+   "builder": "한보건설",
    "farBcr": "",
    "stationWalk": "원당역 도보 약 6분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    42.0,
+    46.1,
+    61.6
+   ]
   },
   "성사동::미도7차": {
    "name": "미도7차",
@@ -142,11 +185,15 @@
    "floors": "최고 5층",
    "parking": "0대",
    "heating": "개별난방 / 도시가스",
-   "builder": "",
-   "farBcr": "",
+   "builder": "한보건설",
+   "farBcr": "용적률 219%",
    "stationWalk": "원당역 도보 약 7분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    42.0,
+    49.3
+   ]
   },
   "성사동::미미": {
    "name": "미미",
@@ -157,41 +204,66 @@
    "floors": "최고 5층",
    "parking": "70대 (세대당 0.77대)",
    "heating": "개별난방 / 도시가스",
-   "builder": "",
+   "builder": "강산건설(주)",
    "farBcr": "용적률 137.9% · 건폐율 29.9%",
    "stationWalk": "원당역 도보 약 6분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    51.0,
+    56.1,
+    58.8,
+    77.7,
+    80.8,
+    84.6
+   ]
   },
   "성사동::삼화그린": {
    "name": "삼화그린",
    "district": "성사동",
    "address": "경기도 고양시 덕양구 마상로 164 (성사동 494-5)",
-   "approvalDate": "1988",
+   "approvalDate": "1988-12-17",
    "households": "105세대 · 2개동",
    "floors": "최고 5층",
-   "parking": "",
-   "heating": "",
-   "builder": "",
-   "farBcr": "",
+   "parking": "73대 (세대당 0.7대)",
+   "heating": "개별난방 / 도시가스",
+   "builder": "삼화건설",
+   "farBcr": "용적률 157% · 건폐율 31%",
    "stationWalk": "원당역 도보 약 9분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    34.9,
+    40.0,
+    42.5,
+    46.9,
+    48.8,
+    52.1,
+    54.7
+   ]
   },
   "성사동::상목": {
    "name": "상목",
    "district": "성사동",
    "address": "경기도 고양시 덕양구 고양대로1395번길 14 (성사동 706-10)",
-   "approvalDate": "2003",
+   "approvalDate": "2003-05-30",
    "households": "19세대 · 1개동",
    "floors": "최고 8층",
    "parking": "20대",
-   "heating": "",
-   "builder": "",
+   "heating": "지역난방 / 도시가스",
+   "builder": "주식회사 정이앤씨",
    "farBcr": "용적률 299.7% · 건폐율 55.2%",
    "stationWalk": "원당역 도보 약 6분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    56.4,
+    64.8,
+    77.6,
+    80.1,
+    81.7,
+    84.7
+   ]
   },
   "성사동::서안": {
    "name": "서안",
@@ -201,12 +273,15 @@
    "households": "48세대 · 1개동",
    "floors": "최고 6층",
    "parking": "",
-   "heating": "개별난방",
+   "heating": "개별난방 / 도시가스",
    "builder": "",
    "farBcr": "",
    "stationWalk": "원당역 도보 약 7분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    44.7
+   ]
   },
   "성사동::성사루체하임(도시형)": {
    "name": "성사루체하임(도시형)",
@@ -217,29 +292,38 @@
    "floors": "최고 15층",
    "parking": "85대",
    "heating": "개별난방 / 도시가스",
-   "builder": "",
+   "builder": "(주)포유이엔지",
    "farBcr": "용적률 417.3% · 건폐율 59.7%",
    "stationWalk": "원당역 도보 약 6분",
    "note": "",
    "chips": [
     "도시형"
+   ],
+   "areaTypes": [
+    19.8,
+    23.8,
+    43.4
    ]
   },
   "성사동::성사세띠앙(주상복합)": {
    "name": "성사세띠앙(주상복합)",
    "district": "성사동",
    "address": "경기도 고양시 덕양구 고양대로 1403 (성사동 707-9)",
-   "approvalDate": "2008",
+   "approvalDate": "2008-08-27",
    "households": "55세대 · 1개동",
    "floors": "최고 12층",
    "parking": "72대 (세대당 1.31대)",
-   "heating": "개별난방",
-   "builder": "",
+   "heating": "개별난방 / 도시가스",
+   "builder": "한미건설",
    "farBcr": "용적률 425.9% · 건폐율 59.3%",
    "stationWalk": "원당역 도보 약 4분",
    "note": "",
    "chips": [
     "주상복합"
+   ],
+   "areaTypes": [
+    84.6,
+    138.8
    ]
   },
   "성사동::세현": {
@@ -251,17 +335,23 @@
    "floors": "최고 5층",
    "parking": "40대 (세대당 0.5대)",
    "heating": "개별난방 / 도시가스",
-   "builder": "",
-   "farBcr": "",
+   "builder": "세현건설(주)",
+   "farBcr": "용적률 237% · 건폐율 47%",
    "stationWalk": "원당역 도보 약 9분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    57.6,
+    62.5,
+    64.9,
+    66.9
+   ]
   },
   "성사동::신원당1단지동문": {
    "name": "신원당1단지동문",
    "district": "성사동",
    "address": "경기도 고양시 덕양구 고양대로1384번길 19-23 (성사동 719)",
-   "approvalDate": "1992",
+   "approvalDate": "1992-10-10",
    "households": "354세대 · 3개동",
    "floors": "최고 18층",
    "parking": "241대 (세대당 0.7대)",
@@ -270,13 +360,17 @@
    "farBcr": "용적률 227.9% · 건폐율 21.9%",
    "stationWalk": "원당역 도보 약 5분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    63.4,
+    84.5
+   ]
   },
   "성사동::신원당2단지태영": {
    "name": "신원당2단지태영",
    "district": "성사동",
    "address": "경기도 고양시 덕양구 고양대로1384번길 29 (성사동 723)",
-   "approvalDate": "1993",
+   "approvalDate": "1993-10-20",
    "households": "500세대 · 5개동",
    "floors": "최고 15층",
    "parking": "309대 (세대당 0.6대)",
@@ -285,13 +379,17 @@
    "farBcr": "용적률 214.4% · 건폐율 18.5%",
    "stationWalk": "원당역 도보 약 7분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    40.0,
+    59.0
+   ]
   },
   "성사동::신원당3단지동신": {
    "name": "신원당3단지동신",
    "district": "성사동",
    "address": "경기도 고양시 덕양구 고양대로1384번길 53 (성사동 724)",
-   "approvalDate": "1991",
+   "approvalDate": "1991-11-28",
    "households": "495세대 · 6개동",
    "floors": "최고 15층",
    "parking": "320대 (세대당 0.6대)",
@@ -300,13 +398,18 @@
    "farBcr": "용적률 229.7% · 건폐율 19.2%",
    "stationWalk": "원당역 도보 약 7분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    57.0,
+    75.3,
+    84.6
+   ]
   },
   "성사동::신원당5단지대명": {
    "name": "신원당5단지대명",
    "district": "성사동",
    "address": "경기도 고양시 덕양구 고양대로1384번길 60 (성사동 730)",
-   "approvalDate": "1993",
+   "approvalDate": "1993-11-29",
    "households": "512세대 · 5개동",
    "floors": "최고 16층",
    "parking": "383대 (세대당 0.7대)",
@@ -315,13 +418,17 @@
    "farBcr": "용적률 229% · 건폐율 19.2%",
    "stationWalk": "원당역 도보 약 10분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    58.7,
+    83.3
+   ]
   },
   "성사동::신원당6단지태영": {
    "name": "신원당6단지태영",
    "district": "성사동",
    "address": "경기도 고양시 덕양구 호국로742번길 38 (성사동 731)",
-   "approvalDate": "1993",
+   "approvalDate": "1993-10-20",
    "households": "604세대 · 8개동",
    "floors": "최고 16층",
    "parking": "464대 (세대당 0.8대)",
@@ -330,13 +437,17 @@
    "farBcr": "용적률 228.7% · 건폐율 19.4%",
    "stationWalk": "원당역 도보 약 11분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    54.9,
+    84.9
+   ]
   },
   "성사동::신원당7단지동신": {
    "name": "신원당7단지동신",
    "district": "성사동",
    "address": "경기도 고양시 덕양구 호국로 754 (성사동 727)",
-   "approvalDate": "1992",
+   "approvalDate": "1992-11-28",
    "households": "390세대 · 5개동",
    "floors": "최고 15층",
    "parking": "472대 (세대당 1.2대)",
@@ -345,13 +456,18 @@
    "farBcr": "용적률 245.7% · 건폐율 19.8%",
    "stationWalk": "원당역 도보 약 12분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    101.7,
+    134.9,
+    145.6
+   ]
   },
   "성사동::신원당8단지삼보": {
    "name": "신원당8단지삼보",
    "district": "성사동",
    "address": "경기도 고양시 덕양구 호국로742번길 53 (성사동 726)",
-   "approvalDate": "1992",
+   "approvalDate": "1992-10-09",
    "households": "480세대 · 4개동",
    "floors": "최고 16층",
    "parking": "388대 (세대당 0.8대)",
@@ -360,13 +476,17 @@
    "farBcr": "용적률 247.7% · 건폐율 19.6%",
    "stationWalk": "원당역 도보 약 10분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    84.6,
+    114.3
+   ]
   },
   "성사동::신원당9단지태영": {
    "name": "신원당9단지태영",
    "district": "성사동",
    "address": "경기도 고양시 덕양구 고양대로1384번길 30 (성사동 725)",
-   "approvalDate": "1993",
+   "approvalDate": "1993-06-14",
    "households": "500세대 · 4개동",
    "floors": "최고 15층",
    "parking": "220대 (세대당 0.4대)",
@@ -375,13 +495,18 @@
    "farBcr": "용적률 223.7% · 건폐율 46.2%",
    "stationWalk": "원당역 도보 약 9분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    32.8,
+    49.5,
+    59.4
+   ]
   },
   "성사동::원당e편한세상": {
    "name": "원당e편한세상",
    "district": "성사동",
    "address": "경기도 고양시 덕양구 호국로 859 (성사동 869)",
-   "approvalDate": "2009",
+   "approvalDate": "2009-12-02",
    "households": "1,486세대 · 21개동",
    "floors": "최고 26층",
    "parking": "2,200대 (세대당 1.5대)",
@@ -390,22 +515,36 @@
    "farBcr": "용적률 277.4% · 건폐율 19%",
    "stationWalk": "원당역 도보 약 15분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    59.8,
+    84.7,
+    112.2,
+    125.3,
+    141.6
+   ]
   },
   "성사동::원당역롯데캐슬스카이엘": {
    "name": "원당역롯데캐슬스카이엘",
    "district": "성사동",
    "address": "경기도 고양시 덕양구 고양대로1369번길 60 (성사동 405-8)",
-   "approvalDate": "2024",
+   "approvalDate": "2024-08-30",
    "households": "1,236세대 · 11개동",
    "floors": "최고 36층",
    "parking": "1,611대 (세대당 1.30대)",
    "heating": "지역난방",
    "builder": "롯데건설",
-   "farBcr": "",
+   "farBcr": "용적률 258% · 건폐율 16%",
    "stationWalk": "원당역 도보 약 7분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    35.09,
+    47.99,
+    59.99,
+    74.95,
+    84.96
+   ]
   },
   "성사동::임창(1,2동)": {
    "name": "임창(1,2동)",
@@ -422,6 +561,13 @@
    "note": "원당6구역 재개발 추진",
    "chips": [
     "원당6구역 재개발"
+   ],
+   "areaTypes": [
+    43.02,
+    46.2,
+    49.84,
+    54.7,
+    83.5
    ]
   },
   "성사동::임창(3동)": {
@@ -439,6 +585,9 @@
    "note": "원당6구역 재개발 추진",
    "chips": [
     "원당6구역 재개발"
+   ],
+   "areaTypes": [
+    83.5
    ]
   },
   "성사동::장미": {
@@ -450,29 +599,40 @@
    "floors": "최고 6층 (바동)",
    "parking": "100대 (세대당 0.4대)",
    "heating": "개별난방 / 도시가스",
-   "builder": "",
-   "farBcr": "",
+   "builder": "대영건설",
+   "farBcr": "용적률 141% · 건폐율 27%",
    "stationWalk": "원당역 도보 약 11분",
    "note": "원당6구역 재개발 추진",
    "chips": [
     "원당6구역 재개발"
+   ],
+   "areaTypes": [
+    38.0,
+    41.6,
+    56.7,
+    59.9,
+    66.4,
+    70.4
    ]
   },
   "성사동::하림이벨리지타운(주상복합)": {
    "name": "하림이벨리지타운(주상복합)",
    "district": "성사동",
    "address": "경기도 고양시 덕양구 고양대로1395번길 4 (성사동 707-11)",
-   "approvalDate": "2008",
+   "approvalDate": "2008-09-11",
    "households": "28세대 · 1개동",
    "floors": "최고 14층",
    "parking": "32대",
-   "heating": "",
-   "builder": "",
+   "heating": "개별난방 / 도시가스",
+   "builder": "하림산업개발(주)",
    "farBcr": "용적률 456% · 건폐율 57.9%",
    "stationWalk": "원당역 도보 약 5분",
    "note": "",
    "chips": [
     "주상복합"
+   ],
+   "areaTypes": [
+    84.4
    ]
   },
   "주교동::BK팰리스": {
@@ -484,42 +644,67 @@
    "floors": "최고 8층",
    "parking": "24대 (세대당 0.82대)",
    "heating": "개별난방 / 도시가스",
-   "builder": "",
+   "builder": "보령종합건설",
    "farBcr": "용적률 229.9% · 건폐율 56.7%",
    "stationWalk": "원당역 도보 약 17분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    45.2,
+    48.1,
+    50.0,
+    51.7,
+    58.3
+   ]
   },
   "주교동::거보플러스": {
    "name": "거보플러스",
    "district": "주교동",
    "address": "경기도 고양시 덕양구 마상로114번길 45 (주교동 585-6)",
-   "approvalDate": "2002",
+   "approvalDate": "2002-10-28",
    "households": "80세대 · 6개동",
    "floors": "최고 6층",
-   "parking": "8대",
-   "heating": "개별난방",
-   "builder": "",
+   "parking": "48대 (세대당 0.6대)",
+   "heating": "개별난방 / 도시가스",
+   "builder": "대월종합건설(주)",
    "farBcr": "용적률 285.8% · 건폐율 72.2%",
    "stationWalk": "원당역 도보 약 15분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    33.2,
+    35.4,
+    37.5,
+    41.8,
+    44.3,
+    49.9,
+    55.3,
+    57.1,
+    59.3,
+    62.7,
+    66.9
+   ]
   },
   "주교동::경원아인스타워(주상복합)": {
    "name": "경원아인스타워(주상복합)",
    "district": "주교동",
    "address": "경기도 고양시 덕양구 마상로114번길 33 (주교동 584-3)",
-   "approvalDate": "2022",
+   "approvalDate": "2022-03-02",
    "households": "29세대 · 1개동",
    "floors": "최고 14층",
-   "parking": "49대",
-   "heating": "",
-   "builder": "",
+   "parking": "29대 (세대당 1.0대)",
+   "heating": "개별난방 / 도시가스",
+   "builder": "용덕종합건설(주)",
    "farBcr": "용적률 629.8% · 건폐율 60.9%",
    "stationWalk": "원당역 도보 약 15분",
    "note": "",
    "chips": [
     "주상복합"
+   ],
+   "areaTypes": [
+    71.8,
+    74.5,
+    80.0
    ]
   },
   "주교동::고양더샵포레나": {
@@ -529,49 +714,63 @@
    "approvalDate": "",
    "households": "총 2,601세대 · 17개동 (일반분양 636세대)",
    "floors": "지하 3층 · 최고 35층",
-   "parking": "",
-   "heating": "",
+   "parking": "3,300대 (세대당 1.3대)",
+   "heating": "지역난방",
    "builder": "포스코이앤씨 · 한화 건설부문",
-   "farBcr": "",
+   "farBcr": "용적률 279% · 건폐율 14%",
    "stationWalk": "원당역 직선 약 1.4km (도보 약 17분)",
    "note": "원당1구역 재개발 정비사업 · 2028년 2월 입주 예정",
    "chips": [
     "원당1구역 재개발",
     "2028년 2월 입주 예정"
+   ],
+   "areaTypes": [
+    39.95,
+    46.85,
+    59.99,
+    74.99
    ]
   },
   "주교동::고양원당줌시티(도시형)": {
    "name": "고양원당줌시티(도시형)",
    "district": "주교동",
    "address": "경기도 고양시 덕양구 마상로126번길 91 (주교동 611-1)",
-   "approvalDate": "2020",
+   "approvalDate": "2020-10-21",
    "households": "264세대 · 1개동",
    "floors": "최고 15층",
    "parking": "277대 (세대당 1.0대)",
-   "heating": "개별난방",
+   "heating": "개별난방 / 도시가스",
    "builder": "대창기업(주)",
    "farBcr": "용적률 687.1% · 건폐율 69.9%",
    "stationWalk": "원당역 도보 약 14분",
    "note": "",
    "chips": [
     "도시형"
+   ],
+   "areaTypes": [
+    14.1
    ]
   },
   "주교동::고양주교세창짜임(주상복합)": {
    "name": "고양주교세창짜임(주상복합)",
    "district": "주교동",
    "address": "경기도 고양시 덕양구 호국로 803 (주교동 620-5)",
-   "approvalDate": "2006",
+   "approvalDate": "2006-09-19",
    "households": "109세대 · 1개동",
    "floors": "최고 13층",
    "parking": "203대 (세대당 1.9대)",
-   "heating": "개별난방",
-   "builder": "",
+   "heating": "개별난방 / 도시가스",
+   "builder": "세창",
    "farBcr": "용적률 556.6% · 건폐율 69.8%",
    "stationWalk": "원당역 도보 약 12분",
    "note": "",
    "chips": [
     "주상복합"
+   ],
+   "areaTypes": [
+    76.5,
+    85.0,
+    92.5
    ]
   },
   "주교동::나라블루팰리스": {
@@ -587,23 +786,33 @@
    "farBcr": "용적률 252% · 건폐율 54%",
    "stationWalk": "원당역 도보 약 16분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    39.7,
+    44.2,
+    57.2,
+    59.5
+   ]
   },
   "주교동::대동피렌체(주상복합)": {
    "name": "대동피렌체(주상복합)",
    "district": "주교동",
    "address": "경기도 고양시 덕양구 호국로 797 (주교동 615)",
-   "approvalDate": "2006",
+   "approvalDate": "2006-02-28",
    "households": "126세대 · 1개동",
    "floors": "최고 18층",
    "parking": "197대 (세대당 1.6대)",
-   "heating": "개별난방",
+   "heating": "개별난방 / 도시가스",
    "builder": "(주)대동종합건설",
    "farBcr": "용적률 781.5% · 건폐율 69.6%",
    "stationWalk": "원당역 도보 약 11분",
    "note": "",
    "chips": [
     "주상복합"
+   ],
+   "areaTypes": [
+    84.8,
+    110.8
    ]
   },
   "주교동::더포레": {
@@ -619,7 +828,18 @@
    "farBcr": "용적률 220% · 건폐율 38%",
    "stationWalk": "원당역 도보 약 17분 (직선 약 1.12km)",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    51.9,
+    66.07,
+    68.79,
+    70.72,
+    74.16,
+    75.28,
+    79.68,
+    92.57,
+    100.65
+   ]
   },
   "주교동::더포레(도시형)": {
    "name": "더포레(도시형)",
@@ -636,37 +856,51 @@
    "note": "",
    "chips": [
     "도시형"
+   ],
+   "areaTypes": [
+    44.16,
+    49.27,
+    49.81
    ]
   },
   "주교동::동원6차": {
    "name": "동원6차",
    "district": "주교동",
    "address": "경기도 고양시 덕양구 마상로102번길 5 (주교동 580-11)",
-   "approvalDate": "1988",
+   "approvalDate": "1988-11-03",
    "households": "30세대 · 1개동",
    "floors": "최고 5층",
    "parking": "",
-   "heating": "",
-   "builder": "",
+   "heating": "개별난방 / 도시가스",
+   "builder": "동원건설",
    "farBcr": "",
    "stationWalk": "원당역 도보 약 17분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    52.9
+   ]
   },
   "주교동::미광": {
    "name": "미광",
    "district": "주교동",
    "address": "경기도 고양시 덕양구 마상로113번길 56 (주교동 568-6)",
-   "approvalDate": "1985",
+   "approvalDate": "1985-10-18",
    "households": "25세대 · 1개동",
    "floors": "최고 5층",
    "parking": "",
-   "heating": "",
+   "heating": "개별난방 / 도시가스",
    "builder": "",
    "farBcr": "",
    "stationWalk": "원당역 도보 약 17분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    49.0,
+    51.7,
+    57.0,
+    62.8
+   ]
   },
   "주교동::벽산": {
    "name": "벽산",
@@ -681,38 +915,51 @@
    "farBcr": "용적률 321.4% · 건폐율 22.3%",
    "stationWalk": "원당역 직선 약 1.55km (도보 약 23분)",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    60.0,
+    84.8,
+    114.6
+   ]
   },
   "주교동::삼림2차": {
    "name": "삼림2차",
    "district": "주교동",
    "address": "경기도 고양시 덕양구 원당로125번길 80 (주교동 569-10)",
-   "approvalDate": "1988",
+   "approvalDate": "1988-12-27",
    "households": "25세대 · 1개동",
    "floors": "최고 5층",
    "parking": "",
-   "heating": "",
+   "heating": "개별난방 / 도시가스",
    "builder": "",
    "farBcr": "",
    "stationWalk": "원당역 도보 약 17분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    48.2,
+    49.9
+   ]
   },
   "주교동::삼혜그린뷰(주상복합)": {
    "name": "삼혜그린뷰(주상복합)",
    "district": "주교동",
    "address": "경기도 고양시 덕양구 호국로777번길 17 (주교동 609-1)",
-   "approvalDate": "2003",
+   "approvalDate": "2003-06-24",
    "households": "48세대 · 1개동",
    "floors": "최고 14층",
    "parking": "67대",
-   "heating": "",
-   "builder": "",
+   "heating": "개별난방 / 도시가스",
+   "builder": "삼혜건설(주)",
    "farBcr": "용적률 463.4% · 건폐율 78.3%",
    "stationWalk": "원당역 도보 약 13분",
    "note": "",
    "chips": [
     "주상복합"
+   ],
+   "areaTypes": [
+    73.2,
+    84.3
    ]
   },
   "주교동::서초": {
@@ -723,12 +970,16 @@
    "households": "61세대 · 2개동",
    "floors": "최고 18층",
    "parking": "62대 (세대당 1.02대)",
-   "heating": "개별난방",
-   "builder": "",
+   "heating": "개별난방 / 도시가스",
+   "builder": "서초건설(주)",
    "farBcr": "용적률 328.4% · 건폐율 29.9%",
    "stationWalk": "원당역 도보 약 21분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    59.5,
+    85.0
+   ]
   },
   "주교동::성진힐스(주상복합)": {
    "name": "성진힐스(주상복합)",
@@ -745,23 +996,32 @@
    "note": "",
    "chips": [
     "주상복합"
+   ],
+   "areaTypes": [
+    45.69,
+    51.41,
+    61.76
    ]
   },
   "주교동::스카이팰리스(주상복합)": {
    "name": "스카이팰리스(주상복합)",
    "district": "주교동",
    "address": "경기도 고양시 덕양구 호국로777번길 12 (주교동 610-6)",
-   "approvalDate": "2017",
+   "approvalDate": "2017-09-29",
    "households": "26세대 · 1개동",
    "floors": "최고 14층",
    "parking": "133대",
-   "heating": "",
-   "builder": "",
+   "heating": "개별난방 / 도시가스",
+   "builder": "신드림건설",
    "farBcr": "용적률 920.9% · 건폐율 69.8%",
    "stationWalk": "원당역 도보 약 13분",
    "note": "",
    "chips": [
     "주상복합"
+   ],
+   "areaTypes": [
+    69.9,
+    70.7
    ]
   },
   "주교동::신정베스트빌(602-15,주상복합)": {
@@ -774,11 +1034,15 @@
    "parking": "12대 (세대당 0.63대)",
    "heating": "개별난방 / 도시가스",
    "builder": "(주)동찬건설",
-   "farBcr": "",
+   "farBcr": "용적률 259% · 건폐율 55%",
    "stationWalk": "원당역 도보 약 17분",
    "note": "",
    "chips": [
     "주상복합"
+   ],
+   "areaTypes": [
+    48.2,
+    49.5
    ]
   },
   "주교동::신정베스트빌(608-3,주상복합)": {
@@ -796,22 +1060,31 @@
    "note": "",
    "chips": [
     "주상복합"
+   ],
+   "areaTypes": [
+    58.46,
+    64.66,
+    67.7,
+    76.19
    ]
   },
   "주교동::영신": {
    "name": "영신",
    "district": "주교동",
    "address": "경기도 고양시 덕양구 마상로 103 (주교동 575-9)",
-   "approvalDate": "1987",
+   "approvalDate": "1987-08-07",
    "households": "35세대 · 1개동",
    "floors": "최고 5층",
-   "parking": "",
-   "heating": "",
+   "parking": "0대",
+   "heating": "개별난방 / 도시가스",
    "builder": "",
    "farBcr": "",
    "stationWalk": "원당역 도보 약 18분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    39.2
+   ]
   },
   "주교동::예중파크뷰": {
    "name": "예중파크뷰",
@@ -822,11 +1095,14 @@
    "floors": "최고 13층",
    "parking": "49대",
    "heating": "개별난방 / 도시가스",
-   "builder": "",
+   "builder": "(주)예중에스엠건설",
    "farBcr": "용적률 285.1% · 건폐율 26.2%",
    "stationWalk": "원당역 도보 약 22분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    84.5
+   ]
   },
   "주교동::오익": {
    "name": "오익",
@@ -841,7 +1117,11 @@
    "farBcr": "",
    "stationWalk": "원당역 직선 약 1.08km (도보 약 17분)",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    41.76,
+    44.1
+   ]
   },
   "주교동::우림": {
    "name": "우림",
@@ -856,23 +1136,31 @@
    "farBcr": "용적률 291.4% · 건폐율 20.8%",
    "stationWalk": "원당역 도보 약 18분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    84.8
+   ]
   },
   "주교동::우분투포레스트(도시형)": {
    "name": "우분투포레스트(도시형)",
    "district": "주교동",
    "address": "경기도 고양시 덕양구 호국로777번길 11 (주교동 609-2)",
-   "approvalDate": "2019",
+   "approvalDate": "2019-01-11",
    "households": "79세대 · 1개동",
    "floors": "최고 15층",
    "parking": "100대",
-   "heating": "",
-   "builder": "",
+   "heating": "개별난방 / 도시가스",
+   "builder": "(주)우분투건설",
    "farBcr": "용적률 685.9% · 건폐율 68.9%",
    "stationWalk": "원당역 도보 약 12분",
    "note": "",
    "chips": [
     "도시형"
+   ],
+   "areaTypes": [
+    39.4,
+    43.4,
+    45.1
    ]
   },
   "주교동::우진": {
@@ -888,22 +1176,32 @@
    "farBcr": "",
    "stationWalk": "원당역 도보 약 16분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    53.2,
+    55.8,
+    66.8
+   ]
   },
   "주교동::임창": {
    "name": "임창",
    "district": "주교동",
    "address": "경기도 고양시 덕양구 마상로113번길 37 (주교동 570)",
-   "approvalDate": "1987",
+   "approvalDate": "1987-03-13",
    "households": "70세대 · 1개동",
    "floors": "최고 5층",
    "parking": "",
-   "heating": "",
+   "heating": "개별난방 / 도시가스",
    "builder": "",
    "farBcr": "",
    "stationWalk": "원당역 도보 약 17분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    60.1,
+    61.8,
+    65.5
+   ]
   },
   "주교동::장미2차": {
    "name": "장미2차",
@@ -914,11 +1212,14 @@
    "floors": "최고 5층",
    "parking": "0대",
    "heating": "개별난방 / 도시가스",
-   "builder": "",
+   "builder": "대영건설",
    "farBcr": "",
    "stationWalk": "원당역 도보 약 12분",
    "note": "",
-   "chips": []
+   "chips": [],
+   "areaTypes": [
+    58.8
+   ]
   }
  }
 }

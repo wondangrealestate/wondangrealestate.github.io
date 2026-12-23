@@ -46,7 +46,7 @@
   <!-- 웹폰트: Pretendard (CDN) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="styles.css?v=20261223-1255">
+  <link rel="stylesheet" href="styles.css?v=20261223-1250">
 
   <!-- 구조화 데이터: RealEstateAgent (구글/네이버 검색 노출용) -->
   <script type="application/ld+json" id="structured-data">
@@ -391,7 +391,14 @@
         </div>
         <div class="filter-row filter-summary-row">
           <p class="result-summary" id="result-summary" aria-live="polite">매물을 불러오는 중…</p>
-          <button type="button" class="text-btn" id="reset-filters" hidden>필터 초기화</button>
+          <div class="summary-tools">
+            <div class="unit-toggle" id="area-unit-toggle" data-unit-toggle role="group" aria-label="면적 단위 ㎡·평 전환">
+              <span class="unit-toggle-label">면적</span>
+              <button type="button" class="unit-btn is-active" data-unit="sqm" aria-pressed="true">㎡</button>
+              <button type="button" class="unit-btn" data-unit="pyeong" aria-pressed="false">평</button>
+            </div>
+            <button type="button" class="text-btn" id="reset-filters" hidden>필터 초기화</button>
+          </div>
         </div>
       </div>
 
@@ -969,7 +976,7 @@
 <!-- 토스트 알림 -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261223-1255"></script>
+<script src="app.js?v=20261223-1250"></script>
 
 <!-- PWA Service Worker 등록 (지원 브라우저에서만 안전하게 실행) -->
 <script>
