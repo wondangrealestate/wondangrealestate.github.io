@@ -56,7 +56,7 @@ const SITE_CONFIG = {
 };
 
 /* ───────────────────────── 2. 공통 상수 ───────────────────────── */
-const CATEGORIES = ["아파트", "빌라", "재개발", "상가", "원룸", "오피스텔", "입주권·분양권", "LH·GH 전세"];
+const CATEGORIES = ["아파트", "빌라", "재개발", "상가", "원룸", "오피스텔", "입주권·분양권", "LH·GH 전세", "상가주택", "다가구", "토지"];
 const TRANSACTIONS = ["매매", "전세", "월세"];
 const REGION_ALL = "전체 지역";
 const REGIONS = ["성사동", "주교동", "원당역세권"];
@@ -77,6 +77,113 @@ const REDEV_ZONE_FALLBACK = {
   "WD-053": "원당7구역"
 };
 
+/* 입주권·분양권 소카테고리(고정 칩) — 사업/구역 안내 */
+const RIGHTS_COMPLEXES = [
+  { id: "고양더샵포레나", label: "고양더샵포레나", zone: "원당1구역" }
+];
+function rightsComplexById(id) {
+  for (var i = 0; i < RIGHTS_COMPLEXES.length; i++) {
+    if (RIGHTS_COMPLEXES[i].id === id) return RIGHTS_COMPLEXES[i];
+  }
+  return null;
+}
+
+/* 아파트 단지 선택 목록 — 성사동 30 · 주교동 28 (고정 순서)
+   시트 '단지·구역' 표기(예: 장미 바동, 미도5차(1,2동) 1동, 임창(3동), 우림 102동)는
+   normalizeComplexText · aptComplexMatchScore 로 정규화 매칭한다. */
+const APT_COMPLEXES = [
+  // 성사동 (30)
+  { name: "e편한세상시티원당(주상복합)", district: "성사동" },
+  { name: "개나리", district: "성사동" },
+  { name: "더포레(도시형)", district: "성사동" },
+  { name: "래미안휴레스트", district: "성사동" },
+  { name: "명지캐럿86(주상복합)", district: "성사동" },
+  { name: "미도5차(1,2동)", district: "성사동" },
+  { name: "미도5차(3,5동)", district: "성사동" },
+  { name: "미도6차", district: "성사동" },
+  { name: "미도7차", district: "성사동" },
+  { name: "미미", district: "성사동" },
+  { name: "삼화그린", district: "성사동" },
+  { name: "상목", district: "성사동" },
+  { name: "서안", district: "성사동" },
+  { name: "성사루체하임(도시형)", district: "성사동" },
+  { name: "성사세띠앙(주상복합)", district: "성사동" },
+  { name: "세현", district: "성사동" },
+  { name: "신원당1단지동문", district: "성사동" },
+  { name: "신원당2단지태영", district: "성사동" },
+  { name: "신원당3단지동신", district: "성사동" },
+  { name: "신원당5단지대명", district: "성사동" },
+  { name: "신원당6단지태영", district: "성사동" },
+  { name: "신원당7단지동신", district: "성사동" },
+  { name: "신원당8단지삼보", district: "성사동" },
+  { name: "신원당9단지태영", district: "성사동" },
+  { name: "원당e편한세상", district: "성사동" },
+  { name: "원당역롯데캐슬스카이엘", district: "성사동" },
+  { name: "임창(1,2동)", district: "성사동" },
+  { name: "임창(3동)", district: "성사동" },
+  { name: "장미", district: "성사동" },
+  { name: "하림이벨리지타운(주상복합)", district: "성사동" },
+  // 주교동 (28)
+  { name: "BK팰리스", district: "주교동" },
+  { name: "거보플러스", district: "주교동" },
+  { name: "경원아인스타워(주상복합)", district: "주교동" },
+  { name: "고양더샵포레나", district: "주교동", aliases: ["더샵포레나", "원당1구역"] },
+  { name: "고양원당줌시티(도시형)", district: "주교동" },
+  { name: "고양주교세창짜임(주상복합)", district: "주교동" },
+  { name: "나라블루팰리스", district: "주교동" },
+  { name: "대동피렌체(주상복합)", district: "주교동" },
+  { name: "더포레", district: "주교동" },
+  { name: "더포레(도시형)", district: "주교동" },
+  { name: "동원6차", district: "주교동" },
+  { name: "미광", district: "주교동" },
+  { name: "벽산", district: "주교동" },
+  { name: "삼림2차", district: "주교동" },
+  { name: "삼혜그린뷰(주상복합)", district: "주교동" },
+  { name: "서초", district: "주교동" },
+  { name: "성진힐스(주상복합)", district: "주교동" },
+  { name: "스카이팰리스(주상복합)", district: "주교동" },
+  { name: "신정베스트빌(602-15,주상복합)", district: "주교동" },
+  { name: "신정베스트빌(603-3,주상복합)", district: "주교동" },
+  { name: "영신", district: "주교동" },
+  { name: "예중파크뷰", district: "주교동" },
+  { name: "오익", district: "주교동" },
+  { name: "우림", district: "주교동" },
+  { name: "우분투포레스트(도시형)", district: "주교동" },
+  { name: "우진", district: "주교동" },
+  { name: "임창", district: "주교동" },
+  { name: "장미2차", district: "주교동" }
+];
+/* 시트 표기 차이 보정 (예: 시트 'BK펠리스' ↔ 목록 'BK팰리스') */
+const COMPLEX_ALIASES = [["BK펠리스", "BK팰리스"]];
+
+function normalizeComplexText(s) {
+  let t = String(s == null ? "" : s).replace(/\s+/g, "").replace(/샾/g, "샵");
+  COMPLEX_ALIASES.forEach(function (p) { t = t.split(p[0]).join(p[1]); });
+  return t.toLowerCase();
+}
+
+/* 단지명 정규화 메타데이터(기본명·동 묶음·지번 숫자·별칭) 준비 */
+(function prepareAptComplexes() {
+  APT_COMPLEXES.forEach(function (c) {
+    c._norm = normalizeComplexText(c.name);
+    const pm = c.name.match(/^(.*?)\(([^()]*)\)$/);
+    c._base = pm ? normalizeComplexText(pm[1]) : c._norm;
+    const inner = pm ? pm[2] : "";
+    c._dongs = [];
+    const dongMatch = inner.match(/([\d,\s]+)동/);
+    if (dongMatch) {
+      dongMatch[1].split(",").forEach(function (d) {
+        const n = parseInt(d, 10);
+        if (!isNaN(n)) c._dongs.push(n);
+      });
+    }
+    const rest = inner.replace(/[\d,\s]+동/g, "");
+    const am = rest.match(/(\d{2,})/);
+    c._addrNums = am ? [am[1]] : [];
+    c._aliases = (c.aliases || []).map(function (a) { return normalizeComplexText(a); });
+  });
+})();
+
 const ICONS = {
   pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>',
   camera: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.4"/></svg>',
@@ -87,7 +194,10 @@ const ICONS = {
   "원룸": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 3v18M15 12h.01M18 21v-1.5H6V21"/></svg>',
   "오피스텔": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12v17M3 21h18"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M9 16h2M13 16h2"/><path d="M12 4V2"/></svg>',
   "입주권·분양권": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l7-4 7 4v12M2 21h20"/><path d="M9 21v-5h4v5"/><circle cx="17.5" cy="15" r="3.2"/><path d="M17.5 13.3V15l1.2.8"/></svg>',
-  "LH·GH 전세": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M4 21V10l6-4 6 4v11"/><path d="M9 21v-4h3v4"/><circle cx="17.5" cy="14.5" r="3"/><path d="M19.8 16.8 22 19M20.6 18.4l1.6-1.6"/></svg>'
+  "LH·GH 전세": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M4 21V10l6-4 6 4v11"/><path d="M9 21v-4h3v4"/><circle cx="17.5" cy="14.5" r="3"/><path d="M19.8 16.8 22 19M20.6 18.4l1.6-1.6"/></svg>',
+  "상가주택": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-4 7 4v12"/><path d="M3 12h18M5 12l1.2-3h11.6L19 12"/><path d="M8 21v-4h3v4M14 21v-4h3v4"/></svg>',
+  "다가구": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M4 21V7h16v14M4 11h16"/><path d="M7 7V4h10v3"/><path d="M8 21v-4h2v4M14 21v-4h2v4M9 14h.01M12 14h.01M15 14h.01"/></svg>',
+  "토지": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20 9 9h6l4 11"/><path d="M9 20v-4h6v4"/><path d="M12 9V3"/><path d="M12 5c1.8 0 3-.8 3.2-2-1.9 0-3 .7-3.2 2ZM12 5c-1.8 0-3-.8-3.2-2 1.9 0 3 .7 3.2 2Z"/></svg>'
 };
 
 /* 카드 상단 일러스트 (외부 이미지 없이 SVG 로 그려 저작권·로딩 문제 없음) */
@@ -255,6 +365,59 @@ const CATEGORY_META = {
       '<path d="M318 124l26 26M332 138l10-10M340 146l10-10" stroke="rgba(229,184,75,.9)" stroke-width="6" stroke-linecap="round"/>' +
       '<rect x="0" y="172" width="400" height="8" fill="rgba(255,255,255,.16)"/>'
     )
+  },
+  "상가주택": {
+    key: "house",
+    blurb: "1층 상가와 위층 주거를 함께 갖춘 상가주택 매매·임대를 안내합니다.",
+    art: artWrap(
+      '<circle cx="332" cy="42" r="22" fill="rgba(255,255,255,.14)"/>' +
+      '<rect x="120" y="38" width="160" height="134" rx="3" fill="rgba(255,255,255,.24)"/>' +
+      artWins(138, 54, 3, 2, 22, 16, 12, 14, .34) +
+      '<rect x="138" y="112" width="124" height="48" rx="2" fill="rgba(255,255,255,.14)"/>' +
+      '<path d="M112 112h176l-12-20H124Z" fill="rgba(255,255,255,.34)"/>' +
+      '<path d="M132 92h18l-4 20h-18ZM170 92h18l-4 20h-18ZM208 92h18l-4 20h-18ZM246 92h18l-4 20h-18Z" fill="rgba(255,255,255,.44)"/>' +
+      '<rect x="144" y="120" width="44" height="40" rx="2" fill="rgba(255,255,255,.34)"/>' +
+      '<rect x="212" y="120" width="30" height="40" rx="2" fill="rgba(255,255,255,.34)"/>' +
+      '<rect x="56" y="112" width="46" height="60" rx="3" fill="rgba(255,255,255,.16)"/>' +
+      artWins(64, 122, 2, 2, 10, 10, 8, 12, .26) +
+      '<rect x="310" y="126" width="44" height="46" rx="3" fill="rgba(255,255,255,.16)"/>' +
+      artWins(318, 134, 2, 1, 10, 10, 8, 12, .26) +
+      '<rect x="0" y="172" width="400" height="8" fill="rgba(255,255,255,.16)"/>'
+    )
+  },
+  "다가구": {
+    key: "daga",
+    blurb: "원룸·투룸부터 온가족까지, 다가구 매매·전세·월세를 안내합니다.",
+    art: artWrap(
+      '<circle cx="330" cy="44" r="22" fill="rgba(255,255,255,.14)"/>' +
+      '<rect x="44" y="76" width="104" height="96" rx="3" fill="rgba(255,255,255,.20)"/>' +
+      artWins(56, 88, 3, 1, 18, 12, 12, 10, .28) +
+      '<rect x="56" y="116" width="22" height="56" rx="2" fill="rgba(255,255,255,.36)"/>' +
+      '<rect x="92" y="116" width="22" height="56" rx="2" fill="rgba(255,255,255,.36)"/>' +
+      '<rect x="150" y="42" width="110" height="130" rx="3" fill="rgba(255,255,255,.30)"/>' +
+      artWins(164, 56, 3, 2, 18, 12, 12, 10, .38) +
+      '<rect x="164" y="96" width="24" height="76" rx="2" fill="rgba(255,255,255,.40)"/>' +
+      '<rect x="202" y="96" width="24" height="76" rx="2" fill="rgba(255,255,255,.40)"/>' +
+      '<rect x="262" y="88" width="94" height="84" rx="3" fill="rgba(255,255,255,.22)"/>' +
+      artWins(274, 98, 3, 1, 16, 12, 12, 10, .30) +
+      '<rect x="274" y="122" width="22" height="50" rx="2" fill="rgba(255,255,255,.34)"/>' +
+      '<rect x="308" y="122" width="22" height="50" rx="2" fill="rgba(255,255,255,.34)"/>' +
+      '<rect x="0" y="172" width="400" height="8" fill="rgba(255,255,255,.16)"/>'
+    )
+  },
+  "토지": {
+    key: "land",
+    blurb: "성사동·주교동 대지·나대지, 개발 계획과 입지를 함께 살펴드립니다.",
+    art: artWrap(
+      '<circle cx="330" cy="46" r="24" fill="rgba(255,255,255,.14)"/>' +
+      '<path d="M20 152 120 96h160l100 56Z" fill="rgba(255,255,255,.18)"/>' +
+      '<path d="M120 96h160l100 56H20Z" fill="rgba(255,255,255,.10)"/>' +
+      '<path d="M120 96 20 152M280 96l100 56M120 96v56M200 96v56M280 96v56" stroke="rgba(255,255,255,.26)" stroke-width="2" fill="none"/>' +
+      '<path d="M200 96V28" stroke="rgba(255,255,255,.42)" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M200 30h74l-14 18 14 18h-74Z" fill="rgba(229,184,75,.9)"/>' +
+      '<path d="M60 152v20M340 152v20M140 152v20M260 152v20" stroke="rgba(255,255,255,.34)" stroke-width="4" stroke-linecap="round"/>' +
+      '<rect x="0" y="172" width="400" height="8" fill="rgba(255,255,255,.16)"/>'
+    )
   }
 };
 
@@ -339,7 +502,7 @@ const REAL_LISTINGS = [
 const SAMPLE_LISTINGS = [];
 
 /* ───────────────────────── 4. 상태 변수 ───────────────────────── */
-const state = { category: "전체", transaction: "전체", region: REGION_ALL, complex: "전체", query: "", sort: "recommended", selectedId: null, showAll: false };
+const state = { category: "전체", transaction: "전체", region: REGION_ALL, complex: "전체", query: "", sort: "recommended", selectedId: null, showAll: false, aptOpen: false, aptRegion: "전체", aptQuery: "", aptSort: "name" };
 let listings = [];            // 현재 사이트에 표시할 매물 목록
 let dataSource = "local";     // "local" | "sample" | "sheet" | "sheet-error" | "loading"
 let lastTrigger = null;       // 모달을 닫을 때 포커스 복원용
@@ -636,7 +799,7 @@ function buildStructuredData() {
     "@type": "RealEstateAgent",
     "@id": base + "/#agency",
     name: c.agencyName,
-    description: c.addressRegion + " " + c.addressLocality + " " + c.streetAddress + "·원당역 일대 아파트, 빌라, 재개발, 입주권·분양권, 상가, 원룸, 오피스텔, LH공사·GH공사 전세임대 매매·전세·월세 중개 전문 " + c.agencyName + "입니다.",
+    description: c.addressRegion + " " + c.addressLocality + " " + c.streetAddress + "·원당역 일대 아파트, 빌라, 재개발, 입주권·분양권, 상가, 원룸, 오피스텔, 상가주택, 다가구, 토지, LH공사·GH공사 전세임대 매매·전세·월세 중개 전문 " + c.agencyName + "입니다.",
     url: c.siteUrl,
     telephone: toIntlPhone(c.phone),
     image: base + "/images/og-image.jpg",
@@ -668,7 +831,7 @@ function buildStructuredData() {
     ],
     employee: { "@type": "Person", name: c.representative, jobTitle: "대표 공인중개사" },
     founder: { "@type": "Person", name: c.representative, jobTitle: "대표 공인중개사" },
-    knowsAbout: ["아파트 매매", "아파트 전세", "빌라 매매", "재개발 투자", "입주권·분양권", "상가 임대", "원룸 월세", "오피스텔 매매", "LH공사·GH공사 전세임대"],
+    knowsAbout: ["아파트 매매", "아파트 전세", "빌라 매매", "재개발 투자", "입주권·분양권", "상가 임대", "원룸 월세", "오피스텔 매매", "LH공사·GH공사 전세임대", "상가주택", "다가구 임대", "토지 매매"],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "원당역 일대 부동산 매물",
@@ -686,15 +849,15 @@ function buildStructuredData() {
 function syncSeo() {
   const c = SITE_CONFIG;
   const base = (c.siteUrl || "").replace(/\/+$/, "");
-  const title = "원당역 부동산 | 성사동·주교동 아파트·빌라·재개발·입주권·분양권·상가·원룸·오피스텔·LH·GH 전세 매물 - " + c.agencyName;
-  const desc = c.addressRegion + " " + c.addressLocality + " " + c.streetAddress + "·원당역 일대 부동산. 아파트, 빌라, 재개발, 입주권·분양권, 상가, 원룸, 오피스텔, LH공사·GH공사 전세임대 매물을 한눈에 확인하고 공인중개사에게 바로 상담하세요. 원당역 도보 약 13분, " + c.agencyName + ".";
+  const title = "원당역 부동산 | 성사동·주교동 아파트·빌라·재개발·입주권·분양권·상가·원룸·오피스텔·상가주택·다가구·토지·LH·GH 전세 매물 - " + c.agencyName;
+  const desc = c.addressRegion + " " + c.addressLocality + " " + c.streetAddress + "·원당역 일대 부동산. 아파트, 빌라, 재개발, 입주권·분양권, 상가, 원룸, 오피스텔, 상가주택, 다가구, 토지, LH공사·GH공사 전세임대 매물을 한눈에 확인하고 공인중개사에게 바로 상담하세요. 원당역 도보 약 13분, " + c.agencyName + ".";
 
   document.title = title;
   setMeta('meta[name="description"]', "content", desc);
   setMeta('meta[property="og:site_name"]', "content", c.agencyName);
   setMeta('meta[property="og:title"]', "content", "원당역 부동산 | 성사동·주교동 매물 전문 - " + c.agencyName);
-  setMeta('meta[property="og:description"]', "content", "아파트·빌라·재개발·입주권·분양권·상가·원룸·오피스텔·LH·GH 전세까지. LH공사·GH공사 전세임대를 포함한 성사동·주교동·원당역 일대 매매·전세·월세 매물을 한눈에 확인하고 공인중개사에게 바로 상담하세요.");
-  setMeta('meta[name="twitter:description"]', "content", "성사동·주교동·원당역 일대 아파트·빌라·재개발·입주권·분양권·상가·원룸·오피스텔·LH·GH 전세 매물 검색 및 상담.");
+  setMeta('meta[property="og:description"]', "content", "아파트·빌라·재개발·입주권·분양권·상가·원룸·오피스텔·상가주택·다가구·토지·LH·GH 전세까지. LH공사·GH공사 전세임대를 포함한 성사동·주교동·원당역 일대 매매·전세·월세 매물을 한눈에 확인하고 공인중개사에게 바로 상담하세요.");
+  setMeta('meta[name="twitter:description"]', "content", "성사동·주교동·원당역 일대 아파트·빌라·재개발·입주권·분양권·상가·원룸·오피스텔·상가주택·다가구·토지·LH·GH 전세 매물 검색 및 상담.");
   setMeta('meta[property="og:url"]', "content", c.siteUrl);
   setMeta('meta[property="og:image"]', "content", base + "/images/og-image.jpg");
   setMeta('meta[name="twitter:title"]', "content", "원당역 부동산 | 성사동·주교동 매물 전문");
@@ -1400,9 +1563,114 @@ function listingTagsForDisplay(l) {
   });
 }
 
+/* ── 아파트 단지 매칭 ─────────────────────────────────────────────
+   시트 '단지·구역' 값(예: 장미 바동·미도5차(1,2동) 1동·임창(3동)·우림 102동)을
+   58개 단지 목록에 정규화 매칭한다.
+   ① 공백 제거 · 샾→샵 · BK펠리스→BK팰리스 보정
+   ② 단지명(전체/괄호 제외 기본명) 접두 매칭 + 동 번호 접미사로 (1,2동)/(3,5동) 구분
+   ③ 지번 숫자(602/603)와 지역(성사동/주교동) 일치를 가점으로 반영 */
+function aptComplexMatchScore(c, z, hay, loc) {
+  let score = 0;
+  const full = c._norm;
+  const base = c._base;
+  if (c._aliases && c._aliases.length && c._aliases.some(function (a) { return z.indexOf(a) !== -1 || hay.indexOf(a) !== -1; })) {
+    score = 80;
+  }
+  if (!score) {
+    if (z === full) score = 100;
+    else if (full.length >= 2 && z.indexOf(full) === 0) score = 90;
+    else if (base.length >= 2 && z.indexOf(base) === 0) {
+      // '장미'가 '장미2차'에 붙지 않도록 기본명 바로 뒤가 '숫자+차'면 다른 단지명으로 본다.
+      const next = z.charAt(base.length);
+      const notSibling = !( /\d/.test(next) && z.charAt(base.length + 1) === "차" );
+      if (notSibling) score = 70;
+    } else if (base.length >= 3 && hay.indexOf(base) !== -1) {
+      score = 40;
+    }
+  }
+  if (!score) return 0;
+  // 동 번호 접미사 구분: 예) '미도5차 2동' → 미도5차(1,2동), '미도5차 5동' → 미도5차(3,5동)
+  if (c._dongs && c._dongs.length && z.indexOf(base) !== -1) {
+    const after = z.slice(z.indexOf(base) + base.length);
+    const dm = after.match(/^(\d+)동/);
+    if (dm) {
+      const dongNum = parseInt(dm[1], 10);
+      if (c._dongs.indexOf(dongNum) !== -1) score += 14;
+      else if (score <= 70) score -= 26;
+    }
+  }
+  // 지번 숫자 구분: 예) 신정베스트빌(602-15)/(603-3)
+  if (c._addrNums && c._addrNums.length && c._addrNums.some(function (n) { return hay.indexOf(n) !== -1; })) score += 12;
+  // 같은 동네 단지를 우선한다.
+  if (loc === c.district) score += 20;
+  return score;
+}
+
+function aptComplexOf(l) {
+  const z = normalizeComplexText(complexValue(l) + " " + l.title);
+  const hay = normalizeComplexText([complexValue(l), l.title, l.address, (l.tags || []).join(" ")].join(" "));
+  const loc = String(l.location || "").trim();
+  let best = null;
+  let bestScore = 0;
+  APT_COMPLEXES.forEach(function (c) {
+    const s = aptComplexMatchScore(c, z, hay, loc);
+    if (s > bestScore || (s === bestScore && s > 0 && best && c._norm.length > best._norm.length)) {
+      bestScore = s;
+      best = c;
+    }
+  });
+  return best && bestScore >= 40 ? best : null;
+}
+
+/* 목록(58개)에 없는 단지도 누락 없이 보이도록 시트 표기를 그대로 이름으로 쓴다. */
+function aptComplexNameOf(l) {
+  const c = aptComplexOf(l);
+  if (c) return c.name;
+  return complexValue(l) || "단지명 없음";
+}
+
+/* 목록(58개) + 시트에만 있는 기타 단지(있으면 하단에 자동 포함) */
+function aptComplexList() {
+  const extras = [];
+  const seen = {};
+  listings.forEach(function (l) {
+    if (!listingInCategory(l, "아파트")) return;
+    if (aptComplexOf(l)) return;
+    const raw = complexValue(l) || "단지명 없음";
+    const key = normalizeComplexText(raw) || "단지명 없음";
+    if (seen[key]) return;
+    seen[key] = true;
+    const loc = String(l.location || "").trim();
+    extras.push({
+      name: raw,
+      district: (loc === "성사동" || loc === "주교동") ? loc : "기타",
+      _norm: key, _base: key, _dongs: [], _addrNums: [], _aliases: [], _extra: true
+    });
+  });
+  extras.sort(function (a, b) { return a.name.localeCompare(b.name, "ko"); });
+  return APT_COMPLEXES.concat(extras);
+}
+
+/* 입주권·분양권 매칭 — 샾↔샵 정규화 후 '고양더샵포레나' / '원당1구역' 이 어느 필드에 있어도 매칭 */
+function normalizeRightsText(s) {
+  return String(s || "").replace(/\s+/g, "").replace(/샾/g, "샵");
+}
+
+function matchesRightsComplex(l, value) {
+  if (value === "전체") return true;
+  const rc = rightsComplexById(value);
+  if (!rc) return complexValue(l) === value;
+  const hay = normalizeRightsText([complexValue(l), (l.tags || []).join(" "), (l.extraCategories || []).join(" "), l.title, l.description].join(" "));
+  const names = [normalizeRightsText(rc.label), normalizeRightsText(rc.zone)];
+  if (rc.label === "고양더샵포레나") names.push("더샵포레나");
+  return names.some(function (n) { return n && hay.indexOf(n) !== -1; });
+}
+
 function matchesComplex(l) {
   if (state.complex === "전체") return true;
   if (state.category === "재개발") return matchesRedevZone(l, state.complex);
+  if (state.category === "아파트") return aptComplexNameOf(l) === state.complex;
+  if (state.category === "입주권·분양권") return matchesRightsComplex(l, state.complex);
   return complexValue(l) === state.complex;
 }
 
@@ -1501,7 +1769,7 @@ function renderCategoryTabs(counts) {
   const hadFocus = wrap.contains(document.activeElement);
   const defs = ["전체"].concat(CATEGORIES);
   const showCounts = (counts["전체"] || 0) > 0;
-  const BREAK_AFTER = ["재개발", "오피스텔"];
+  const BREAK_AFTER = ["재개발", "입주권·분양권"];
   wrap.innerHTML = defs.map(function (cat) {
     const active = state.category === cat;
     return '<button type="button" class="cat-tab' + (active ? " is-active" : "") + '" data-cat="' + esc(cat) + '" aria-pressed="' + active + '">' +
@@ -1572,7 +1840,7 @@ function renderRegionTabs(counts) {
   }
 }
 
-function renderSubfilterTabs(options, total, label) {
+function renderSubfilterTabs(options, total, label, allLabel) {
   const row = $("#subfilter-row");
   const wrap = $("#subfilter-tabs");
   const labelEl = $("#subfilter-label");
@@ -1585,7 +1853,7 @@ function renderSubfilterTabs(options, total, label) {
   row.hidden = false;
   if (labelEl) labelEl.textContent = label;
   const hadFocus = wrap.contains(document.activeElement);
-  const defs = [{ value: "전체", label: "전체 " + label, count: total }].concat(options);
+  const defs = [{ value: "전체", label: allLabel || ("전체 " + label), count: total }].concat(options);
   wrap.innerHTML = defs.map(function (o) {
     const active = state.complex === o.value;
     return '<button type="button" class="chip-tab subfilter-chip' + (active ? " is-active" : "") + '" data-complex="' + esc(o.value) + '" aria-pressed="' + active + '">' +
@@ -1597,19 +1865,27 @@ function renderSubfilterTabs(options, total, label) {
   }
 }
 
-/* 재개발 탭에서 선택한 구역의 진행 단계를 칩 바로 아래 한 줄로 안내 (전체 구역이면 간단한 힌트) */
+/* 재개발 구역 · 입주권 고양더샵포레나 선택 시 칩 바로 아래 한 줄 안내 바 */
 function renderRedevZoneBar() {
   const bar = $("#redev-zone-bar");
   if (!bar) return;
-  const show = state.category === "재개발" && listings.length > 0;
-  if (!show) {
+  const isRedev = state.category === "재개발" && listings.length > 0;
+  const rights = state.category === "입주권·분양권" && listings.length > 0 ? rightsComplexById(state.complex) : null;
+  if (!isRedev && !rights) {
     bar.hidden = true;
     bar.innerHTML = "";
     bar.className = "redev-zone-bar";
     return;
   }
-  const zone = redevZoneById(state.complex);
   bar.hidden = false;
+  if (rights) {
+    bar.className = "redev-zone-bar is-zone";
+    bar.innerHTML = '<span class="redev-zone-name">' + esc(rights.label) + "</span>" +
+      '<span class="redev-zone-sep" aria-hidden="true">·</span>' +
+      '<span class="redev-zone-status">' + esc(rights.zone) + "</span>";
+    return;
+  }
+  const zone = redevZoneById(state.complex);
   if (zone) {
     bar.className = "redev-zone-bar is-zone";
     bar.innerHTML = '<span class="redev-zone-name">' + esc(zone.label) + "</span>" +
@@ -1619,6 +1895,137 @@ function renderRedevZoneBar() {
     bar.className = "redev-zone-bar is-all";
     bar.innerHTML = '<span class="redev-zone-hint">구역을 선택하면 해당 구역의 사업 단계와 매물을 볼 수 있습니다.</span>';
   }
+}
+
+/* ── 아파트 '단지 선택' 패널 (네이버 부동산 스타일) ───────────────────────
+   거래유형별 실시간 집계는 현재 불러온 시트의 아파트 매물 전체를 기준으로 한다. */
+function aptTxCountsByComplex() {
+  const map = {};
+  listings.forEach(function (l) {
+    if (!listingInCategory(l, "아파트")) return;
+    const name = aptComplexNameOf(l);
+    if (!map[name]) map[name] = { "매매": 0, "전세": 0, "월세": 0, total: 0 };
+    const tx = effectiveTransaction(l);
+    if (tx === "매매" || tx === "전세" || tx === "월세") map[name][tx] += 1;
+    map[name].total += 1;
+  });
+  return map;
+}
+
+function aptRowHTML(c, cc, active, showBadge) {
+  const isAll = !!c.isAll;
+  const badge = !isAll && showBadge && c.district ? '<span class="apt-row-badge">' + esc(c.district) + "</span>" : "";
+  const meta = isAll
+    ? "매매 " + cc["매매"] + " · 전세 " + cc["전세"] + " · 월세 " + cc["월세"]
+    : '아파트 · 매매 ' + cc["매매"] + ' <span class="apt-row-bar" aria-hidden="true">|</span> 전세 ' + cc["전세"] + ' <span class="apt-row-bar" aria-hidden="true">|</span> 월세 ' + cc["월세"];
+  return '<button type="button" class="apt-row' + (active ? " is-active" : "") + (isAll ? " is-all" : "") + '" data-apt-pick="' + esc(c.name) + '" data-apt-district="' + esc(c.district || "") + '" role="option" aria-selected="' + (active ? "true" : "false") + '">' +
+    '<span class="apt-row-text">' +
+      '<span class="apt-row-name">' + esc(c.name) + badge + "</span>" +
+      '<span class="apt-row-meta">' + meta + "</span>" +
+    "</span>" +
+    (active ? '<span class="apt-row-check" aria-hidden="true">✓</span>' : "") +
+    "</button>";
+}
+
+function aptComplexByName(name) {
+  const all = aptComplexList();
+  for (var i = 0; i < all.length; i++) {
+    if (all[i].name === name) return all[i];
+  }
+  return null;
+}
+
+function renderAptPicker(show) {
+  const row = $("#apt-picker-row");
+  const panel = $("#apt-picker-panel");
+  const backdrop = $("#apt-picker-backdrop");
+  const btn = $("#apt-picker-btn");
+  if (!row || !panel || !btn) return;
+  if (!show) {
+    row.hidden = true;
+    panel.hidden = true;
+    if (backdrop) backdrop.hidden = true;
+    btn.setAttribute("aria-expanded", "false");
+    state.aptOpen = false;
+    return;
+  }
+  row.hidden = false;
+
+  if (["전체", "성사동", "주교동"].indexOf(state.aptRegion) === -1) state.aptRegion = "전체";
+
+  const all = aptComplexList();
+  const counts = aptTxCountsByComplex();
+  const zero = { "매매": 0, "전세": 0, "월세": 0, total: 0 };
+
+  const btnLabel = $("#apt-picker-btn-label");
+  if (btnLabel) btnLabel.textContent = state.complex === "전체" ? "단지 선택" : state.complex;
+  btn.setAttribute("aria-expanded", state.aptOpen ? "true" : "false");
+  const clearBtn = $("#apt-picker-clear");
+  if (clearBtn) clearBtn.hidden = state.complex === "전체";
+
+  // 1) 지역 탭: 전체 (58) · 성사동 (30) · 주교동 (28)
+  const regionWrap = $("#apt-region-tabs");
+  if (regionWrap) {
+    regionWrap.innerHTML = ["전체", "성사동", "주교동"].map(function (r) {
+      const n = r === "전체" ? all.length : all.filter(function (c) { return c.district === r; }).length;
+      const active = state.aptRegion === r;
+      return '<button type="button" class="apt-region-tab' + (active ? " is-active" : "") + '" data-apt-region="' + esc(r) + '" aria-pressed="' + active + '">' +
+        esc(r) + ' <span class="apt-region-count">(' + n + ")</span></button>";
+    }).join("");
+  }
+
+  // 2) 정렬 토글
+  $all("[data-apt-sort]").forEach(function (b) {
+    const active = b.dataset.aptSort === state.aptSort;
+    b.classList.toggle("is-active", active);
+    b.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+
+  // 3) 목록 — 지역 탭 + 단지명 검색
+  const regionRows = all.filter(function (c) {
+    return state.aptRegion === "전체" || c.district === state.aptRegion;
+  });
+  const q = normalizeComplexText(state.aptQuery);
+  const filtered = regionRows.filter(function (c) {
+    return !q || normalizeComplexText(c.name).indexOf(q) !== -1;
+  });
+  const sorted = filtered.slice();
+  if (state.aptSort === "count") {
+    sorted.sort(function (a, b) {
+      const ca = (counts[a.name] || zero).total;
+      const cb = (counts[b.name] || zero).total;
+      return cb - ca || a.name.localeCompare(b.name, "ko");
+    });
+  } else {
+    sorted.sort(function (a, b) { return a.name.localeCompare(b.name, "ko"); });
+  }
+
+  const regionTotals = { "매매": 0, "전세": 0, "월세": 0 };
+  regionRows.forEach(function (c) {
+    const cc = counts[c.name];
+    if (!cc) return;
+    regionTotals["매매"] += cc["매매"];
+    regionTotals["전세"] += cc["전세"];
+    regionTotals["월세"] += cc["월세"];
+  });
+
+  const list = $("#apt-list");
+  if (list) {
+    const showBadge = state.aptRegion === "전체";
+    let html = aptRowHTML({ name: "전체 단지", district: "", isAll: true }, regionTotals, state.complex === "전체", false);
+    if (!sorted.length) {
+      html += '<p class="apt-list-empty">검색된 단지가 없습니다.</p>';
+    } else {
+      sorted.forEach(function (c) {
+        html += aptRowHTML(c, counts[c.name] || zero, state.complex === c.name, showBadge);
+      });
+    }
+    list.innerHTML = html;
+  }
+
+  panel.hidden = !state.aptOpen;
+  if (backdrop) backdrop.hidden = !state.aptOpen;
+  row.classList.toggle("is-open", !!state.aptOpen);
 }
 
 function hasActiveFilter() {
@@ -1661,6 +2068,33 @@ function renderListings() {
       });
       if (state.complex !== "전체" && !redevZoneById(state.complex)) state.complex = "전체";
       renderSubfilterTabs(options, baseForSub.length, "구역");
+      renderAptPicker(false);
+    } else if (state.category === "아파트") {
+      // 아파트는 수십 개 칩 대신 네이버 부동산 스타일 '단지 선택' 패널로 노출
+      renderSubfilterTabs(null);
+      const aptNames = {};
+      aptComplexList().forEach(function (c) { aptNames[c.name] = true; });
+      if (state.complex !== "전체" && !aptNames[state.complex]) state.complex = "전체";
+      renderAptPicker(true);
+    } else if (state.category === "입주권·분양권") {
+      // 고정 소카테고리: 전체 구역·단지 + 고양더샵포레나(원당1구역). 0건 구역도 선택 가능
+      const options = RIGHTS_COMPLEXES.map(function (rc) {
+        return { value: rc.id, label: rc.label, count: baseForSub.filter(function (l) { return matchesRightsComplex(l, rc.id); }).length };
+      });
+      // 목록 외 입주권 단지가 시트에 추가되면 누락 없이 뒤에 자동 포함
+      const extras = {};
+      baseForSub.forEach(function (l) {
+        const v = complexValue(l);
+        if (!v) return;
+        if (RIGHTS_COMPLEXES.some(function (rc) { return matchesRightsComplex(l, rc.id); })) return;
+        extras[v] = (extras[v] || 0) + 1;
+      });
+      Object.keys(extras).sort(function (a, b) { return a.localeCompare(b, "ko"); }).forEach(function (k) {
+        options.push({ value: k, label: k, count: extras[k] });
+      });
+      if (state.complex !== "전체" && !options.some(function (o) { return o.value === state.complex; })) state.complex = "전체";
+      renderSubfilterTabs(options, baseForSub.length, "구역·단지", "전체 구역·단지");
+      renderAptPicker(false);
     } else {
       const groups = {};
       baseForSub.forEach(function (l) {
@@ -1674,10 +2108,12 @@ function renderListings() {
         return b.count - a.count || a.label.localeCompare(b.label, "ko");
       });
       if (state.complex !== "전체" && !groups[state.complex]) state.complex = "전체";
-      renderSubfilterTabs(options, baseForSub.length, state.category === "아파트" ? "단지" : (state.category === "LH·GH 전세" ? "임대유형" : "구역·단지"));
+      renderSubfilterTabs(options, baseForSub.length, state.category === "LH·GH 전세" ? "임대유형" : "구역·단지");
+      renderAptPicker(false);
     }
   } else {
     renderSubfilterTabs(null);
+    renderAptPicker(false);
   }
   renderRedevZoneBar();
 
@@ -1718,15 +2154,22 @@ function renderListings() {
   if (emptyPrep) emptyPrep.hidden = !(showList && visible.length === 0 && noListings);
   if (emptyFilter) emptyFilter.hidden = !(showList && visible.length === 0 && !noListings);
 
-  // 재개발 구역에 등록된 매물이 아예 없는 경우(예: 원당2구역)에는 구역 맞춤 빈 상태 문구를 보여준다.
+  // 재개발 구역 / 입주권 고양더샵포레나에 등록된 매물이 아예 없으면 맞춤 빈 상태 문구를 보여준다.
   const emptyTitle = $("#empty-filter-title");
   const emptyDesc = $("#empty-filter-desc");
   const activeZone = state.category === "재개발" ? redevZoneById(state.complex) : null;
+  const activeRights = state.category === "입주권·분양권" ? rightsComplexById(state.complex) : null;
   if (emptyTitle && emptyDesc) {
     const zoneHasAny = activeZone ? listings.some(function (l) {
       return listingInCategory(l, "재개발") && matchesRedevZone(l, activeZone.id);
     }) : true;
-    if (activeZone && !zoneHasAny) {
+    const rightsHasAny = activeRights ? listings.some(function (l) {
+      return listingInCategory(l, "입주권·분양권") && matchesRightsComplex(l, activeRights.id);
+    }) : true;
+    if (activeRights && !rightsHasAny) {
+      emptyTitle.textContent = "현재 등록된 고양더샵포레나(원당1구역) 매물은 준비 중입니다";
+      emptyDesc.textContent = "전화/문자로 상담 가능합니다.";
+    } else if (activeZone && !zoneHasAny) {
       emptyTitle.textContent = "현재 등록된 " + activeZone.label + " 매물은 준비 중입니다";
       emptyDesc.textContent = "전화/문자로 상담 가능합니다.";
     } else {
@@ -1802,8 +2245,14 @@ function resetFilters() {
   state.query = "";
   state.sort = "recommended";
   state.showAll = false;
+  state.aptOpen = false;
+  state.aptRegion = "전체";
+  state.aptQuery = "";
+  state.aptSort = "name";
   const search = $("#search-input");
   if (search) search.value = "";
+  const aptSearch = $("#apt-search-input");
+  if (aptSearch) aptSearch.value = "";
   const sortSel = $("#sort-select");
   if (sortSel) sortSel.value = "recommended";
   renderListings();
@@ -1816,8 +2265,14 @@ function applyCategoryShortcut(category) {
   state.complex = "전체";
   state.query = "";
   state.showAll = false;
+  state.aptOpen = false;
+  state.aptRegion = "전체";
+  state.aptQuery = "";
+  state.aptSort = "name";
   const search = $("#search-input");
   if (search) search.value = "";
+  const aptSearch = $("#apt-search-input");
+  if (aptSearch) aptSearch.value = "";
   renderListings();
   const target = $("#listings");
   if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2405,6 +2860,11 @@ function bindEvents() {
       if (!btn) return;
       state.category = btn.dataset.cat;
       state.complex = "전체";
+      state.aptOpen = false;
+      state.aptRegion = (state.region === "성사동" || state.region === "주교동") ? state.region : "전체";
+      state.aptQuery = "";
+      const aptSearch = $("#apt-search-input");
+      if (aptSearch) aptSearch.value = "";
       renderListings();
     });
   }
@@ -2418,6 +2878,8 @@ function bindEvents() {
       state.region = btn.dataset.region;
       // 재개발 구역을 선택한 뒤 동네를 바꿔도 구역 선택은 유지한다.
       if (state.category !== "재개발") state.complex = "전체";
+      // 아파트 단지 선택 패널의 지역 탭도 메인 지역 필터와 연결한다.
+      state.aptRegion = (state.region === "성사동" || state.region === "주교동") ? state.region : "전체";
       renderListings();
     });
   }
@@ -2432,6 +2894,123 @@ function bindEvents() {
       renderListings();
     });
   }
+
+  // 아파트 '단지 선택' 패널 (네이버 부동산 스타일)
+  const aptBtn = $("#apt-picker-btn");
+  if (aptBtn) {
+    aptBtn.addEventListener("click", function () {
+      state.aptOpen = !state.aptOpen;
+      if (state.aptOpen) {
+        state.aptQuery = "";
+        const aptSearch = $("#apt-search-input");
+        if (aptSearch) aptSearch.value = "";
+        if (state.complex !== "전체") {
+          const selC = aptComplexByName(state.complex);
+          state.aptRegion = selC && (selC.district === "성사동" || selC.district === "주교동") ? selC.district : "전체";
+        } else {
+          state.aptRegion = (state.region === "성사동" || state.region === "주교동") ? state.region : "전체";
+        }
+      }
+      renderAptPicker(true);
+    });
+  }
+  const aptClear = $("#apt-picker-clear");
+  if (aptClear) {
+    aptClear.addEventListener("click", function () {
+      state.complex = "전체";
+      state.aptOpen = false;
+      renderListings();
+    });
+  }
+  const aptClose = $("#apt-picker-close");
+  if (aptClose) {
+    aptClose.addEventListener("click", function () {
+      state.aptOpen = false;
+      renderAptPicker(true);
+      const b = $("#apt-picker-btn");
+      if (b) b.focus({ preventScroll: true });
+    });
+  }
+  const aptBackdrop = $("#apt-picker-backdrop");
+  if (aptBackdrop) {
+    aptBackdrop.addEventListener("click", function () {
+      state.aptOpen = false;
+      renderAptPicker(true);
+    });
+  }
+  const aptRegionTabs = $("#apt-region-tabs");
+  if (aptRegionTabs) {
+    aptRegionTabs.addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-apt-region]");
+      if (!btn) return;
+      const r = btn.dataset.aptRegion;
+      state.aptRegion = r;
+      state.region = r === "전체" ? REGION_ALL : r;
+      if (state.complex !== "전체") {
+        const selC = aptComplexByName(state.complex);
+        if (!selC || (r !== "전체" && selC.district !== r)) state.complex = "전체";
+      }
+      renderListings();
+    });
+  }
+  const aptSortWrap = $(".apt-sort");
+  if (aptSortWrap) {
+    aptSortWrap.addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-apt-sort]");
+      if (!btn) return;
+      state.aptSort = btn.dataset.aptSort;
+      renderAptPicker(true);
+    });
+  }
+  const aptSearchInput = $("#apt-search-input");
+  if (aptSearchInput) {
+    aptSearchInput.addEventListener("input", function () {
+      state.aptQuery = aptSearchInput.value;
+      const clear = $("#apt-search-clear");
+      if (clear) clear.hidden = aptSearchInput.value === "";
+      renderAptPicker(true);
+    });
+    aptSearchInput.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") e.stopPropagation();
+    });
+  }
+  const aptSearchClear = $("#apt-search-clear");
+  if (aptSearchClear && aptSearchInput) {
+    aptSearchClear.addEventListener("click", function () {
+      aptSearchInput.value = "";
+      state.aptQuery = "";
+      aptSearchClear.hidden = true;
+      renderAptPicker(true);
+      aptSearchInput.focus();
+    });
+  }
+  const aptList = $("#apt-list");
+  if (aptList) {
+    aptList.addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-apt-pick]");
+      if (!btn) return;
+      const name = btn.dataset.aptPick;
+      const district = btn.dataset.aptDistrict;
+      if (name === "전체 단지") {
+        state.complex = "전체";
+        if (state.aptRegion === "성사동" || state.aptRegion === "주교동") state.region = state.aptRegion;
+      } else {
+        state.complex = name;
+        if (district === "성사동" || district === "주교동") {
+          state.region = district;
+          state.aptRegion = district;
+        }
+      }
+      state.aptOpen = false;
+      renderListings();
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && state.aptOpen) {
+      state.aptOpen = false;
+      renderAptPicker(true);
+    }
+  });
 
   // 거래 유형 탭
   const transactionTabs = $("#transaction-tabs");
@@ -2502,6 +3081,11 @@ function bindEvents() {
 
   // 빠른 카테고리 · 전문분야 · 푸터 카테고리 · 카드 열기 · 지도 핀 (문서 전체 위임)
   document.addEventListener("click", function (e) {
+    // 단지 선택 패널 바깥을 누르면 닫는다 (패널 내부 클릭은 각자 처리).
+    if (state.aptOpen && state.category === "아파트" && !e.target.closest("#apt-picker")) {
+      state.aptOpen = false;
+      renderAptPicker(true);
+    }
     const clusterBtn = e.target.closest("[data-map-cluster]");
     if (clusterBtn) { e.preventDefault(); zoomToMapCluster(parseInt(clusterBtn.dataset.mapCluster, 10)); return; }
 
