@@ -1631,6 +1631,10 @@ body.modal-open { overflow: hidden; }
 .calc-receipt-total .calc-amt-main { font-size: 15.5px; }
 .calc-hint { margin: 6px 0 0; font-size: 11px; line-height: 1.55; color: var(--gray-500); word-break: keep-all; overflow-wrap: anywhere; }
 .calc-hint-box { padding: 9px 10px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.calc-tier-list { margin: 8px 0 0; padding: 8px 0 0; border-top: 1px dashed var(--line-strong); }
+.calc-tier-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 5px 7px; border-radius: 8px; font-size: 12px; line-height: 1.45; color: var(--gray-600); }
+.calc-tier-row.is-current { background: var(--gold-soft); color: var(--charcoal-950); font-weight: 800; }
+.calc-tier-rate { flex-shrink: 0; font-weight: 800; white-space: nowrap; }
 .calc-grand { margin-top: 8px; padding: 11px 12px 10px; background: var(--charcoal-900); color: #F3F1EA; border-radius: 12px; }
 .calc-grand-row { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; font-size: 12px; color: rgba(255, 255, 255, .72); }
 .calc-grand-row span:last-child { color: #fff; font-weight: 700; white-space: nowrap; }

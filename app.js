@@ -2634,7 +2634,7 @@ let aptUnitPlanState = { key: "", index: 0 }; // 면적별 평면도에서 선�
 function loadAptInfo() {
   if (aptInfoPromise) return aptInfoPromise;
   aptInfoState = "loading";
-  aptInfoPromise = fetch("data/apt-complexes.json?v=20261224-1410", { cache: "force-cache" })
+  aptInfoPromise = fetch("data/apt-complexes.json?v=20261224-1540", { cache: "force-cache" })
     .then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
@@ -3162,6 +3162,9 @@ function calcBrokerageQuote(l) {
     label = "주택 외(상가·토지 등)";
     tierLabel = "0.9% 이내 협의";
     basis = tierLabel;
+  } else if (kind === "rights") {
+    tiers = isSale ? BROKERAGE_HOUSING_SALE_TIERS : BROKERAGE_HOUSING_LEASE_TIERS;
+    label = isSale ? "입주권·분양권 · 주택 매매 기준" : "입주권·분양권 · 주택 임대차 기준";
   } else {
     tiers = isSale ? BROKERAGE_HOUSING_SALE_TIERS : BROKERAGE_HOUSING_LEASE_TIERS;
     label = isSale ? "주택 매매·교환" : "주택 임대차";
@@ -3174,10 +3177,14 @@ function calcBrokerageQuote(l) {
       if (amountManwon < tiers[i].below) { tier = tiers[i]; break; }
     }
     ratePct = tier.ratePct;
-    capWon = tier.capWon || 0;
+    capWon = kind === "rights" ? 0 : (tier.capWon || 0);
     tierLabel = tier.label;
-    feeWon = Math.floor(amountManwon * 10000 * ratePct / 100 + 1e-6);
-    if (capWon && feeWon > capWon) feeWon = capWon;
+    if (kind === "rights") {
+      feeWon = null; /* 입주권·분양권은 중개보수 금액을 계산·표시하지 않고 법정 상한요율만 안내 */
+    } else {
+      feeWon = Math.floor(amountManwon * 10000 * ratePct / 100 + 1e-6);
+      if (capWon && feeWon > capWon) feeWon = capWon;
+    }
   } else {
     feeWon = Math.floor(amountManwon * 10000 * ratePct / 100 + 1e-6);
   }
@@ -3404,10 +3411,44 @@ function calcFlatTaxHTML(l, quote, tax) {
   '</div>';
 }
 
+/* 입주권·분양권 전용: 중개보수 금액(숫자) 없이 법정 상한요율만 안내.
+   분양권·입주권은 거래 시점 기납부 금액 + 프리미엄 등을 기준으로 주택 상한요율을 적용하므로 금액은 상담 안내. */
+function calcRightsBodyHTML(l, quote) {
+  const tiers = quote.isSale ? BROKERAGE_HOUSING_SALE_TIERS : BROKERAGE_HOUSING_LEASE_TIERS;
+  const tierWord = quote.isSale ? "매매·교환" : "임대차";
+  const amountText = calcManwonText(quote.amountManwon);
+  let minRate = tiers[0].ratePct;
+  let maxRate = tiers[0].ratePct;
+  const rows = tiers.map(function (t) {
+    if (t.ratePct < minRate) minRate = t.ratePct;
+    if (t.ratePct > maxRate) maxRate = t.ratePct;
+    const cur = t.label === quote.tierLabel;
+    return '<div class="calc-tier-row' + (cur ? " is-current" : "") + '">' +
+      '<span>' + esc(t.label) + (cur ? " · 현재 표시 금액 구간" : "") + '</span>' +
+      '<strong class="calc-tier-rate">' + esc(formatCalcRate(t.ratePct)) + '</strong></div>';
+  }).join("");
+  return '<div class="calc-block calc-fee calc-fee-rights">' +
+      '<div class="calc-block-head"><h4 class="calc-block-title">중개보수 법정 상한요율</h4>' +
+        '<span class="calc-pill">입주권·분양권 · 주택 ' + esc(tierWord) + ' 상한요율</span></div>' +
+      '<div class="calc-figure"><strong class="calc-figure-main">' + esc(formatCalcRate(quote.ratePct)) + '</strong>' +
+        '<span class="calc-figure-exact">상한요율 · ' + esc(quote.tierLabel) + ' 구간 (표시 금액 ' + esc(amountText) + ' 기준)</span></div>' +
+      '<p class="calc-formula">분양권·입주권은 거래 시점의 <strong>기납부 금액 + 프리미엄</strong> 등을 기준으로 법정 상한요율(' +
+        esc(formatCalcRate(minRate)) + ' ~ ' + esc(formatCalcRate(maxRate)) + ')을 적용합니다. 정확한 중개보수 금액은 상담 시 안내드립니다.</p>' +
+      '<div class="calc-tier-list" aria-label="주택 ' + esc(tierWord) + ' 상한요율 구간">' + rows + '</div>' +
+      '<p class="calc-hint">※ 위 요율은 「경기도 주택 중개보수 등에 관한 조례」상 법정 상한요율이며 실제 보수는 상한 내에서 협의합니다. 표시 금액 구간과 실제 적용 구간(기납부 금액 + 프리미엄 등)이 다를 수 있습니다.</p>' +
+    '</div>' +
+    '<p class="calc-hint calc-hint-box">※ 입주권·분양권 자체는 취득세 과세대상이 아니며, 주택 완공·취득 시점에 취득세가 부과됩니다.</p>' +
+    '<ul class="calc-notes">' +
+      '<li>법정 상한요율 기준 · 실제 보수는 한도 내 협의 · 부가세(VAT 10%) 별도(간이과세자는 별도 안내)</li>' +
+      '<li>※ 부대비용(취득세 등)은 주택 완공·취득 시점의 기준에 따라 달라지므로 계약 전 중개사무소·세무서에 확인하시기 바랍니다.</li>' +
+    '</ul>';
+}
+
 function calcBodyHTML(l, quote, state) {
   if (!quote) {
     return '<p class="calc-empty">가격 협의 매물은 상담 시 안내해 드립니다.</p>';
   }
+  if (quote.kind === "rights") return calcRightsBodyHTML(l, quote);
 
   const feeMain = formatCalcMoney(quote.feeWon);
   let h = "";
