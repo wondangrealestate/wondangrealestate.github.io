@@ -2634,7 +2634,7 @@ let aptUnitPlanState = { key: "", index: 0 }; // 면적별 평면도에서 선�
 function loadAptInfo() {
   if (aptInfoPromise) return aptInfoPromise;
   aptInfoState = "loading";
-  aptInfoPromise = fetch("data/apt-complexes.json?v=20261224-1540", { cache: "force-cache" })
+  aptInfoPromise = fetch("data/apt-complexes.json?v=20261224-1545", { cache: "force-cache" })
     .then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
@@ -3437,10 +3437,9 @@ function calcRightsBodyHTML(l, quote) {
       '<div class="calc-tier-list" aria-label="주택 ' + esc(tierWord) + ' 상한요율 구간">' + rows + '</div>' +
       '<p class="calc-hint">※ 위 요율은 「경기도 주택 중개보수 등에 관한 조례」상 법정 상한요율이며 실제 보수는 상한 내에서 협의합니다. 표시 금액 구간과 실제 적용 구간(기납부 금액 + 프리미엄 등)이 다를 수 있습니다.</p>' +
     '</div>' +
-    '<p class="calc-hint calc-hint-box">※ 입주권·분양권 자체는 취득세 과세대상이 아니며, 주택 완공·취득 시점에 취득세가 부과됩니다.</p>' +
     '<ul class="calc-notes">' +
       '<li>법정 상한요율 기준 · 실제 보수는 한도 내 협의 · 부가세(VAT 10%) 별도(간이과세자는 별도 안내)</li>' +
-      '<li>※ 부대비용(취득세 등)은 주택 완공·취득 시점의 기준에 따라 달라지므로 계약 전 중개사무소·세무서에 확인하시기 바랍니다.</li>' +
+      '<li>※ 분양권·입주권의 중개보수는 실제 거래금액(기납부 금액 + 프리미엄 등)에 따라 달라지므로 계약 전 중개사무소에 확인하시기 바랍니다.</li>' +
     '</ul>';
 }
 
@@ -3511,12 +3510,14 @@ function calcBodyHTML(l, quote, state) {
 function modalCalcHTML(l) {
   const quote = calcBrokerageQuote(l);
   const state = { houseCount: 1, adjusted: false, over85: (Number(l.area) || 0) > 85 };
+  const isRights = !!(quote && quote.kind === "rights");
+  const calcTitle = isRights ? "중개보수 상한요율 안내" : "예상 중개보수 · 취득세 안내";
   return '<section class="modal-calc" data-calc data-listing-id="' + esc(l.id) + '"' +
       ' data-house="' + state.houseCount + '" data-adjusted="' + (state.adjusted ? "1" : "0") + '"' +
-      ' data-over85="' + (state.over85 ? "1" : "0") + '" aria-label="예상 중개보수 · 취득세 안내">' +
+      ' data-over85="' + (state.over85 ? "1" : "0") + '" aria-label="' + esc(calcTitle) + '">' +
     '<div class="calc-head">' +
-      '<h3 class="modal-h3"><span class="calc-ico" aria-hidden="true">🧮</span>예상 중개보수 · 취득세 안내</h3>' +
-      '<span class="calc-law">경기도 법정 상한 기준</span>' +
+      '<h3 class="modal-h3"><span class="calc-ico" aria-hidden="true">🧮</span>' + esc(calcTitle) + '</h3>' +
+      '<span class="calc-law">' + (isRights ? "경기도 법정 상한요율" : "경기도 법정 상한 기준") + '</span>' +
     '</div>' +
     '<div class="calc-body" data-calc-body>' + calcBodyHTML(l, quote, state) + '</div>' +
   '</section>';
