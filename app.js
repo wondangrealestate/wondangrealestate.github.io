@@ -89,7 +89,7 @@ function rightsComplexById(id) {
   return null;
 }
 
-/* 아파트 단지 선택 목록 — 성사동 30 · 주교동 28 (고정 순서)
+/* 아파트 단지 선택 목록 — 성사동 30 · 주교동 29 (고정 순서)
    시트 '단지·구역' 표기(예: 장미 바동, 미도5차(1,2동) 1동, 임창(3동), 우림 102동)는
    normalizeComplexText · aptComplexMatchScore 로 정규화 매칭한다. */
 const APT_COMPLEXES = [
@@ -124,7 +124,7 @@ const APT_COMPLEXES = [
   { name: "임창(3동)", district: "성사동" },
   { name: "장미", district: "성사동" },
   { name: "하림이벨리지타운(주상복합)", district: "성사동" },
-  // 주교동 (28)
+  // 주교동 (29)
   { name: "BK팰리스", district: "주교동" },
   { name: "거보플러스", district: "주교동" },
   { name: "경원아인스타워(주상복합)", district: "주교동" },
@@ -150,6 +150,7 @@ const APT_COMPLEXES = [
   { name: "오익", district: "주교동" },
   { name: "우림", district: "주교동" },
   { name: "우분투포레스트(도시형)", district: "주교동" },
+  { name: "우인아크리움빌", district: "주교동" },
   { name: "우진", district: "주교동" },
   { name: "임창", district: "주교동" },
   { name: "장미2차", district: "주교동" }
@@ -1786,7 +1787,7 @@ function listingTagsForDisplay(l) {
 
 /* ── 아파트 단지 매칭 ─────────────────────────────────────────────
    시트 '단지·구역' 값(예: 장미 바동·미도5차(1,2동) 1동·임창(3동)·우림 102동)을
-   58개 단지 목록에 정규화 매칭한다.
+   59개 단지 목록에 정규화 매칭한다.
    ① 공백 제거 · 샾→샵 · BK펠리스→BK팰리스 보정
    ② 단지명(전체/괄호 제외 기본명) 접두 매칭 + 동 번호 접미사로 (1,2동)/(3,5동) 구분
    ③ 지번 숫자(602/608)와 지역(성사동/주교동) 일치를 가점으로 반영 */
@@ -1843,14 +1844,14 @@ function aptComplexOf(l) {
   return best && bestScore >= 40 ? best : null;
 }
 
-/* 목록(58개)에 없는 단지도 누락 없이 보이도록 시트 표기를 그대로 이름으로 쓴다. */
+/* 목록(59개)에 없는 단지도 누락 없이 보이도록 시트 표기를 그대로 이름으로 쓴다. */
 function aptComplexNameOf(l) {
   const c = aptComplexOf(l);
   if (c) return c.name;
   return complexValue(l) || "단지명 없음";
 }
 
-/* 목록(58개) + 시트에만 있는 기타 단지(있으면 하단에 자동 포함) */
+/* 목록(59개) + 시트에만 있는 기타 단지(있으면 하단에 자동 포함) */
 function aptComplexList() {
   const extras = [];
   const seen = {};
@@ -2184,7 +2185,7 @@ function renderAptPicker(show) {
   const clearBtn = $("#apt-picker-clear");
   if (clearBtn) clearBtn.hidden = state.complex === "전체";
 
-  // 1) 지역 탭: 전체 (58) · 성사동 (30) · 주교동 (28)
+  // 1) 지역 탭: 전체 (59) · 성사동 (30) · 주교동 (29)
   const regionWrap = $("#apt-region-tabs");
   if (regionWrap) {
     regionWrap.innerHTML = ["전체", "성사동", "주교동"].map(function (r) {
@@ -2632,7 +2633,7 @@ let aptUnitPlanState = { key: "", index: 0 }; // 면적별 평면도에서 선�
 function loadAptInfo() {
   if (aptInfoPromise) return aptInfoPromise;
   aptInfoState = "loading";
-  aptInfoPromise = fetch("data/apt-complexes.json?v=20261223-1855", { cache: "force-cache" })
+  aptInfoPromise = fetch("data/apt-complexes.json?v=20261224-1035", { cache: "force-cache" })
     .then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
@@ -2717,7 +2718,8 @@ function aptInfoCardHTML(c, info) {
    info.unitPlans 배열(타입별 도면·면적·구조·세대수·현관구조·평균 관리비)을
    평형 칩으로 골라 보여 주고, 면적은 ㎡↔평 토글에 맞춰 바꾼다. */
 function aptUnitPlansOf(info) {
-  return (info && Array.isArray(info.unitPlans) ? info.unitPlans : []).filter(function (p) { return p && p.url; });
+  /* 평면도 이미지가 없는 텍스트 정보 전용 평형(서초·예중파크뷰 등)도 포함한다 */
+  return (info && Array.isArray(info.unitPlans) ? info.unitPlans : []).filter(function (p) { return p && (p.url || p.supplyM2 || p.exclusiveM2); });
 }
 
 function formatUnitPlanArea(p) {
@@ -2747,12 +2749,15 @@ function aptUnitPlanHTML(c, plans, planIndex, diagramIndex, info) {
     rows.map(function (r) {
       return '<div class="apt-unitplan-item"><dt>' + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>";
     }).join("");
-  return '<div class="apt-unitplans" data-unitplans>' +
-    '<div class="apt-unitplan-chips" role="group" aria-label="평형 선택">' + chips + "</div>" +
+  /* 평면도 이미지가 없는 텍스트 전용 평형은 빈 이미지 버튼 없이 정보 카드만 그린다 */
+  var media = (p.url && diagramIndex >= 0) ?
     '<button type="button" class="apt-diagram-open apt-unitplan-open" data-diagram-open="' + diagramIndex + '" aria-label="' + esc(c.name + " " + (p.type || "") + "타입 평면도 크게 보기") + '">' +
       '<img class="apt-diagram-img apt-unitplan-img" data-diagram-img src="' + esc(p.url) + '" alt="' + esc(c.name + " " + (p.type || "") + "타입 평면도") + '" loading="lazy" decoding="async" draggable="false">' +
       '<span class="apt-diagram-cta" aria-hidden="true">＋ 크게 보기 · 확대</span>' +
-    "</button>" +
+    "</button>" : "";
+  return '<div class="apt-unitplans" data-unitplans>' +
+    '<div class="apt-unitplan-chips" role="group" aria-label="평형 선택">' + chips + "</div>" +
+    media +
     '<div class="apt-unitplan-info" data-unitplan-info>' +
       '<div class="apt-unitplan-head"><span class="apt-unitplan-type">' + esc(p.type || "") + " 타입</span>" +
         (p.note ? '<span class="apt-unitplan-badge">' + esc(p.note) + "</span>" : "") +
@@ -2765,17 +2770,31 @@ function aptUnitPlanHTML(c, plans, planIndex, diagramIndex, info) {
 
 /* ── 단지 도면 뷰어 (단지배치도 · 동·호수 배치도 · 면적별 평면도 · 조감도) ──
    data/apt-complexes.json 의 info.diagrams 에 있는 도면만 탭으로 노출한다.
-   type 이 unitplans 인 탭은 info.unitPlans 의 평형 칩·정보 박스를 함께 그린다. */
+   type 이 unitplans 인 탭은 info.unitPlans 의 평형 칩·정보 박스를 함께 그린다.
+   도면 이미지가 없고 unitPlans 텍스트 정보만 있는 단지(서초·예중파크뷰)는
+   탭·이미지 없이 '면적 · 구조 안내' 텍스트 카드만 그린다. */
 function aptDiagramsHTML(c, info) {
   var dgs = (info && Array.isArray(info.diagrams) ? info.diagrams : []).filter(function (d) { return d && d.url; });
-  if (!dgs.length) return "";
   var key = aptInfoKeyOf(c);
   if (aptDiagramState.key !== key) aptDiagramState = { key: key, index: 0 };
   if (aptUnitPlanState.key !== key) aptUnitPlanState = { key: key, index: 0 };
+  var plans = aptUnitPlansOf(info);
+  if (!dgs.length) {
+    /* 도면 이미지 없이 면적·구조 텍스트 정보만 있는 단지(서초·예중파크뷰): 텍스트 카드만 깔끔히 그린다 */
+    if (!plans.length) return "";
+    var textIdx = Math.min(Math.max(aptUnitPlanState.index || 0, 0), plans.length - 1);
+    aptUnitPlanState.index = textIdx;
+    return '<div class="apt-diagrams apt-diagrams-text" data-diagrams>' +
+      '<div class="apt-diagrams-head">' +
+        '<span class="apt-diagrams-title">면적 · 구조 안내</span>' +
+        '<span class="apt-diagrams-hint">평형을 눌러 면적과 구조를 확인하세요</span>' +
+      "</div>" +
+      aptUnitPlanHTML(c, plans, textIdx, -1, info) +
+    "</div>";
+  }
   var idx = Math.min(Math.max(aptDiagramState.index || 0, 0), dgs.length - 1);
   aptDiagramState.index = idx;
   var cur = dgs[idx];
-  var plans = aptUnitPlansOf(info);
   var isUnitPlans = cur.type === "unitplans" && plans.length > 0;
   var planIdx = Math.min(Math.max(aptUnitPlanState.index || 0, 0), Math.max(plans.length - 1, 0));
   aptUnitPlanState.index = planIdx;
@@ -2869,13 +2888,13 @@ function selectAptDiagram(index) {
 }
 
 function selectUnitPlan(index) {
-  var cur = currentAptDiagrams();
-  if (!cur.c || !cur.list.length) return;
-  var info = aptInfoOf(cur.c);
+  var c = currentAptInfoComplex();
+  if (!c) return;
+  var info = aptInfoOf(c);
   var plans = aptUnitPlansOf(info);
   if (!plans.length) return;
   var next = Math.min(Math.max(Number(index) || 0, 0), plans.length - 1);
-  aptUnitPlanState = { key: aptInfoKeyOf(cur.c), index: next };
+  aptUnitPlanState = { key: aptInfoKeyOf(c), index: next };
   renderAptInfoCard();
   var wrap = $("#apt-info-card .apt-diagrams");
   var chip = wrap ? wrap.querySelector('[data-unitplan-chip="' + next + '"]') : null;
@@ -2948,8 +2967,10 @@ function openDiagramLightbox(index) {
     var plans = aptUnitPlansOf(info);
     if (plans.length) {
       var pi = Math.min(Math.max(aptUnitPlanState.index || 0, 0), plans.length - 1);
-      url = plans[pi].url;
-      label = (d.label || "면적별 평면도") + " · " + (plans[pi].type || "") + "타입";
+      if (plans[pi] && plans[pi].url) {
+        url = plans[pi].url;
+        label = (d.label || "면적별 평면도") + " · " + (plans[pi].type || "") + "타입";
+      }
     }
   }
   aptDiagramState = { key: aptInfoKeyOf(cur.c), index: i };

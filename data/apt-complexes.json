@@ -1,7 +1,7 @@
 {
  "meta": {
-  "updated": "2026-12-23",
-  "source": "공개 자료 기준 — 국토교통부 건축물대장·공동주택관리정보시스템(K-apt)·실거래가 공개자료, 각 단지 공개 정보 종합(아파트손품 평형별 세대수·단지정보, 당근부동산·내집스캔·KB부동산·부동산지인·부피디·청약홈, 고양시 아파트 사용검사일 공개데이터), H님 매물 시트(아파트 23건) 기입값 — 2026-12-23 정밀 보강(사용승인일·면적타입·주차·난방·건설사) · 2026-12-23 4개 대단지 도면(단지배치도·동·호수 배치도·면적별 평면도·조감도) 추가 · 2026-12-23 래미안휴레스트 11개·원당e편한세상 7개 평형 평면도(고화질 사진 판독) 교체",
+  "updated": "2026-12-24",
+  "source": "공개 자료 기준 — 국토교통부 건축물대장·공동주택관리정보시스템(K-apt)·실거래가 공개자료, 각 단지 공개 정보 종합(아파트손품 평형별 세대수·단지정보, 당근부동산·내집스캔·KB부동산·부동산지인·부피디·청약홈, 고양시 아파트 사용검사일 공개데이터), H님 매물 시트(아파트 23건) 기입값 — 2026-12-23 정밀 보강(사용승인일·면적타입·주차·난방·건설사) · 2026-12-23 4개 대단지 도면(단지배치도·동·호수 배치도·면적별 평면도·조감도) 추가 · 2026-12-23 래미안휴레스트 11개·원당e편한세상 7개 평형 평면도(고화질 사진 판독) 교체 · 2026-12-24 주교동 5개 단지(벽산·서초·예중파크뷰·우림·우인아크리움빌) 면적·구조 자료 정리 — 평면도 6장(벽산 3·우림 1·우인 2) 정보 연계, 서초·예중파크뷰는 면적·구조 안내표만 등록 · 2026-12-24 우인아크리움빌 상세정보(사용자 확인: 마상로57번길 114·2005.5.17·302대·7층/20층·상우종합건설) 반영, 5개 단지의 면적·구조 안내 이미지 탭 제거(서초·예중파크뷰는 텍스트 정보만)",
   "disclaimer": "공개 자료 기준 · 실제 계약 전 건축물대장 확인 권장 · 면적타입은 전용면적(㎡) 기준"
  },
  "complexes": {
@@ -1442,6 +1442,57 @@
     60.0,
     84.8,
     114.6
+   ],
+   "diagrams": [
+    {
+     "type": "unitplans",
+     "label": "면적별 평면도",
+     "url": "images/complexes/byeoksan/plan-77.jpg"
+    }
+   ],
+   "unitPlans": [
+    {
+     "type": "77",
+     "supplyM2": 77.51,
+     "exclusiveM2": 59.97,
+     "supplyPyeong": 23.44,
+     "exclusivePyeong": 18.14,
+     "ratioPct": 77,
+     "layout": "방 3개, 욕실 1개",
+     "households": "70세대",
+     "entrance": "추후 기입",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "2베이 구조",
+     "url": "images/complexes/byeoksan/plan-77.jpg"
+    },
+    {
+     "type": "109",
+     "supplyM2": 109.54,
+     "exclusiveM2": 84.75,
+     "supplyPyeong": 33.13,
+     "exclusivePyeong": 25.63,
+     "ratioPct": 77,
+     "layout": "방 3개, 욕실 2개",
+     "households": "163세대",
+     "entrance": "추후 기입",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "2베이 구조",
+     "url": "images/complexes/byeoksan/plan-109.jpg"
+    },
+    {
+     "type": "148",
+     "supplyM2": 148.17,
+     "exclusiveM2": 114.63,
+     "supplyPyeong": 44.82,
+     "exclusivePyeong": 34.67,
+     "ratioPct": 77,
+     "layout": "방 4개, 욕실 2개",
+     "households": "50세대",
+     "entrance": "추후 기입",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "4베이 구조",
+     "url": "images/complexes/byeoksan/plan-148.jpg"
+    }
    ]
   },
   "주교동::삼림2차": {
@@ -1496,11 +1547,54 @@
    "builder": "서초건설(주)",
    "farBcr": "용적률 328.4% · 건폐율 29.9%",
    "stationWalk": "원당역 도보 약 21분",
-   "note": "",
+   "note": "평면도 도면 미확보 — 면적·구조 정보만 등록",
    "chips": [],
    "areaTypes": [
-    59.5,
+    59.3,
+    59.7,
     85.0
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다.",
+   "unitPlans": [
+    {
+     "type": "78A",
+     "supplyM2": 78.37,
+     "exclusiveM2": 59.34,
+     "supplyPyeong": 23.71,
+     "exclusivePyeong": 17.95,
+     "ratioPct": 76,
+     "layout": "방 3개, 욕실 1개",
+     "households": "9세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "2베이 구조"
+    },
+    {
+     "type": "78B",
+     "supplyM2": 78.84,
+     "exclusiveM2": 59.7,
+     "supplyPyeong": 23.85,
+     "exclusivePyeong": 18.06,
+     "ratioPct": 76,
+     "layout": "방 3개, 욕실 1개",
+     "households": "16세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "2베이 구조"
+    },
+    {
+     "type": "112",
+     "supplyM2": 112.2,
+     "exclusiveM2": 84.96,
+     "supplyPyeong": 33.94,
+     "exclusivePyeong": 25.7,
+     "ratioPct": 76,
+     "layout": "방 3개, 욕실 2개",
+     "households": "36세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "2베이 구조"
+    }
    ]
   },
   "주교동::성진힐스(주상복합)": {
@@ -1620,10 +1714,26 @@
    "builder": "(주)예중에스엠건설",
    "farBcr": "용적률 285.1% · 건폐율 26.2%",
    "stationWalk": "원당역 도보 약 22분",
-   "note": "",
+   "note": "평면도 도면 미확보 — 면적·구조 정보만 등록",
    "chips": [],
    "areaTypes": [
     84.5
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다.",
+   "unitPlans": [
+    {
+     "type": "107",
+     "supplyM2": 107.76,
+     "exclusiveM2": 84.52,
+     "supplyPyeong": 32.6,
+     "exclusivePyeong": 25.57,
+     "ratioPct": 78,
+     "layout": "방 3개, 욕실 2개",
+     "households": "49세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
    ]
   },
   "주교동::오익": {
@@ -1661,6 +1771,29 @@
    "chips": [],
    "areaTypes": [
     84.8
+   ],
+   "diagrams": [
+    {
+     "type": "unitplans",
+     "label": "면적별 평면도",
+     "url": "images/complexes/woorim/plan-112.jpg"
+    }
+   ],
+   "unitPlans": [
+    {
+     "type": "112",
+     "supplyM2": 112.92,
+     "exclusiveM2": 84.76,
+     "supplyPyeong": 34.15,
+     "exclusivePyeong": 25.63,
+     "ratioPct": 75,
+     "layout": "방 3개, 욕실 2개",
+     "households": "163세대",
+     "entrance": "추후 기입",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "3베이 구조",
+     "url": "images/complexes/woorim/plan-112.jpg"
+    }
    ]
   },
   "주교동::우분투포레스트(도시형)": {
@@ -1683,6 +1816,62 @@
     39.4,
     43.4,
     45.1
+   ]
+  },
+  "주교동::우인아크리움빌": {
+   "name": "우인아크리움빌",
+   "district": "주교동",
+   "address": "경기도 고양시 덕양구 마상로57번길 114 (주교동 1633)",
+   "approvalDate": "2005-05-17",
+   "households": "299세대",
+   "floors": "7층 / 20층",
+   "parking": "302대 (세대당 1.01대)",
+   "heating": "",
+   "builder": "상우종합건설",
+   "farBcr": "",
+   "stationWalk": "",
+   "note": "",
+   "chips": [],
+   "areaTypes": [
+    84.35,
+    84.55
+   ],
+   "diagrams": [
+    {
+     "type": "unitplans",
+     "label": "면적별 평면도",
+     "url": "images/complexes/wooin/plan-112a.jpg"
+    }
+   ],
+   "unitPlans": [
+    {
+     "type": "112A",
+     "supplyM2": 112.99,
+     "exclusiveM2": 84.35,
+     "supplyPyeong": 34.17,
+     "exclusivePyeong": 25.51,
+     "ratioPct": 75,
+     "layout": "방 3개, 욕실 2개",
+     "households": "36세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "",
+     "url": "images/complexes/wooin/plan-112a.jpg"
+    },
+    {
+     "type": "112B",
+     "supplyM2": 112.85,
+     "exclusiveM2": 84.55,
+     "supplyPyeong": 34.13,
+     "exclusivePyeong": 25.57,
+     "ratioPct": 75,
+     "layout": "방 3개, 욕실 2개",
+     "households": "263세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "",
+     "url": "images/complexes/wooin/plan-112b.jpg"
+    }
    ]
   },
   "주교동::우진": {
