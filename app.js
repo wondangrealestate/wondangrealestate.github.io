@@ -2607,6 +2607,7 @@ function redev2UnitPlanHTML(c, plans, planIndex, diagramIndex) {
       '<img class="apt-diagram-img apt-unitplan-img" data-diagram-img src="' + esc(p.url) + '" alt="' + esc(c.name + " " + p.type + "타입 평면도") + '" loading="lazy" decoding="async" draggable="false">' +
       '<span class="apt-diagram-cta" aria-hidden="true">＋ 크게 보기 · 확대</span>' +
     "</button>" +
+    '<p class="apt-diagram-notice apt-unitplan-notice" data-diagram-notice>' + esc(APT_DIAGRAM_NOTICE) + "</p>" +
     '<div class="apt-unitplan-info" data-unitplan-info>' +
       '<div class="apt-unitplan-head"><span class="apt-unitplan-type">' + esc(p.type) + " 타입 · " + esc(p.pyeongType) + '</span>' +
         '<span class="apt-unitplan-badge">관리처분 인가 기준</span></div>' +
@@ -2633,7 +2634,7 @@ let aptUnitPlanState = { key: "", index: 0 }; // 면적별 평면도에서 선�
 function loadAptInfo() {
   if (aptInfoPromise) return aptInfoPromise;
   aptInfoState = "loading";
-  aptInfoPromise = fetch("data/apt-complexes.json?v=20261224-1320", { cache: "force-cache" })
+  aptInfoPromise = fetch("data/apt-complexes.json?v=20261224-1410", { cache: "force-cache" })
     .then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
@@ -2758,6 +2759,7 @@ function aptUnitPlanHTML(c, plans, planIndex, diagramIndex, info) {
   return '<div class="apt-unitplans" data-unitplans>' +
     '<div class="apt-unitplan-chips" role="group" aria-label="평형 선택">' + chips + "</div>" +
     media +
+    (media ? '<p class="apt-diagram-notice apt-unitplan-notice" data-diagram-notice>' + esc(APT_DIAGRAM_NOTICE) + "</p>" : "") +
     '<div class="apt-unitplan-info" data-unitplan-info>' +
       '<div class="apt-unitplan-head"><span class="apt-unitplan-type">' + esc(p.type || "") + " 타입</span>" +
         (p.note ? '<span class="apt-unitplan-badge">' + esc(p.note) + "</span>" : "") +
@@ -2773,6 +2775,9 @@ function aptUnitPlanHTML(c, plans, planIndex, diagramIndex, info) {
    type 이 unitplans 인 탭은 info.unitPlans 의 평형 칩·정보 박스를 함께 그린다.
    도면 이미지가 없고 unitPlans 텍스트 정보만 있는 단지(서초·예중파크뷰)는
    탭·이미지 없이 '면적 · 구조 안내' 텍스트 카드만 그린다. */
+/* 도면 이미지 아래에 항상 붙는 참고용 안내 문구 (이미지가 있는 도면 카드·확대 라이트박스 공통) */
+var APT_DIAGRAM_NOTICE = "※ 본 평면도는 참고용 도면으로, 실제 구조와 다소 다를 수 있습니다.";
+
 function aptDiagramsHTML(c, info) {
   var dgs = (info && Array.isArray(info.diagrams) ? info.diagrams : []).filter(function (d) { return d && d.url; });
   var key = aptInfoKeyOf(c);
@@ -2824,6 +2829,7 @@ function aptDiagramsHTML(c, info) {
     '<div class="apt-diagram-tabs" role="tablist" aria-label="단지 도면 종류">' + tabs + "</div>" +
     panel +
     '<p class="apt-diagram-caption" data-diagram-caption>' + esc(caption) + "</p>" +
+    (isUnitPlans ? "" : '<p class="apt-diagram-notice" data-diagram-notice>' + esc(APT_DIAGRAM_NOTICE) + "</p>") +
   "</div>";
 }
 
