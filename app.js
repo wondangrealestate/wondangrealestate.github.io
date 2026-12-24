@@ -2576,6 +2576,40 @@ const REDEV2_INFO = {
   ]
 };
 const REDEV2_TOTALS = { join: 829, hold: 8, general: 354, rent: 135, total: 1326 };
+/* 공식 진행 · 이주 일정 — 2026년 12월 조합 소식지 · 제106차 이사회 회의록(2026.12.11) 기준 */
+const REDEV2_SCHEDULE = [
+  { when: "2026.05.12", title: "관리처분인가", desc: ["고양시 고시 제2026-138호"], done: true },
+  { when: "2027년 1월", title: "이주안내책자 발송", desc: [] },
+  { when: "2027.01.20(수) ~ 01.30(토)", title: "이주비 대출 접수", desc: [
+    "총 11일 · 주말 포함 · 10:00~16:00 (점심 12~13시 제외)",
+    "신한은행 원당지점 2층 · 조합원 번호별 1일 80명 지정일 방문"
+  ] },
+  { when: "2027.04.01 ~ 08.02", title: "이주 기간", desc: [
+    "4개월간 · 대출 실행일 4/1 기준",
+    "대출 이용 시 4월 1일부터 · 미이용 시 이전 이주 가능"
+  ] }
+];
+const REDEV2_SCHEDULE_NOTE = "※ 사업 추진 과정에 따라 일정이 변경될 수 있습니다.";
+/* 타입별 프리미엄(P) 시세 참고 — 2026-12-24 기준 공개 매물 등록 현황 집계 */
+const REDEV2_PREMIUM = {
+  basis: "2026-12-24 기준 · 매매 62묶음(중복 펼침 68건) 중 P 표기 53건 집계",
+  summary: [
+    ["전체 P", "무피(0) ~ 1억원", "중앙값 4,000만원"],
+    ["매매 호가", "1억 3,895만 ~ 5억 6,200만원", "중앙값 2억 4,632만원"]
+  ],
+  rows: [
+    ["46㎡", "3,400만원", "3,400만원", "1건"],
+    ["59A", "무피(0)~7,465만원", "4,000만원", "16/19건"],
+    ["59B", "1,905~4,460만원", "2,000만원", "9/10건"],
+    ["74㎡", "무피(0)~1억원", "3,100만원", "5/6건"],
+    ["84A", "무피(0)~5,035만원", "5,000만원", "7/9건"],
+    ["84B", "3,290~7,640만원", "5,060만원", "11/13건"]
+  ],
+  notes: [
+    "※ 59C(1건)·구분 미표기 매물은 P 미표기 등으로 타입별 중앙값 산정에서 제외했습니다. 일부 중복 등록 매물이 포함될 수 있습니다.",
+    "※ 단순 호가 참고 자료로, 권리가액·대지지분·임대차 조건·급매 여부에 따라 실제 거래가는 달라집니다. 정확한 매물·실투자금 상담은 원당공인중개사사무소(031-965-4999)로 문의해 주세요."
+  ]
+};
 
 function redev2Pyeong(m2) { return Math.round((Number(m2) / SQM_PER_PYEONG) * 100) / 100; }
 function redev2Ratio(p) { return Math.round((p.exclusiveM2 / p.supplyM2) * 100); }
@@ -2618,6 +2652,40 @@ function redev2SupplyHTML() {
       "</tr></thead><tbody>" + rows + total + "</tbody></table></div>" +
     '<p class="redev2-note">' + esc(REDEV2_EST_NOTE) + "</p></section>";
 }
+function redev2ScheduleHTML() {
+  var items = REDEV2_SCHEDULE.map(function (s) {
+    return '<li class="redev2-tl-item' + (s.done ? " is-done" : "") + '">' +
+      '<span class="redev2-tl-when">' + esc(s.when) + "</span>" +
+      '<div class="redev2-tl-title">' + esc(s.title) + "</div>" +
+      s.desc.map(function (d) { return '<p class="redev2-tl-desc">' + esc(d) + "</p>"; }).join("") +
+      "</li>";
+  }).join("");
+  return '<section class="redev2-sec">' +
+    '<h4 class="redev2-h">공식 진행 · 이주 일정</h4>' +
+    '<p class="redev2-sub">2026년 12월 조합 소식지 · 제106차 이사회 회의록(2026.12.11) 기준</p>' +
+    '<ol class="redev2-tl">' + items + "</ol>" +
+    '<p class="redev2-note">' + esc(REDEV2_SCHEDULE_NOTE) + "</p></section>";
+}
+function redev2PremiumHTML() {
+  var p = REDEV2_PREMIUM;
+  var sum = p.summary.map(function (r) {
+    return '<div class="redev2-sum-row"><span class="redev2-sum-k">' + esc(r[0]) + "</span>" +
+      '<span class="redev2-sum-v">' + esc(r[1]) + "</span>" +
+      '<span class="redev2-sum-m">' + esc(r[2]) + "</span></div>";
+  }).join("");
+  var rows = p.rows.map(function (r) {
+    return '<tr><th scope="row">' + esc(r[0]) + "</th><td>" + esc(r[1]) + '</td><td class="redev2-price">' + esc(r[2]) + "</td><td>" + esc(r[3]) + "</td></tr>";
+  }).join("");
+  return '<section class="redev2-sec">' +
+    '<h4 class="redev2-h">타입별 프리미엄(P) 시세 참고</h4>' +
+    '<p class="redev2-sub">' + esc(p.basis) + "</p>" +
+    '<div class="redev2-sum">' + sum + "</div>" +
+    '<div class="redev2-table-wrap" tabindex="0" role="region" aria-label="타입별 프리미엄(P) 시세 표">' +
+      '<table class="redev2-table redev2-table-premium"><thead><tr><th>타입</th><th>P 범위</th><th>중앙값</th><th>표기 건수</th></tr></thead>' +
+      "<tbody>" + rows + "</tbody></table></div>" +
+    p.notes.map(function (n) { return '<p class="redev2-note">' + esc(n) + "</p>"; }).join("") +
+    "</section>";
+}
 function redev2CardHTML(c) {
   var info = REDEV2_INFO;
   var html = '<article class="apt-card redev2-card" aria-label="원당2구역 사업 정보">' +
@@ -2632,6 +2700,8 @@ function redev2CardHTML(c) {
       '<p class="apt-card-note">' + esc(info.note) + "</p>" +
     "</div>";
   html += redev2SectionHTML("사업 개요", info.overview);
+  html += redev2ScheduleHTML();
+  html += redev2PremiumHTML();
   html += redev2SectionHTML("건축계획", info.building, info.buildingNote);
   html += redev2SupplyHTML();
   html += aptDiagramsHTML(c, info);
