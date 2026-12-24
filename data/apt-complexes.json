@@ -1,7 +1,7 @@
 {
  "meta": {
   "updated": "2026-12-24",
-  "source": "공개 자료 기준 — 국토교통부 건축물대장·공동주택관리정보시스템(K-apt)·실거래가 공개자료, 각 단지 공개 정보 종합(아파트손품 평형별 세대수·단지정보, 당근부동산·내집스캔·KB부동산·부동산지인·부피디·청약홈, 고양시 아파트 사용검사일 공개데이터), H님 매물 시트(아파트 23건) 기입값 — 2026-12-23 정밀 보강(사용승인일·면적타입·주차·난방·건설사) · 2026-12-23 4개 대단지 도면(단지배치도·동·호수 배치도·면적별 평면도·조감도) 추가 · 2026-12-23 래미안휴레스트 11개·원당e편한세상 7개 평형 평면도(고화질 사진 판독) 교체 · 2026-12-24 주교동 5개 단지(벽산·서초·예중파크뷰·우림·우인아크리움빌) 면적·구조 자료 정리 — 평면도 6장(벽산 3·우림 1·우인 2) 정보 연계, 서초·예중파크뷰는 면적·구조 안내표만 등록 · 2026-12-24 우인아크리움빌 상세정보(사용자 확인: 마상로57번길 114·2005.5.17·302대·7층/20층·상우종합건설) 반영, 5개 단지의 면적·구조 안내 이미지 탭 제거(서초·예중파크뷰는 텍스트 정보만) · 2026-12-24 우인아크리움빌 빈 항목 공개자료 보강(개별난방·도시가스, 용적률 248.4%·건폐율 18.51%(K-apt), 299세대·3개동, 건축물대장 기준 지하 2층·최고 20층(101·103동 20층·102동 18층), 원당역 도보 약 34분·직선 약 1.54km) · 2026-12-24 신원당 1·2·3·5·6·7·8·9단지 8개 단지 평면도 21장(유형별 공급·전용면적/전용률/구조/세대수) 정보 연계 — 단지 면적 정보표 판독 기준, 유형별 세대수 합계는 8개 단지 모두 단지 세대수와 일치(동문 354·태영2 500·동신3 495·대명5 512·태영6 604·동신7 390·삼보8 480·태영9 500)",
+  "source": "공개 자료 기준 — 국토교통부 건축물대장·공동주택관리정보시스템(K-apt)·실거래가 공개자료, 각 단지 공개 정보 종합(아파트손품 평형별 세대수·단지정보, 당근부동산·내집스캔·KB부동산·부동산지인·부피디·청약홈, 고양시 아파트 사용검사일 공개데이터), H님 매물 시트(아파트 23건) 기입값 — 2026-12-23 정밀 보강(사용승인일·면적타입·주차·난방·건설사) · 2026-12-23 4개 대단지 도면(단지배치도·동·호수 배치도·면적별 평면도·조감도) 추가 · 2026-12-23 래미안휴레스트 11개·원당e편한세상 7개 평형 평면도(고화질 사진 판독) 교체 · 2026-12-24 주교동 5개 단지(벽산·서초·예중파크뷰·우림·우인아크리움빌) 면적·구조 자료 정리 — 평면도 6장(벽산 3·우림 1·우인 2) 정보 연계, 서초·예중파크뷰는 면적·구조 안내표만 등록 · 2026-12-24 우인아크리움빌 상세정보(사용자 확인: 마상로57번길 114·2005.5.17·302대·7층/20층·상우종합건설) 반영, 5개 단지의 면적·구조 안내 이미지 탭 제거(서초·예중파크뷰는 텍스트 정보만) · 2026-12-24 우인아크리움빌 빈 항목 공개자료 보강(개별난방·도시가스, 용적률 248.4%·건폐율 18.51%(K-apt), 299세대·3개동, 건축물대장 기준 지하 2층·최고 20층(101·103동 20층·102동 18층), 원당역 도보 약 34분·직선 약 1.54km) · 2026-12-24 신원당 1·2·3·5·6·7·8·9단지 8개 단지 평면도 21장(유형별 공급·전용면적/전용률/구조/세대수) 정보 연계 — 단지 면적 정보표 판독 기준, 유형별 세대수 합계는 8개 단지 모두 단지 세대수와 일치(동문 354·태영2 500·동신3 495·대명5 512·태영6 604·동신7 390·삼보8 480·태영9 500) · 2026-12-24 성사동·주교동 41개 단지 면적·구조 안내표 일괄 등록(평형 타입별 공급·전용면적/전용률/구조/세대수/현관구조 — 공개 자료(알동산·KB부동산·아파트손품·부피디 등) 기준, 평면도 도면 없이 텍스트 정보만 표시)",
   "disclaimer": "공개 자료 기준 · 실제 계약 전 건축물대장 확인 권장 · 면적타입은 전용면적(㎡) 기준"
  },
  "complexes": {
@@ -23,7 +23,75 @@
    ],
    "areaTypes": [
     49.4
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "85A",
+     "supplyM2": 85.66,
+     "exclusiveM2": 49.18,
+     "supplyPyeong": 25.91,
+     "exclusivePyeong": 14.88,
+     "ratioPct": 57,
+     "layout": "방 2개, 욕실 1개",
+     "households": "17세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "86C",
+     "supplyM2": 86.0,
+     "exclusiveM2": 49.38,
+     "supplyPyeong": 26.02,
+     "exclusivePyeong": 14.94,
+     "ratioPct": 57,
+     "layout": "방 2개, 욕실 1개",
+     "households": "17세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "86E",
+     "supplyM2": 86.13,
+     "exclusiveM2": 49.43,
+     "supplyPyeong": 26.05,
+     "exclusivePyeong": 14.95,
+     "ratioPct": 57,
+     "layout": "방 2개, 욕실 1개",
+     "households": "16세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "86B",
+     "supplyM2": 86.25,
+     "exclusiveM2": 49.51,
+     "supplyPyeong": 26.09,
+     "exclusivePyeong": 14.98,
+     "ratioPct": 57,
+     "layout": "방 2개, 욕실 1개",
+     "households": "34세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "86D",
+     "supplyM2": 86.59,
+     "exclusiveM2": 49.56,
+     "supplyPyeong": 26.19,
+     "exclusivePyeong": 14.99,
+     "ratioPct": 57,
+     "layout": "방 2개, 욕실 1개",
+     "households": "16세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "성사동::개나리": {
    "name": "개나리",
@@ -44,7 +112,88 @@
     42.8,
     45.5,
     47.3
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "55",
+     "supplyM2": 55.19,
+     "exclusiveM2": 40.32,
+     "supplyPyeong": 16.69,
+     "exclusivePyeong": 12.2,
+     "ratioPct": 73,
+     "layout": "방 2개, 욕실 1개",
+     "households": "45세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "58",
+     "supplyM2": 58.29,
+     "exclusiveM2": 42.84,
+     "supplyPyeong": 17.63,
+     "exclusivePyeong": 12.96,
+     "ratioPct": 73,
+     "layout": "방 2개, 욕실 1개",
+     "households": "25세대",
+     "entrance": "복합식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "61",
+     "supplyM2": 61.43,
+     "exclusiveM2": 45.45,
+     "supplyPyeong": 18.58,
+     "exclusivePyeong": 13.75,
+     "ratioPct": 74,
+     "layout": "방 2개, 욕실 1개",
+     "households": "10세대",
+     "entrance": "복합식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "64A",
+     "supplyM2": 64.54,
+     "exclusiveM2": 47.97,
+     "supplyPyeong": 19.52,
+     "exclusivePyeong": 14.51,
+     "ratioPct": 74,
+     "layout": "방 2개, 욕실 1개",
+     "households": "30세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "64B",
+     "supplyM2": 64.9,
+     "exclusiveM2": 48.33,
+     "supplyPyeong": 19.63,
+     "exclusivePyeong": 14.62,
+     "ratioPct": 74,
+     "layout": "방 2개, 욕실 1개",
+     "households": "60세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "68",
+     "supplyM2": 68.14,
+     "exclusiveM2": 46.44,
+     "supplyPyeong": 20.61,
+     "exclusivePyeong": 14.05,
+     "ratioPct": 68,
+     "layout": "방 2개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "복합식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "성사동::더포레(도시형)": {
    "name": "더포레(도시형)",
@@ -288,7 +437,62 @@
     95.2,
     98.5,
     118.9
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "106",
+     "supplyM2": 106.41,
+     "exclusiveM2": 84.95,
+     "supplyPyeong": 32.19,
+     "exclusivePyeong": 25.7,
+     "ratioPct": 80,
+     "layout": "방 3개, 욕실 2개",
+     "households": "32세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "119",
+     "supplyM2": 119.7,
+     "exclusiveM2": 95.17,
+     "supplyPyeong": 36.21,
+     "exclusivePyeong": 28.79,
+     "ratioPct": 80,
+     "layout": "방 3개, 욕실 2개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "123",
+     "supplyM2": 123.73,
+     "exclusiveM2": 98.5,
+     "supplyPyeong": 37.43,
+     "exclusivePyeong": 29.8,
+     "ratioPct": 80,
+     "layout": "방 3개, 욕실 2개",
+     "households": "32세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "149",
+     "supplyM2": 149.23,
+     "exclusiveM2": 118.88,
+     "supplyPyeong": 45.14,
+     "exclusivePyeong": 35.96,
+     "ratioPct": 80,
+     "layout": "방 4개, 욕실 2개",
+     "households": "21세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "성사동::미도5차(1,2동)": {
    "name": "미도5차(1,2동)",
@@ -311,7 +515,62 @@
     43.56,
     47.52,
     49.95
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "56A",
+     "supplyM2": 56.98,
+     "exclusiveM2": 42.03,
+     "supplyPyeong": 17.24,
+     "exclusivePyeong": 12.71,
+     "ratioPct": 74,
+     "layout": "방 2개, 욕실 1개",
+     "households": "35세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "58B",
+     "supplyM2": 58.86,
+     "exclusiveM2": 43.56,
+     "supplyPyeong": 17.81,
+     "exclusivePyeong": 13.18,
+     "ratioPct": 74,
+     "layout": "방 2개, 욕실 1개",
+     "households": "30세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "64",
+     "supplyM2": 64.08,
+     "exclusiveM2": 47.52,
+     "supplyPyeong": 19.38,
+     "exclusivePyeong": 14.37,
+     "ratioPct": 74,
+     "layout": "방 3개, 욕실 1개",
+     "households": "20세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "67",
+     "supplyM2": 67.07,
+     "exclusiveM2": 49.95,
+     "supplyPyeong": 20.29,
+     "exclusivePyeong": 15.11,
+     "ratioPct": 74,
+     "layout": "방 3개, 욕실 1개",
+     "households": "30세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "성사동::미도5차(3,5동)": {
    "name": "미도5차(3,5동)",
@@ -332,7 +591,36 @@
     43.56,
     47.52,
     49.95
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "58A",
+     "supplyM2": 58.82,
+     "exclusiveM2": 43.56,
+     "supplyPyeong": 17.79,
+     "exclusivePyeong": 13.18,
+     "ratioPct": 74,
+     "layout": "방 2개, 욕실 1개",
+     "households": "75세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "67B",
+     "supplyM2": 67.07,
+     "exclusiveM2": 49.95,
+     "supplyPyeong": 20.29,
+     "exclusivePyeong": 15.11,
+     "ratioPct": 74,
+     "layout": "방 3개, 욕실 1개",
+     "households": "50세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "성사동::미도6차": {
    "name": "미도6차",
@@ -352,7 +640,49 @@
     42.0,
     46.1,
     61.6
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "56",
+     "supplyM2": 56.75,
+     "exclusiveM2": 42.03,
+     "supplyPyeong": 17.17,
+     "exclusivePyeong": 12.71,
+     "ratioPct": 74,
+     "layout": "방 3개, 욕실 1개",
+     "households": "30세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "62",
+     "supplyM2": 62.14,
+     "exclusiveM2": 46.08,
+     "supplyPyeong": 18.8,
+     "exclusivePyeong": 13.94,
+     "ratioPct": 74,
+     "layout": "방 3개, 욕실 1개",
+     "households": "49세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "80",
+     "supplyM2": 80.6,
+     "exclusiveM2": 61.56,
+     "supplyPyeong": 24.38,
+     "exclusivePyeong": 18.62,
+     "ratioPct": 76,
+     "layout": "방 3개, 욕실 1개",
+     "households": "20세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "성사동::미도7차": {
    "name": "미도7차",
@@ -371,7 +701,36 @@
    "areaTypes": [
     42.0,
     49.3
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "56",
+     "supplyM2": 56.91,
+     "exclusiveM2": 42.03,
+     "supplyPyeong": 17.22,
+     "exclusivePyeong": 12.71,
+     "ratioPct": 74,
+     "layout": "방 2개, 욕실 1개",
+     "households": "90세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "66",
+     "supplyM2": 66.24,
+     "exclusiveM2": 49.32,
+     "supplyPyeong": 20.04,
+     "exclusivePyeong": 14.92,
+     "ratioPct": 74,
+     "layout": "방 3개, 욕실 1개",
+     "households": "70세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "성사동::미미": {
    "name": "미미",
@@ -394,7 +753,88 @@
     77.7,
     80.8,
     84.6
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "69",
+     "supplyM2": 69.68,
+     "exclusiveM2": 51.04,
+     "supplyPyeong": 21.08,
+     "exclusivePyeong": 15.44,
+     "ratioPct": 73,
+     "layout": "방 3개, 욕실 1개",
+     "households": "20세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "74",
+     "supplyM2": 74.93,
+     "exclusiveM2": 56.08,
+     "supplyPyeong": 22.67,
+     "exclusivePyeong": 16.96,
+     "ratioPct": 75,
+     "layout": "방 3개, 욕실 1개",
+     "households": "10세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "78",
+     "supplyM2": 78.98,
+     "exclusiveM2": 58.78,
+     "supplyPyeong": 23.89,
+     "exclusivePyeong": 17.78,
+     "ratioPct": 74,
+     "layout": "방 3개, 욕실 1개",
+     "households": "40세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "103",
+     "supplyM2": 103.79,
+     "exclusiveM2": 77.68,
+     "supplyPyeong": 31.4,
+     "exclusivePyeong": 23.5,
+     "ratioPct": 75,
+     "layout": "방 3개, 욕실 1개",
+     "households": "10세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "107",
+     "supplyM2": 107.59,
+     "exclusiveM2": 80.8,
+     "supplyPyeong": 32.55,
+     "exclusivePyeong": 24.44,
+     "ratioPct": 75,
+     "layout": "방 3개, 욕실 1개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "112",
+     "supplyM2": 112.61,
+     "exclusiveM2": 84.58,
+     "supplyPyeong": 34.06,
+     "exclusivePyeong": 25.59,
+     "ratioPct": 75,
+     "layout": "방 3개, 욕실 1개",
+     "households": "9세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "성사동::삼화그린": {
    "name": "삼화그린",
@@ -418,7 +858,166 @@
     48.8,
     52.1,
     54.7
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "48B",
+     "supplyM2": 48.38,
+     "exclusiveM2": 34.92,
+     "supplyPyeong": 14.63,
+     "exclusivePyeong": 10.56,
+     "ratioPct": 72,
+     "layout": "방 2개, 욕실 1개",
+     "households": "10세대",
+     "entrance": "계단식·복도식·복합식 혼합",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "49A",
+     "supplyM2": 49.16,
+     "exclusiveM2": 35.88,
+     "supplyPyeong": 14.87,
+     "exclusivePyeong": 10.85,
+     "ratioPct": 73,
+     "layout": "방 2개, 욕실 1개",
+     "households": "10세대",
+     "entrance": "계단식·복도식·복합식 혼합",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "54A",
+     "supplyM2": 54.84,
+     "exclusiveM2": 40.02,
+     "supplyPyeong": 16.59,
+     "exclusivePyeong": 12.11,
+     "ratioPct": 73,
+     "layout": "방 3개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "계단식·복도식·복합식 혼합",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "57B",
+     "supplyM2": 57.37,
+     "exclusiveM2": 42.48,
+     "supplyPyeong": 17.35,
+     "exclusivePyeong": 12.85,
+     "ratioPct": 74,
+     "layout": "방 3개, 욕실 1개",
+     "households": "20세대",
+     "entrance": "계단식·복도식·복합식 혼합",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "62A",
+     "supplyM2": 62.66,
+     "exclusiveM2": 46.89,
+     "supplyPyeong": 18.95,
+     "exclusivePyeong": 14.18,
+     "ratioPct": 75,
+     "layout": "방 3개, 욕실 1개",
+     "households": "10세대",
+     "entrance": "계단식·복도식·복합식 혼합",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "63B",
+     "supplyM2": 63.28,
+     "exclusiveM2": 48.21,
+     "supplyPyeong": 19.14,
+     "exclusivePyeong": 14.58,
+     "ratioPct": 76,
+     "layout": "방 3개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "계단식·복도식·복합식 혼합",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "64C",
+     "supplyM2": 64.91,
+     "exclusiveM2": 48.78,
+     "supplyPyeong": 19.64,
+     "exclusivePyeong": 14.76,
+     "ratioPct": 75,
+     "layout": "방 3개, 욕실 1개",
+     "households": "10세대",
+     "entrance": "계단식·복도식·복합식 혼합",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "65D",
+     "supplyM2": 65.84,
+     "exclusiveM2": 49.68,
+     "supplyPyeong": 19.92,
+     "exclusivePyeong": 15.03,
+     "ratioPct": 75,
+     "layout": "방 3개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "계단식·복도식·복합식 혼합",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "65E",
+     "supplyM2": 65.66,
+     "exclusiveM2": 49.89,
+     "supplyPyeong": 19.86,
+     "exclusivePyeong": 15.09,
+     "ratioPct": 76,
+     "layout": "방 3개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "계단식·복도식·복합식 혼합",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "70B",
+     "supplyM2": 70.05,
+     "exclusiveM2": 53.31,
+     "supplyPyeong": 21.19,
+     "exclusivePyeong": 16.13,
+     "ratioPct": 76,
+     "layout": "방 3개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "계단식·복도식·복합식 혼합",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "70C",
+     "supplyM2": 70.14,
+     "exclusiveM2": 54.72,
+     "supplyPyeong": 21.22,
+     "exclusivePyeong": 16.55,
+     "ratioPct": 78,
+     "layout": "방 3개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "계단식·복도식·복합식 혼합",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "71A",
+     "supplyM2": 71.64,
+     "exclusiveM2": 52.11,
+     "supplyPyeong": 21.67,
+     "exclusivePyeong": 15.76,
+     "ratioPct": 73,
+     "layout": "방 3개, 욕실 1개",
+     "households": "15세대",
+     "entrance": "계단식·복도식·복합식 혼합",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "성사동::상목": {
    "name": "상목",
@@ -441,7 +1040,101 @@
     80.1,
     81.7,
     84.7
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "64",
+     "supplyM2": 64.51,
+     "exclusiveM2": 56.4,
+     "supplyPyeong": 19.51,
+     "exclusivePyeong": 17.06,
+     "ratioPct": 87,
+     "layout": "방 3개, 욕실 1개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "74",
+     "supplyM2": 74.12,
+     "exclusiveM2": 64.8,
+     "supplyPyeong": 22.42,
+     "exclusivePyeong": 19.6,
+     "ratioPct": 87,
+     "layout": "방 3개, 욕실 1개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "88",
+     "supplyM2": 88.73,
+     "exclusiveM2": 77.58,
+     "supplyPyeong": 26.84,
+     "exclusivePyeong": 23.47,
+     "ratioPct": 87,
+     "layout": "방 3개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "91A",
+     "supplyM2": 91.67,
+     "exclusiveM2": 80.14,
+     "supplyPyeong": 27.73,
+     "exclusivePyeong": 24.24,
+     "ratioPct": 87,
+     "layout": "방 3개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "93B",
+     "supplyM2": 93.47,
+     "exclusiveM2": 81.72,
+     "supplyPyeong": 28.27,
+     "exclusivePyeong": 24.72,
+     "ratioPct": 87,
+     "layout": "방 3개, 욕실 1개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "96A",
+     "supplyM2": 96.53,
+     "exclusiveM2": 84.4,
+     "supplyPyeong": 29.2,
+     "exclusivePyeong": 25.53,
+     "ratioPct": 87,
+     "layout": "방 3개, 욕실 2개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "97B",
+     "supplyM2": 97.2,
+     "exclusiveM2": 84.98,
+     "supplyPyeong": 29.4,
+     "exclusivePyeong": 25.71,
+     "ratioPct": 87,
+     "layout": "방 3개, 욕실 2개",
+     "households": "5세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "성사동::서안": {
    "name": "서안",
@@ -459,7 +1152,23 @@
    "chips": [],
    "areaTypes": [
     44.7
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "57",
+     "supplyM2": 57.58,
+     "exclusiveM2": 44.73,
+     "supplyPyeong": 17.42,
+     "exclusivePyeong": 13.53,
+     "ratioPct": 78,
+     "layout": "방 3개, 욕실 1개",
+     "households": "48세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "성사동::성사루체하임(도시형)": {
    "name": "성사루체하임(도시형)",
@@ -481,7 +1190,62 @@
     19.8,
     23.8,
     43.4
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "31",
+     "supplyM2": 31.74,
+     "exclusiveM2": 19.79,
+     "supplyPyeong": 9.6,
+     "exclusivePyeong": 5.99,
+     "ratioPct": 62,
+     "layout": "방 1개, 욕실 1개",
+     "households": "15세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "37A",
+     "supplyM2": 37.12,
+     "exclusiveM2": 23.82,
+     "supplyPyeong": 11.23,
+     "exclusivePyeong": 7.21,
+     "ratioPct": 64,
+     "layout": "방 1개, 욕실 1개",
+     "households": "93세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "37B",
+     "supplyM2": 37.07,
+     "exclusiveM2": 23.84,
+     "supplyPyeong": 11.21,
+     "exclusivePyeong": 7.21,
+     "ratioPct": 64,
+     "layout": "방 1개, 욕실 1개",
+     "households": "26세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "67",
+     "supplyM2": 67.22,
+     "exclusiveM2": 43.38,
+     "supplyPyeong": 20.33,
+     "exclusivePyeong": 13.12,
+     "ratioPct": 65,
+     "layout": "방 3개, 욕실 2개",
+     "households": "11세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "성사동::성사세띠앙(주상복합)": {
    "name": "성사세띠앙(주상복합)",
@@ -502,7 +1266,62 @@
    "areaTypes": [
     84.6,
     138.8
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "101",
+     "supplyM2": 101.43,
+     "exclusiveM2": 84.63,
+     "supplyPyeong": 30.68,
+     "exclusivePyeong": 25.6,
+     "ratioPct": 83,
+     "layout": "방 3개, 욕실 2개",
+     "households": "50세대",
+     "entrance": "복합식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "155A",
+     "supplyM2": 155.35,
+     "exclusiveM2": 137.92,
+     "supplyPyeong": 46.99,
+     "exclusivePyeong": 41.72,
+     "ratioPct": 89,
+     "layout": "방 5개, 욕실 3개",
+     "households": "2세대",
+     "entrance": "복합식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "156B",
+     "supplyM2": 156.64,
+     "exclusiveM2": 139.06,
+     "supplyPyeong": 47.38,
+     "exclusivePyeong": 42.07,
+     "ratioPct": 89,
+     "layout": "방 5개, 욕실 3개",
+     "households": "2세대",
+     "entrance": "복합식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "160",
+     "supplyM2": 160.85,
+     "exclusiveM2": 139.69,
+     "supplyPyeong": 48.66,
+     "exclusivePyeong": 42.26,
+     "ratioPct": 87,
+     "layout": "방 5개, 욕실 3개",
+     "households": "1세대",
+     "entrance": "복합식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "성사동::세현": {
    "name": "세현",
@@ -523,7 +1342,75 @@
     62.5,
     64.9,
     66.9
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "74",
+     "supplyM2": 74.51,
+     "exclusiveM2": 57.6,
+     "supplyPyeong": 22.54,
+     "exclusivePyeong": 17.42,
+     "ratioPct": 77,
+     "layout": "방 3개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "80",
+     "supplyM2": 80.26,
+     "exclusiveM2": 62.46,
+     "supplyPyeong": 24.28,
+     "exclusivePyeong": 18.89,
+     "ratioPct": 78,
+     "layout": "방 3개, 욕실 1개",
+     "households": "10세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "82A",
+     "supplyM2": 82.28,
+     "exclusiveM2": 64.17,
+     "supplyPyeong": 24.89,
+     "exclusivePyeong": 19.41,
+     "ratioPct": 78,
+     "layout": "방 3개, 욕실 2개",
+     "households": "5세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "83B",
+     "supplyM2": 83.99,
+     "exclusiveM2": 65.61,
+     "supplyPyeong": 25.41,
+     "exclusivePyeong": 19.85,
+     "ratioPct": 78,
+     "layout": "방 3개, 욕실 1개",
+     "households": "55세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "85",
+     "supplyM2": 85.48,
+     "exclusiveM2": 66.87,
+     "supplyPyeong": 25.86,
+     "exclusivePyeong": 20.23,
+     "ratioPct": 78,
+     "layout": "방 3개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "성사동::신원당1단지동문": {
    "name": "신원당1단지동문",
@@ -1348,7 +2235,62 @@
     49.84,
     54.7,
     83.5
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "56",
+     "supplyM2": 56.74,
+     "exclusiveM2": 43.02,
+     "supplyPyeong": 17.16,
+     "exclusivePyeong": 13.01,
+     "ratioPct": 76,
+     "layout": "방 2개, 욕실 1개",
+     "households": "36세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "60",
+     "supplyM2": 60.45,
+     "exclusiveM2": 46.2,
+     "supplyPyeong": 18.29,
+     "exclusivePyeong": 13.98,
+     "ratioPct": 76,
+     "layout": "방 2개, 욕실 1개",
+     "households": "12세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "64",
+     "supplyM2": 64.39,
+     "exclusiveM2": 49.84,
+     "supplyPyeong": 19.48,
+     "exclusivePyeong": 15.08,
+     "ratioPct": 77,
+     "layout": "방 2개, 욕실 1개",
+     "households": "24세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "70",
+     "supplyM2": 70.07,
+     "exclusiveM2": 54.7,
+     "supplyPyeong": 21.2,
+     "exclusivePyeong": 16.55,
+     "ratioPct": 78,
+     "layout": "방 2개, 욕실 1개",
+     "households": "24세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "성사동::임창(3동)": {
    "name": "임창(3동)",
@@ -1368,7 +2310,23 @@
    ],
    "areaTypes": [
     83.5
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "99",
+     "supplyM2": 99.19,
+     "exclusiveM2": 83.5,
+     "supplyPyeong": 30.0,
+     "exclusivePyeong": 25.26,
+     "ratioPct": 84,
+     "layout": "방 3개, 욕실 2개",
+     "households": "19세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "성사동::장미": {
    "name": "장미",
@@ -1393,7 +2351,101 @@
     59.9,
     66.4,
     70.4
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "50",
+     "supplyM2": 50.11,
+     "exclusiveM2": 37.97,
+     "supplyPyeong": 15.16,
+     "exclusivePyeong": 11.49,
+     "ratioPct": 76,
+     "layout": "방 2개, 욕실 1개",
+     "households": "94세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "57",
+     "supplyM2": 57.76,
+     "exclusiveM2": 42.93,
+     "supplyPyeong": 17.47,
+     "exclusivePyeong": 12.99,
+     "ratioPct": 74,
+     "layout": "방 2개, 욕실 1개",
+     "households": "30세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "59",
+     "supplyM2": 59.79,
+     "exclusiveM2": 41.61,
+     "supplyPyeong": 18.09,
+     "exclusivePyeong": 12.59,
+     "ratioPct": 70,
+     "layout": "방 2개, 욕실 1개",
+     "households": "1세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "68",
+     "supplyM2": 68.81,
+     "exclusiveM2": 56.7,
+     "supplyPyeong": 20.82,
+     "exclusivePyeong": 17.15,
+     "ratioPct": 82,
+     "layout": "방 2개, 욕실 1개",
+     "households": "80세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "72",
+     "supplyM2": 72.6,
+     "exclusiveM2": 59.94,
+     "supplyPyeong": 21.96,
+     "exclusivePyeong": 18.13,
+     "ratioPct": 83,
+     "layout": "방 3개, 욕실 1개",
+     "households": "30세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "79",
+     "supplyM2": 79.54,
+     "exclusiveM2": 66.42,
+     "supplyPyeong": 24.06,
+     "exclusivePyeong": 20.09,
+     "ratioPct": 84,
+     "layout": "방 3개, 욕실 1개",
+     "households": "10세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "84",
+     "supplyM2": 84.21,
+     "exclusiveM2": 70.38,
+     "supplyPyeong": 25.47,
+     "exclusivePyeong": 21.29,
+     "ratioPct": 84,
+     "layout": "방 3개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "성사동::하림이벨리지타운(주상복합)": {
    "name": "하림이벨리지타운(주상복합)",
@@ -1413,7 +2465,36 @@
    ],
    "areaTypes": [
     84.4
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "93",
+     "supplyM2": 93.76,
+     "exclusiveM2": 84.4,
+     "supplyPyeong": 28.36,
+     "exclusivePyeong": 25.53,
+     "ratioPct": 90,
+     "layout": "방 3개, 욕실 2개",
+     "households": "4세대",
+     "entrance": "계단식·복합식 혼합",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "99",
+     "supplyM2": 99.35,
+     "exclusiveM2": 84.4,
+     "supplyPyeong": 30.05,
+     "exclusivePyeong": 25.53,
+     "ratioPct": 85,
+     "layout": "방 3개, 욕실 2개",
+     "households": "24세대",
+     "entrance": "계단식·복합식 혼합",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "주교동::BK팰리스": {
    "name": "BK팰리스",
@@ -1435,7 +2516,101 @@
     50.0,
     51.7,
     58.3
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "61A",
+     "supplyM2": 61.59,
+     "exclusiveM2": 45.19,
+     "supplyPyeong": 18.63,
+     "exclusivePyeong": 13.67,
+     "ratioPct": 73,
+     "layout": "방 2개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "63B",
+     "supplyM2": 63.57,
+     "exclusiveM2": 47.88,
+     "supplyPyeong": 19.23,
+     "exclusivePyeong": 14.48,
+     "ratioPct": 75,
+     "layout": "방 2개, 욕실 1개",
+     "households": "2세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "64C",
+     "supplyM2": 64.07,
+     "exclusiveM2": 47.91,
+     "supplyPyeong": 19.38,
+     "exclusivePyeong": 14.49,
+     "ratioPct": 75,
+     "layout": "방 2개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "64D",
+     "supplyM2": 64.16,
+     "exclusiveM2": 48.31,
+     "supplyPyeong": 19.41,
+     "exclusivePyeong": 14.61,
+     "ratioPct": 75,
+     "layout": "방 2개, 욕실 1개",
+     "households": "2세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "67",
+     "supplyM2": 67.25,
+     "exclusiveM2": 50.0,
+     "supplyPyeong": 20.34,
+     "exclusivePyeong": 15.13,
+     "ratioPct": 74,
+     "layout": "방 3개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "69",
+     "supplyM2": 69.05,
+     "exclusiveM2": 51.69,
+     "supplyPyeong": 20.89,
+     "exclusivePyeong": 15.64,
+     "ratioPct": 75,
+     "layout": "방 3개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "76",
+     "supplyM2": 76.75,
+     "exclusiveM2": 58.25,
+     "supplyPyeong": 23.22,
+     "exclusivePyeong": 17.62,
+     "ratioPct": 76,
+     "layout": "방 3개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "주교동::거보플러스": {
    "name": "거보플러스",
@@ -1463,7 +2638,374 @@
     59.3,
     62.7,
     66.9
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "37",
+     "supplyM2": 37.0,
+     "exclusiveM2": 33.06,
+     "supplyPyeong": 11.19,
+     "exclusivePyeong": 10.0,
+     "ratioPct": 89,
+     "layout": "방 2개, 욕실 1개",
+     "households": "4세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "38A",
+     "supplyM2": 38.32,
+     "exclusiveM2": 33.32,
+     "supplyPyeong": 11.59,
+     "exclusivePyeong": 10.08,
+     "ratioPct": 87,
+     "layout": "방 3개, 욕실 1개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "38B",
+     "supplyM2": 38.32,
+     "exclusiveM2": 33.32,
+     "supplyPyeong": 11.59,
+     "exclusivePyeong": 10.08,
+     "ratioPct": 87,
+     "layout": "방 2개, 욕실 1개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "38C",
+     "supplyM2": 38.69,
+     "exclusiveM2": 34.93,
+     "supplyPyeong": 11.7,
+     "exclusivePyeong": 10.57,
+     "ratioPct": 90,
+     "layout": "방 2개, 욕실 1개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "40D",
+     "supplyM2": 40.73,
+     "exclusiveM2": 35.41,
+     "supplyPyeong": 12.32,
+     "exclusivePyeong": 10.71,
+     "ratioPct": 87,
+     "layout": "방 2개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "40E",
+     "supplyM2": 40.73,
+     "exclusiveM2": 35.41,
+     "supplyPyeong": 12.32,
+     "exclusivePyeong": 10.71,
+     "ratioPct": 87,
+     "layout": "방 2개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "41A",
+     "supplyM2": 41.32,
+     "exclusiveM2": 37.26,
+     "supplyPyeong": 12.5,
+     "exclusivePyeong": 11.27,
+     "ratioPct": 90,
+     "layout": "방 3개, 욕실 1개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "41F",
+     "supplyM2": 41.26,
+     "exclusiveM2": 35.87,
+     "supplyPyeong": 12.48,
+     "exclusivePyeong": 10.85,
+     "ratioPct": 87,
+     "layout": "방 2개, 욕실 1개",
+     "households": "3세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "41G",
+     "supplyM2": 41.26,
+     "exclusiveM2": 35.87,
+     "supplyPyeong": 12.48,
+     "exclusivePyeong": 10.85,
+     "ratioPct": 87,
+     "layout": "방 2개, 욕실 1개",
+     "households": "3세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "43B",
+     "supplyM2": 43.26,
+     "exclusiveM2": 37.61,
+     "supplyPyeong": 13.09,
+     "exclusivePyeong": 11.38,
+     "ratioPct": 87,
+     "layout": "방 1개, 욕실 1개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "43C",
+     "supplyM2": 43.26,
+     "exclusiveM2": 37.61,
+     "supplyPyeong": 13.09,
+     "exclusivePyeong": 11.38,
+     "ratioPct": 87,
+     "layout": "방 2개, 욕실 1개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "46",
+     "supplyM2": 46.33,
+     "exclusiveM2": 41.4,
+     "supplyPyeong": 14.01,
+     "exclusivePyeong": 12.52,
+     "ratioPct": 89,
+     "layout": "방 3개, 욕실 2개",
+     "households": "4세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "47A",
+     "supplyM2": 47.95,
+     "exclusiveM2": 41.69,
+     "supplyPyeong": 14.5,
+     "exclusivePyeong": 12.61,
+     "ratioPct": 87,
+     "layout": "방 2개, 욕실 1개",
+     "households": "4세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "47B",
+     "supplyM2": 47.95,
+     "exclusiveM2": 41.69,
+     "supplyPyeong": 14.5,
+     "exclusivePyeong": 12.61,
+     "ratioPct": 87,
+     "layout": "방 2개, 욕실 1개",
+     "households": "4세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "48C",
+     "supplyM2": 48.64,
+     "exclusiveM2": 42.29,
+     "supplyPyeong": 14.71,
+     "exclusivePyeong": 12.79,
+     "ratioPct": 87,
+     "layout": "방 2개, 욕실 1개",
+     "households": "3세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "48D",
+     "supplyM2": 48.64,
+     "exclusiveM2": 42.29,
+     "supplyPyeong": 14.71,
+     "exclusivePyeong": 12.79,
+     "ratioPct": 87,
+     "layout": "방 2개, 욕실 1개",
+     "households": "3세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "50E",
+     "supplyM2": 50.99,
+     "exclusiveM2": 44.33,
+     "supplyPyeong": 15.42,
+     "exclusivePyeong": 13.41,
+     "ratioPct": 87,
+     "layout": "방 2개, 욕실 1개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "50F",
+     "supplyM2": 50.99,
+     "exclusiveM2": 44.33,
+     "supplyPyeong": 15.42,
+     "exclusivePyeong": 13.41,
+     "ratioPct": 87,
+     "layout": "방 2개, 욕실 1개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "55",
+     "supplyM2": 55.29,
+     "exclusiveM2": 49.85,
+     "supplyPyeong": 16.73,
+     "exclusivePyeong": 15.08,
+     "ratioPct": 90,
+     "layout": "방 2개, 욕실 1개",
+     "households": "1세대",
+     "entrance": "복합식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "60",
+     "supplyM2": 60.59,
+     "exclusiveM2": 55.3,
+     "supplyPyeong": 18.33,
+     "exclusivePyeong": 16.73,
+     "ratioPct": 91,
+     "layout": "방 2개, 욕실 1개",
+     "households": "1세대",
+     "entrance": "복합식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "63",
+     "supplyM2": 63.86,
+     "exclusiveM2": 57.06,
+     "supplyPyeong": 19.32,
+     "exclusivePyeong": 17.26,
+     "ratioPct": 89,
+     "layout": "방 2개, 욕실 1개",
+     "households": "4세대",
+     "entrance": "복합식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "65A",
+     "supplyM2": 65.89,
+     "exclusiveM2": 58.89,
+     "supplyPyeong": 19.93,
+     "exclusivePyeong": 17.81,
+     "ratioPct": 89,
+     "layout": "방 2개, 욕실 1개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "65C",
+     "supplyM2": 65.76,
+     "exclusiveM2": 59.36,
+     "supplyPyeong": 19.89,
+     "exclusivePyeong": 17.96,
+     "ratioPct": 90,
+     "layout": "방 2개, 욕실 1개",
+     "households": "9세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "65D",
+     "supplyM2": 65.83,
+     "exclusiveM2": 59.36,
+     "supplyPyeong": 19.91,
+     "exclusivePyeong": 17.96,
+     "ratioPct": 90,
+     "layout": "방 2개, 욕실 1개",
+     "households": "6세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "66B",
+     "supplyM2": 66.28,
+     "exclusiveM2": 59.24,
+     "supplyPyeong": 20.05,
+     "exclusivePyeong": 17.92,
+     "ratioPct": 89,
+     "layout": "방 2개, 욕실 1개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "66E",
+     "supplyM2": 66.33,
+     "exclusiveM2": 59.81,
+     "supplyPyeong": 20.06,
+     "exclusivePyeong": 18.09,
+     "ratioPct": 90,
+     "layout": "방 2개, 욕실 1개",
+     "households": "2세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "68",
+     "supplyM2": 68.72,
+     "exclusiveM2": 62.73,
+     "supplyPyeong": 20.79,
+     "exclusivePyeong": 18.98,
+     "ratioPct": 91,
+     "layout": "방 2개, 욕실 1개",
+     "households": "1세대",
+     "entrance": "복합식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "73",
+     "supplyM2": 73.32,
+     "exclusiveM2": 66.93,
+     "supplyPyeong": 22.18,
+     "exclusivePyeong": 20.25,
+     "ratioPct": 91,
+     "layout": "방 3개, 욕실 1개",
+     "households": "8세대",
+     "entrance": "복합식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "주교동::경원아인스타워(주상복합)": {
    "name": "경원아인스타워(주상복합)",
@@ -1485,7 +3027,62 @@
     71.8,
     74.5,
     80.0
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "89B",
+     "supplyM2": 89.3,
+     "exclusiveM2": 71.76,
+     "supplyPyeong": 27.01,
+     "exclusivePyeong": 21.71,
+     "ratioPct": 80,
+     "layout": "방 3개, 욕실 2개",
+     "households": "14세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "92A1",
+     "supplyM2": 92.59,
+     "exclusiveM2": 74.35,
+     "supplyPyeong": 28.01,
+     "exclusivePyeong": 22.49,
+     "ratioPct": 80,
+     "layout": "방 3개, 욕실 2개",
+     "households": "7세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "92A2",
+     "supplyM2": 92.94,
+     "exclusiveM2": 74.62,
+     "supplyPyeong": 28.11,
+     "exclusivePyeong": 22.57,
+     "ratioPct": 80,
+     "layout": "방 3개, 욕실 2개",
+     "households": "7세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "101P",
+     "supplyM2": 101.15,
+     "exclusiveM2": 80.0,
+     "supplyPyeong": 30.6,
+     "exclusivePyeong": 24.2,
+     "ratioPct": 79,
+     "layout": "방 4개, 욕실 2개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "주교동::고양더샵포레나": {
    "name": "고양더샵포레나",
@@ -1639,7 +3236,23 @@
    ],
    "areaTypes": [
     14.1
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "23",
+     "supplyM2": 23.42,
+     "exclusiveM2": 14.06,
+     "supplyPyeong": 7.08,
+     "exclusivePyeong": 4.25,
+     "ratioPct": 60,
+     "layout": "방 1개, 욕실 1개",
+     "households": "264세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "주교동::고양주교세창짜임(주상복합)": {
    "name": "고양주교세창짜임(주상복합)",
@@ -1661,7 +3274,75 @@
     76.5,
     85.0,
     92.5
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "96",
+     "supplyM2": 96.26,
+     "exclusiveM2": 76.54,
+     "supplyPyeong": 29.12,
+     "exclusivePyeong": 23.15,
+     "ratioPct": 80,
+     "layout": "방 3개, 욕실 2개",
+     "households": "55세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "106A",
+     "supplyM2": 106.71,
+     "exclusiveM2": 84.85,
+     "supplyPyeong": 32.28,
+     "exclusivePyeong": 25.67,
+     "ratioPct": 80,
+     "layout": "방 3개, 욕실 2개",
+     "households": "10세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "106B",
+     "supplyM2": 106.84,
+     "exclusiveM2": 84.95,
+     "supplyPyeong": 32.32,
+     "exclusivePyeong": 25.7,
+     "ratioPct": 80,
+     "layout": "방 3개, 욕실 2개",
+     "households": "11세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "115A",
+     "supplyM2": 115.93,
+     "exclusiveM2": 92.18,
+     "supplyPyeong": 35.07,
+     "exclusivePyeong": 27.88,
+     "ratioPct": 80,
+     "layout": "방 3개, 욕실 2개",
+     "households": "22세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "116B",
+     "supplyM2": 116.54,
+     "exclusiveM2": 92.66,
+     "supplyPyeong": 35.25,
+     "exclusivePyeong": 28.03,
+     "ratioPct": 80,
+     "layout": "방 3개, 욕실 2개",
+     "households": "11세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "주교동::나라블루팰리스": {
    "name": "나라블루팰리스",
@@ -1682,7 +3363,114 @@
     44.2,
     57.2,
     59.5
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "45A",
+     "supplyM2": 45.15,
+     "exclusiveM2": 39.62,
+     "supplyPyeong": 13.66,
+     "exclusivePyeong": 11.99,
+     "ratioPct": 88,
+     "layout": "방 1개, 욕실 1개",
+     "households": "4세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "45B",
+     "supplyM2": 45.31,
+     "exclusiveM2": 39.76,
+     "supplyPyeong": 13.71,
+     "exclusivePyeong": 12.03,
+     "ratioPct": 88,
+     "layout": "방 1개, 욕실 1개",
+     "households": "4세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "45C",
+     "supplyM2": 45.33,
+     "exclusiveM2": 39.78,
+     "supplyPyeong": 13.71,
+     "exclusivePyeong": 12.03,
+     "ratioPct": 88,
+     "layout": "방 1개, 욕실 1개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "50",
+     "supplyM2": 50.39,
+     "exclusiveM2": 44.22,
+     "supplyPyeong": 15.24,
+     "exclusivePyeong": 13.38,
+     "ratioPct": 88,
+     "layout": "방 2개, 욕실 1개",
+     "households": "4세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "65A",
+     "supplyM2": 65.01,
+     "exclusiveM2": 57.06,
+     "supplyPyeong": 19.67,
+     "exclusivePyeong": 17.26,
+     "ratioPct": 88,
+     "layout": "방 2개, 욕실 1개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "65B",
+     "supplyM2": 65.33,
+     "exclusiveM2": 57.33,
+     "supplyPyeong": 19.76,
+     "exclusivePyeong": 17.34,
+     "ratioPct": 88,
+     "layout": "방 2개, 욕실 1개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "67A",
+     "supplyM2": 67.72,
+     "exclusiveM2": 59.43,
+     "supplyPyeong": 20.49,
+     "exclusivePyeong": 17.98,
+     "ratioPct": 88,
+     "layout": "방 3개, 욕실 1개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "67B",
+     "supplyM2": 67.98,
+     "exclusiveM2": 59.66,
+     "supplyPyeong": 20.56,
+     "exclusivePyeong": 18.05,
+     "ratioPct": 88,
+     "layout": "방 3개, 욕실 1개",
+     "households": "3세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "주교동::대동피렌체(주상복합)": {
    "name": "대동피렌체(주상복합)",
@@ -1703,7 +3491,75 @@
    "areaTypes": [
     84.8,
     110.8
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "113A",
+     "supplyM2": 113.1,
+     "exclusiveM2": 84.73,
+     "supplyPyeong": 34.21,
+     "exclusivePyeong": 25.63,
+     "ratioPct": 75,
+     "layout": "방 3개, 욕실 2개",
+     "households": "30세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "113B",
+     "supplyM2": 113.23,
+     "exclusiveM2": 84.82,
+     "supplyPyeong": 34.25,
+     "exclusivePyeong": 25.66,
+     "ratioPct": 75,
+     "layout": "방 3개, 욕실 2개",
+     "households": "32세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "113C",
+     "supplyM2": 113.27,
+     "exclusiveM2": 84.85,
+     "supplyPyeong": 34.26,
+     "exclusivePyeong": 25.67,
+     "ratioPct": 75,
+     "layout": "방 3개, 욕실 2개",
+     "households": "30세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "113D",
+     "supplyM2": 113.4,
+     "exclusiveM2": 84.95,
+     "supplyPyeong": 34.3,
+     "exclusivePyeong": 25.7,
+     "ratioPct": 75,
+     "layout": "방 3개, 욕실 2개",
+     "households": "32세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "147E",
+     "supplyM2": 147.93,
+     "exclusiveM2": 110.82,
+     "supplyPyeong": 44.75,
+     "exclusivePyeong": 33.52,
+     "ratioPct": 75,
+     "layout": "방 4개, 욕실 2개",
+     "households": "2세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "주교동::더포레": {
    "name": "더포레",
@@ -1729,7 +3585,127 @@
     79.68,
     92.57,
     100.65
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "67",
+     "supplyM2": 65.63,
+     "exclusiveM2": 51.9,
+     "supplyPyeong": 19.85,
+     "exclusivePyeong": 15.7,
+     "ratioPct": 79,
+     "layout": "방 2개, 욕실 1개",
+     "households": "2세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "85",
+     "supplyM2": 83.12,
+     "exclusiveM2": 66.07,
+     "supplyPyeong": 25.14,
+     "exclusivePyeong": 19.99,
+     "ratioPct": 79,
+     "layout": "방 3개, 욕실 2개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "88A",
+     "supplyM2": 86.34,
+     "exclusiveM2": 68.79,
+     "supplyPyeong": 26.12,
+     "exclusivePyeong": 20.81,
+     "ratioPct": 80,
+     "layout": "방 3개, 욕실 2개",
+     "households": "2세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "90B",
+     "supplyM2": 88.85,
+     "exclusiveM2": 70.72,
+     "supplyPyeong": 26.88,
+     "exclusivePyeong": 21.39,
+     "ratioPct": 80,
+     "layout": "방 3개, 욕실 2개",
+     "households": "2세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "95A",
+     "supplyM2": 92.96,
+     "exclusiveM2": 74.16,
+     "supplyPyeong": 28.12,
+     "exclusivePyeong": 22.43,
+     "ratioPct": 80,
+     "layout": "방 3개, 욕실 2개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "96B",
+     "supplyM2": 94.03,
+     "exclusiveM2": 75.28,
+     "supplyPyeong": 28.44,
+     "exclusivePyeong": 22.77,
+     "ratioPct": 80,
+     "layout": "방 3개, 욕실 2개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "102",
+     "supplyM2": 99.64,
+     "exclusiveM2": 79.68,
+     "supplyPyeong": 30.14,
+     "exclusivePyeong": 24.1,
+     "ratioPct": 80,
+     "layout": "방 3개, 욕실 2개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "124",
+     "supplyM2": 124.2,
+     "exclusiveM2": 92.57,
+     "supplyPyeong": 37.57,
+     "exclusivePyeong": 28.0,
+     "ratioPct": 75,
+     "layout": "방 3개, 욕실 2개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "134",
+     "supplyM2": 134.82,
+     "exclusiveM2": 100.65,
+     "supplyPyeong": 40.78,
+     "exclusivePyeong": 30.45,
+     "ratioPct": 75,
+     "layout": "방 4개, 욕실 2개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "주교동::더포레(도시형)": {
    "name": "더포레(도시형)",
@@ -1751,7 +3727,49 @@
     44.16,
     49.27,
     49.81
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "54",
+     "supplyM2": 54.83,
+     "exclusiveM2": 44.16,
+     "supplyPyeong": 16.59,
+     "exclusivePyeong": 13.36,
+     "ratioPct": 81,
+     "layout": "방 2개, 욕실 1개",
+     "households": "3세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "60A",
+     "supplyM2": 60.25,
+     "exclusiveM2": 49.26,
+     "supplyPyeong": 18.23,
+     "exclusivePyeong": 14.9,
+     "ratioPct": 82,
+     "layout": "방 2개, 욕실 1개",
+     "households": "3세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "60B",
+     "supplyM2": 60.95,
+     "exclusiveM2": 49.81,
+     "supplyPyeong": 18.44,
+     "exclusivePyeong": 15.07,
+     "ratioPct": 82,
+     "layout": "방 2개, 욕실 1개",
+     "households": "3세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "주교동::동원6차": {
    "name": "동원6차",
@@ -1769,7 +3787,23 @@
    "chips": [],
    "areaTypes": [
     52.9
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "69",
+     "supplyM2": 69.84,
+     "exclusiveM2": 52.92,
+     "supplyPyeong": 21.13,
+     "exclusivePyeong": 16.01,
+     "ratioPct": 76,
+     "layout": "방 3개, 욕실 1개",
+     "households": "30세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "주교동::미광": {
    "name": "미광",
@@ -1790,7 +3824,62 @@
     51.7,
     57.0,
     62.8
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "65",
+     "supplyM2": 65.73,
+     "exclusiveM2": 48.96,
+     "supplyPyeong": 19.88,
+     "exclusivePyeong": 14.81,
+     "ratioPct": 74,
+     "layout": "방 2개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "복합식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "73",
+     "supplyM2": 73.73,
+     "exclusiveM2": 51.66,
+     "supplyPyeong": 22.3,
+     "exclusivePyeong": 15.63,
+     "ratioPct": 70,
+     "layout": "방 3개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "75",
+     "supplyM2": 75.61,
+     "exclusiveM2": 56.97,
+     "supplyPyeong": 22.87,
+     "exclusivePyeong": 17.23,
+     "ratioPct": 75,
+     "layout": "방 3개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "83",
+     "supplyM2": 83.18,
+     "exclusiveM2": 62.82,
+     "supplyPyeong": 25.16,
+     "exclusivePyeong": 19.0,
+     "ratioPct": 76,
+     "layout": "방 3개, 욕실 1개",
+     "households": "10세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "주교동::벽산": {
    "name": "벽산",
@@ -1880,7 +3969,36 @@
    "areaTypes": [
     48.2,
     49.9
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "64",
+     "supplyM2": 64.15,
+     "exclusiveM2": 48.15,
+     "supplyPyeong": 19.41,
+     "exclusivePyeong": 14.57,
+     "ratioPct": 75,
+     "layout": "방 2개, 욕실 1개",
+     "households": "10세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "73",
+     "supplyM2": 73.4,
+     "exclusiveM2": 49.86,
+     "supplyPyeong": 22.2,
+     "exclusivePyeong": 15.08,
+     "ratioPct": 68,
+     "layout": "방 3개, 욕실 1개",
+     "households": "15세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "주교동::삼혜그린뷰(주상복합)": {
    "name": "삼혜그린뷰(주상복합)",
@@ -1901,7 +4019,36 @@
    "areaTypes": [
     73.2,
     84.3
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "85",
+     "supplyM2": 85.54,
+     "exclusiveM2": 73.16,
+     "supplyPyeong": 25.88,
+     "exclusivePyeong": 22.13,
+     "ratioPct": 86,
+     "layout": "방 3개, 욕실 2개",
+     "households": "4세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "99",
+     "supplyM2": 99.09,
+     "exclusiveM2": 84.32,
+     "supplyPyeong": 29.97,
+     "exclusivePyeong": 25.51,
+     "ratioPct": 85,
+     "layout": "방 3개, 욕실 2개",
+     "households": "44세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "주교동::서초": {
    "name": "서초",
@@ -1985,7 +4132,75 @@
     45.69,
     51.41,
     61.76
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "56A",
+     "supplyM2": 56.62,
+     "exclusiveM2": 45.12,
+     "supplyPyeong": 17.13,
+     "exclusivePyeong": 13.65,
+     "ratioPct": 80,
+     "layout": "방 2개, 욕실 1개",
+     "households": "2세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "56B",
+     "supplyM2": 56.94,
+     "exclusiveM2": 46.25,
+     "supplyPyeong": 17.22,
+     "exclusivePyeong": 13.99,
+     "ratioPct": 81,
+     "layout": "방 2개, 욕실 1개",
+     "households": "2세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "62A",
+     "supplyM2": 62.28,
+     "exclusiveM2": 51.3,
+     "supplyPyeong": 18.84,
+     "exclusivePyeong": 15.52,
+     "ratioPct": 82,
+     "layout": "방 2개, 욕실 1개",
+     "households": "2세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "62B",
+     "supplyM2": 62.57,
+     "exclusiveM2": 51.51,
+     "supplyPyeong": 18.93,
+     "exclusivePyeong": 15.58,
+     "ratioPct": 82,
+     "layout": "방 2개, 욕실 1개",
+     "households": "2세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "74",
+     "supplyM2": 74.88,
+     "exclusiveM2": 61.76,
+     "supplyPyeong": 22.65,
+     "exclusivePyeong": 18.68,
+     "ratioPct": 82,
+     "layout": "방 3개, 욕실 1개",
+     "households": "2세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "주교동::스카이팰리스(주상복합)": {
    "name": "스카이팰리스(주상복합)",
@@ -2006,7 +4221,36 @@
    "areaTypes": [
     69.9,
     70.7
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "86",
+     "supplyM2": 86.75,
+     "exclusiveM2": 69.93,
+     "supplyPyeong": 26.24,
+     "exclusivePyeong": 21.15,
+     "ratioPct": 81,
+     "layout": "방 3개, 욕실 2개",
+     "households": "3세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "87",
+     "supplyM2": 87.75,
+     "exclusiveM2": 70.71,
+     "supplyPyeong": 26.54,
+     "exclusivePyeong": 21.39,
+     "ratioPct": 81,
+     "layout": "방 3개, 욕실 2개",
+     "households": "23세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "주교동::신정베스트빌(602-15,주상복합)": {
    "name": "신정베스트빌(602-15,주상복합)",
@@ -2027,7 +4271,49 @@
    "areaTypes": [
     48.2,
     49.5
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "55A",
+     "supplyM2": 55.31,
+     "exclusiveM2": 48.23,
+     "supplyPyeong": 16.73,
+     "exclusivePyeong": 14.59,
+     "ratioPct": 87,
+     "layout": "방 2개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "56B",
+     "supplyM2": 56.0,
+     "exclusiveM2": 48.83,
+     "supplyPyeong": 16.94,
+     "exclusivePyeong": 14.77,
+     "ratioPct": 87,
+     "layout": "방 2개, 욕실 1개",
+     "households": "13세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "57C",
+     "supplyM2": 57.43,
+     "exclusiveM2": 50.08,
+     "supplyPyeong": 17.37,
+     "exclusivePyeong": 15.15,
+     "ratioPct": 87,
+     "layout": "방 2개, 욕실 1개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "주교동::신정베스트빌(608-3,주상복합)": {
    "name": "신정베스트빌(608-3,주상복합)",
@@ -2050,7 +4336,75 @@
     64.66,
     67.7,
     76.19
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "64",
+     "supplyM2": 64.53,
+     "exclusiveM2": 58.46,
+     "supplyPyeong": 19.52,
+     "exclusivePyeong": 17.68,
+     "ratioPct": 91,
+     "layout": "방 3개, 욕실 1개",
+     "households": "9세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "71A",
+     "supplyM2": 71.38,
+     "exclusiveM2": 64.66,
+     "supplyPyeong": 21.59,
+     "exclusivePyeong": 19.56,
+     "ratioPct": 91,
+     "layout": "방 3개, 욕실 1개",
+     "households": "4세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "72B",
+     "supplyM2": 72.85,
+     "exclusiveM2": 65.99,
+     "supplyPyeong": 22.04,
+     "exclusivePyeong": 19.96,
+     "ratioPct": 91,
+     "layout": "방 3개, 욕실 1개",
+     "households": "4세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "74",
+     "supplyM2": 74.73,
+     "exclusiveM2": 67.7,
+     "supplyPyeong": 22.61,
+     "exclusivePyeong": 20.48,
+     "ratioPct": 91,
+     "layout": "방 3개, 욕실 1개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "84",
+     "supplyM2": 84.11,
+     "exclusiveM2": 76.19,
+     "supplyPyeong": 25.44,
+     "exclusivePyeong": 23.05,
+     "ratioPct": 91,
+     "layout": "방 3개, 욕실 2개",
+     "households": "1세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "주교동::영신": {
    "name": "영신",
@@ -2068,7 +4422,23 @@
    "chips": [],
    "areaTypes": [
     39.2
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "53",
+     "supplyM2": 53.72,
+     "exclusiveM2": 39.24,
+     "supplyPyeong": 16.25,
+     "exclusivePyeong": 11.87,
+     "ratioPct": 73,
+     "layout": "방 2개, 욕실 1개",
+     "households": "35세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "주교동::예중파크뷰": {
    "name": "예중파크뷰",
@@ -2121,7 +4491,36 @@
    "areaTypes": [
     41.76,
     44.1
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "57",
+     "supplyM2": 57.17,
+     "exclusiveM2": 41.76,
+     "supplyPyeong": 17.29,
+     "exclusivePyeong": 12.63,
+     "ratioPct": 73,
+     "layout": "방 2개, 욕실 1개",
+     "households": "12세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "60",
+     "supplyM2": 60.1,
+     "exclusiveM2": 44.1,
+     "supplyPyeong": 18.18,
+     "exclusivePyeong": 13.34,
+     "ratioPct": 73,
+     "layout": "방 3개, 욕실 1개",
+     "households": "4세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "주교동::우림": {
    "name": "우림",
@@ -2184,7 +4583,101 @@
     39.4,
     43.4,
     45.1
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "63A",
+     "supplyM2": 63.42,
+     "exclusiveM2": 39.42,
+     "supplyPyeong": 19.18,
+     "exclusivePyeong": 11.92,
+     "ratioPct": 62,
+     "layout": "방 3개, 욕실 2개",
+     "households": "19세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "68B",
+     "supplyM2": 68.08,
+     "exclusiveM2": 42.65,
+     "supplyPyeong": 20.59,
+     "exclusivePyeong": 12.9,
+     "ratioPct": 63,
+     "layout": "방 3개, 욕실 2개",
+     "households": "7세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "68F",
+     "supplyM2": 68.44,
+     "exclusiveM2": 42.68,
+     "supplyPyeong": 20.7,
+     "exclusivePyeong": 12.91,
+     "ratioPct": 62,
+     "layout": "방 3개, 욕실 2개",
+     "households": "12세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "70G",
+     "supplyM2": 70.1,
+     "exclusiveM2": 44.09,
+     "supplyPyeong": 21.21,
+     "exclusivePyeong": 13.34,
+     "ratioPct": 63,
+     "layout": "방 3개, 욕실 2개",
+     "households": "5세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "71D",
+     "supplyM2": 71.32,
+     "exclusiveM2": 44.72,
+     "supplyPyeong": 21.57,
+     "exclusivePyeong": 13.53,
+     "ratioPct": 63,
+     "layout": "방 3개, 욕실 2개",
+     "households": "12세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "71E",
+     "supplyM2": 71.47,
+     "exclusiveM2": 45.01,
+     "supplyPyeong": 21.62,
+     "exclusivePyeong": 13.62,
+     "ratioPct": 63,
+     "layout": "방 3개, 욕실 2개",
+     "households": "12세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "72C",
+     "supplyM2": 72.84,
+     "exclusiveM2": 45.5,
+     "supplyPyeong": 22.03,
+     "exclusivePyeong": 13.76,
+     "ratioPct": 62,
+     "layout": "방 3개, 욕실 2개",
+     "households": "12세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "주교동::우인아크리움빌": {
    "name": "우인아크리움빌",
@@ -2260,7 +4753,49 @@
     53.2,
     55.8,
     66.8
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "64",
+     "supplyM2": 64.24,
+     "exclusiveM2": 53.19,
+     "supplyPyeong": 19.43,
+     "exclusivePyeong": 16.09,
+     "ratioPct": 83,
+     "layout": "방 3개, 욕실 1개",
+     "households": "20세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "67",
+     "supplyM2": 67.9,
+     "exclusiveM2": 55.8,
+     "supplyPyeong": 20.54,
+     "exclusivePyeong": 16.88,
+     "ratioPct": 82,
+     "layout": "방 3개, 욕실 1개",
+     "households": "20세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "78",
+     "supplyM2": 78.97,
+     "exclusiveM2": 66.84,
+     "supplyPyeong": 23.89,
+     "exclusivePyeong": 20.22,
+     "ratioPct": 85,
+     "layout": "방 3개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "주교동::임창": {
    "name": "임창",
@@ -2280,7 +4815,88 @@
     60.1,
     61.8,
     65.5
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "77A",
+     "supplyM2": 77.76,
+     "exclusiveM2": 60.06,
+     "supplyPyeong": 23.52,
+     "exclusivePyeong": 18.17,
+     "ratioPct": 77,
+     "layout": "방 3개, 욕실 1개",
+     "households": "15세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "78B",
+     "supplyM2": 78.22,
+     "exclusiveM2": 60.09,
+     "supplyPyeong": 23.66,
+     "exclusivePyeong": 18.18,
+     "ratioPct": 77,
+     "layout": "방 3개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "78C",
+     "supplyM2": 78.94,
+     "exclusiveM2": 60.81,
+     "supplyPyeong": 23.88,
+     "exclusivePyeong": 18.4,
+     "ratioPct": 77,
+     "layout": "방 3개, 욕실 1개",
+     "households": "15세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "79D",
+     "supplyM2": 79.08,
+     "exclusiveM2": 61.38,
+     "supplyPyeong": 23.92,
+     "exclusivePyeong": 18.57,
+     "ratioPct": 78,
+     "layout": "방 2개, 욕실 1개",
+     "households": "5세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "81",
+     "supplyM2": 81.48,
+     "exclusiveM2": 62.89,
+     "supplyPyeong": 24.65,
+     "exclusivePyeong": 19.02,
+     "ratioPct": 77,
+     "layout": "방 3개, 욕실 1개",
+     "households": "20세대",
+     "entrance": "복합식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    },
+    {
+     "type": "84",
+     "supplyM2": 84.54,
+     "exclusiveM2": 65.52,
+     "supplyPyeong": 25.57,
+     "exclusivePyeong": 19.82,
+     "ratioPct": 78,
+     "layout": "방 3개, 욕실 1개",
+     "households": "10세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   },
   "주교동::장미2차": {
    "name": "장미2차",
@@ -2298,7 +4914,23 @@
    "chips": [],
    "areaTypes": [
     58.8
-   ]
+   ],
+   "unitPlans": [
+    {
+     "type": "71",
+     "supplyM2": 71.01,
+     "exclusiveM2": 58.77,
+     "supplyPyeong": 21.48,
+     "exclusivePyeong": 17.78,
+     "ratioPct": 83,
+     "layout": "방 3개, 욕실 1개",
+     "households": "60세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": ""
+    }
+   ],
+   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
   }
  }
 }
