@@ -2592,7 +2592,7 @@ const REDEV2_SCHEDULE = [
 const REDEV2_SCHEDULE_NOTE = "※ 사업 추진 과정에 따라 일정이 변경될 수 있습니다.";
 /* 타입별 프리미엄(P) 시세 참고 — 2026-12-24 기준 공개 매물 등록 현황 집계 */
 const REDEV2_PREMIUM = {
-  basis: "2026-12-24 기준 · 매매 62묶음(중복 펼침 68건) 중 P 표기 53건 집계",
+  basis: "2026-12-24 기준",
   summary: [
     ["전체 P", "무피 ~ 1억원대", "중심 4천만원 초반대"],
     ["매매 호가", "1억 초중반대 ~ 5억 중후반대", "중심 2억 중반대"]
@@ -2606,7 +2606,6 @@ const REDEV2_PREMIUM = {
     ["84B", "3천만원 초반 ~ 7천만원 중후반대", "5천만원 초반대", "11/13건"]
   ],
   notes: [
-    "※ 59C(1건)·구분 미표기 매물은 P 미표기 등으로 타입별 중심대 산정에서 제외했습니다. 일부 중복 등록 매물이 포함될 수 있습니다.",
     "※ 단순 호가 참고 자료로, 권리가액·대지지분·임대차 조건·급매 여부에 따라 실제 거래가는 달라집니다. 정확한 매물·실투자금 상담은 원당공인중개사사무소(031-965-4999)로 문의해 주세요."
   ]
 };
@@ -2681,7 +2680,7 @@ function redev2PremiumHTML() {
     '<p class="redev2-sub">' + esc(p.basis) + "</p>" +
     '<div class="redev2-sum">' + sum + "</div>" +
     '<div class="redev2-table-wrap" tabindex="0" role="region" aria-label="타입별 프리미엄(P) 시세 표">' +
-      '<table class="redev2-table redev2-table-premium"><thead><tr><th>타입</th><th>P 범위</th><th>중심대</th><th>표기 건수</th></tr></thead>' +
+      '<table class="redev2-table redev2-table-premium"><thead><tr><th>타입</th><th>P 범위</th><th>중심대</th><th>건수</th></tr></thead>' +
       "<tbody>" + rows + "</tbody></table></div>" +
     p.notes.map(function (n) { return '<p class="redev2-note">' + esc(n) + "</p>"; }).join("") +
     "</section>";
