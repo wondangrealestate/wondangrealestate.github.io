@@ -2633,7 +2633,7 @@ let aptUnitPlanState = { key: "", index: 0 }; // 면적별 평면도에서 선�
 function loadAptInfo() {
   if (aptInfoPromise) return aptInfoPromise;
   aptInfoState = "loading";
-  aptInfoPromise = fetch("data/apt-complexes.json?v=20261224-1035", { cache: "force-cache" })
+  aptInfoPromise = fetch("data/apt-complexes.json?v=20261224-1050", { cache: "force-cache" })
     .then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
