@@ -3736,6 +3736,182 @@ function calcRightsBodyHTML(l, quote) {
     '</ul>';
 }
 
+/* ───────── 입주권·분양권 모달 아코디언 (기본 접힘) ─────────
+   1) 중개보수 계산 기준 · 참고 예시 — 매물특징·설명의 수치를 파싱해 참고 거래금액·상한액 예시를 보여 준다.
+   2) 고양더샵포레나 중도금 납부 일정 — 고양더샵포레나 매물에만 표시.
+   ※ 금액 안내는 중개보수 기준만 담는다(H님 지시). */
+const RIGHTS_GUIDE_NOTE = "※ 실제 중개보수는 계약 시점 납부 확인서 기준(유상옵션 기납부금 등 포함)으로 최종 산정합니다.";
+const RIGHTS_RATE_TABLE = [
+  { label: "2억원 이상 9억원 미만", ratePct: 0.4 },
+  { label: "9억원 이상 12억원 미만", ratePct: 0.5 }
+];
+const THESHARP_MIDPAY_SCHEDULE = {
+  member: {
+    title: "조합원 입주권", sub: "계약금 5% 별도",
+    rows: [
+      ["1차", "2025-01-17", "5%"],
+      ["2차", "2025-05-08", "10%"],
+      ["3차", "2025-11-05", "10%"],
+      ["4차", "2026-05-07", "10%"],
+      ["5차", "2026-12-08", "10%"],
+      ["6차", "2027-07-06 예정", "10%"],
+      ["잔금", "입주 시", "추가분담금의 40% 자납"]
+    ]
+  },
+  general: {
+    title: "일반분양권", sub: "계약금 5% · 중도금 60% 6회 · 잔금 35%",
+    rows: [
+      ["1차", "2025-08-20", "10%"],
+      ["2차", "2025-12-22", "10%"],
+      ["3차", "2026-04-20", "10%"],
+      ["4차", "2026-12-21", "10%"],
+      ["5차", "2027-04-20", "10%"],
+      ["6차", "2027-09-20", "10%"],
+      ["잔금", "입주지정일", "35%"]
+    ]
+  }
+};
+const THESHARP_SCHEDULE_NOTE = "※ 조합원 일정은 사업 진행 상황에 따라 변동될 수 있으며, 일반분양권 일정은 2025.04.29 입주자모집공고 기준입니다.";
+
+/* 설명문 금액 표기 파서: "110,000,000원" · "1억" · "1억 1,000만원" · "1,849만원" → 원(정수), 실패 시 NaN */
+function parseWonText(raw) {
+  const s = String(raw == null ? "" : raw).replace(/\s+/g, " ").trim();
+  if (!s) return NaN;
+  let m = s.match(/(\d[\d,]*(?:\.\d+)?)\s*원/);
+  if (m) return Math.round(parseFloat(m[1].replace(/,/g, "")));
+  let total = 0, hit = false;
+  m = s.match(/(\d+(?:\.\d+)?)\s*억/);
+  if (m) { total += parseFloat(m[1]) * 100000000; hit = true; }
+  m = s.match(/(\d[\d,]*(?:\.\d+)?)\s*만원?/);
+  if (m) { total += parseFloat(m[1].replace(/,/g, "")) * 10000; hit = true; }
+  return hit ? Math.round(total) : NaN;
+}
+
+/* 입주권·분양권 참고 예시 계산 — 설명문에서 권리가액·프리미엄·분양계약금(5%)·옵션계약금(10%)·중도금 1~5회차를 읽는다.
+   하나라도 못 읽으면 null을 돌려 오계산하지 않는다. */
+function parseRightsDealExample(l) {
+  const desc = String((l && l.description) || "");
+  if (!desc) return null;
+  const grab = function (re) {
+    const m = desc.match(re);
+    return m ? parseWonText(m[1].slice(0, 40)) : NaN;
+  };
+  const rightsValue = grab(/권리가액\s*[:：]\s*([^\n]+)/);
+  const premium = grab(/프리미엄\s*[:：]\s*([^\n]+)/);
+  const contractPay = grab(/분양계약금\s*\(5%\)\s*[:：]\s*([^\n]+)/);
+  if (!isFinite(rightsValue) || rightsValue <= 0) return null;
+  if (!isFinite(premium) || premium < 0) return null;
+  if (!isFinite(contractPay) || contractPay <= 0) return null;
+  let optionPay = grab(/옵션계약금\s*\(10%\)\s*[:：]\s*([^\n]+)/);
+  const optionListed = isFinite(optionPay) && optionPay > 0;
+  if (!optionListed) optionPay = 0;
+  let midPay = 0;
+  for (let n = 1; n <= 5; n++) {
+    const v = grab(new RegExp("중도금\\s*" + n + "회차\\s*[:：]\\s*([^\\n]+)"));
+    if (!isFinite(v) || v <= 0) return null;
+    midPay += v;
+  }
+  const dealWon = rightsValue + contractPay + midPay + optionPay + premium;
+  const dealManwon = dealWon / 10000;
+  let tier = null;
+  for (let i = 0; i < BROKERAGE_HOUSING_SALE_TIERS.length; i++) {
+    if (dealManwon < BROKERAGE_HOUSING_SALE_TIERS[i].below) { tier = BROKERAGE_HOUSING_SALE_TIERS[i]; break; }
+  }
+  if (!tier) return null;
+  let capWon = dealWon * tier.ratePct / 100;
+  if (tier.capWon) capWon = Math.min(capWon, tier.capWon);
+  return {
+    rightsValue: rightsValue, premium: premium, contractPay: contractPay,
+    midPay: midPay, optionPay: optionPay, optionListed: optionListed,
+    dealWon: dealWon, tier: tier, capWon: Math.round(capWon)
+  };
+}
+
+function isTheSharpForenaListing(l) {
+  return !!(l && l.category === "입주권·분양권" && matchesRightsComplex(l, "고양더샵포레나"));
+}
+
+function accWonText(won) {
+  return calcComma(won) + "원";
+}
+
+function modalRightsFeeGuideHTML(l) {
+  const ex = parseRightsDealExample(l);
+  const tierRows = RIGHTS_RATE_TABLE.map(function (t) {
+    const cur = ex && ex.tier && ex.tier.label === t.label;
+    return '<div class="acc-tier' + (cur ? " is-current" : "") + '"><span>' + esc(t.label) + (cur ? " · 이 매물 참고 구간" : "") + '</span><strong>' + esc(formatCalcRate(t.ratePct)) + '</strong></div>';
+  }).join("");
+  let exHTML = '<p class="acc-note">※ 이 매물은 매물특징·설명에서 금액을 자동으로 읽지 못해 참고 예시 없이 계산 기준만 안내합니다.</p>';
+  if (ex) {
+    const rows = [
+      ["권리가액", accWonText(ex.rightsValue)],
+      ["분양계약금(5%)", accWonText(ex.contractPay)],
+      ["기납부 중도금(1~5회차)", accWonText(ex.midPay)],
+      ["유상옵션 기납부금", ex.optionListed ? accWonText(ex.optionPay) : "0원 (설명문 미기재)"],
+      ["프리미엄(P)", accWonText(ex.premium)]
+    ];
+    exHTML = '<h5 class="acc-sub">이 매물 참고 예시 <span class="acc-sub-note">설명문 수치 기준</span></h5>' +
+      '<dl class="acc-table">' +
+        rows.map(function (r) {
+          return '<div class="acc-row"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+        }).join("") +
+        '<div class="acc-row is-total"><dt>참고 거래금액</dt><dd>' + esc(accWonText(Math.round(ex.dealWon))) + ' <span class="acc-approx">' + esc(calcManwonText(Math.round(ex.dealWon / 10000))) + '</span></dd></div>' +
+        '<div class="acc-row"><dt>적용 상한요율</dt><dd>' + esc(formatCalcRate(ex.tier.ratePct)) + ' <span class="acc-approx">' + esc(ex.tier.label) + '</span></dd></div>' +
+        '<div class="acc-row is-cap"><dt>상한액 예시</dt><dd>' + esc(accWonText(ex.capWon)) + ' <span class="acc-approx">부가세 별도</span></dd></div>' +
+      '</dl>' +
+      '<p class="acc-note acc-note-gold">' + esc(RIGHTS_GUIDE_NOTE) + '</p>' +
+      '<p class="acc-note">※ 참고 예시는 매물특징·설명에 적힌 권리가액·프리미엄·분양계약금(5%)·옵션계약금(10%)·중도금 1~5회차 납부액을 그대로 더해 계산한 값입니다. 상한액 = 거래금액 × 상한요율(부가세 별도, 한도 없음, 상한 이내 협의)입니다.</p>';
+  } else {
+    exHTML += '<p class="acc-note acc-note-gold">' + esc(RIGHTS_GUIDE_NOTE) + '</p>';
+  }
+  return '<details class="modal-acc" data-acc="rights-fee">' +
+    '<summary class="modal-acc-sum"><span class="modal-acc-dot" aria-hidden="true"></span><span class="modal-acc-title">입주권·분양권 중개보수 계산 기준 · 참고 예시</span></summary>' +
+    '<div class="modal-acc-body">' +
+      '<h5 class="acc-sub">조합원 입주권 거래금액 산정식</h5>' +
+      '<p class="acc-formula">권리가액 + 기납부 분담금(계약금 · 기납부 중도금) + 유상옵션 기납부금 + 프리미엄(P)</p>' +
+      '<p class="acc-note">※ 미납 중도금·잔금은 제외. 이주비대출은 권리가액과 이중 합산하지 않음.</p>' +
+      '<h5 class="acc-sub">일반분양권 거래금액 산정식</h5>' +
+      '<p class="acc-formula">기납부 금액(계약금 + 기납부 중도금 + 유상옵션 기납부금) + 프리미엄(P)</p>' +
+      '<p class="acc-note">※ 미납분 제외.</p>' +
+      '<h5 class="acc-sub">적용 상한요율</h5>' +
+      tierRows +
+      '<p class="acc-note">※ 부가세 별도 · 한도 없음 · 상한 이내 협의</p>' +
+      exHTML +
+    '</div>' +
+  '</details>';
+}
+
+function thesharpScheduleGroupHTML(g, current) {
+  return '<div class="sched-group">' +
+    '<div class="sched-head"><strong>' + esc(g.title) + '</strong>' + (current ? '<span class="sched-now">이 매물 유형</span>' : '') + '<span class="sched-sub">' + esc(g.sub) + '</span></div>' +
+    '<div class="sched-table">' +
+      g.rows.map(function (r) {
+        const isBal = r[0] === "잔금";
+        return '<div class="sched-row' + (isBal ? " is-balance" : "") + '"><span class="sched-round">' + esc(r[0]) + '</span><span class="sched-date">' + esc(r[1]) + '</span><span class="sched-rate">' + esc(r[2]) + '</span></div>';
+      }).join("") +
+    '</div>' +
+  '</div>';
+}
+
+function modalTheSharpScheduleHTML(l) {
+  if (!isTheSharpForenaListing(l)) return "";
+  const occ = isOccupancyRights(l);
+  return '<details class="modal-acc" data-acc="thesharp-schedule">' +
+    '<summary class="modal-acc-sum"><span class="modal-acc-dot" aria-hidden="true"></span><span class="modal-acc-title">고양더샵포레나 중도금 납부 일정</span></summary>' +
+    '<div class="modal-acc-body">' +
+      thesharpScheduleGroupHTML(THESHARP_MIDPAY_SCHEDULE.member, occ) +
+      thesharpScheduleGroupHTML(THESHARP_MIDPAY_SCHEDULE.general, !occ) +
+      '<p class="acc-note">' + esc(THESHARP_SCHEDULE_NOTE) + '</p>' +
+    '</div>' +
+  '</details>';
+}
+
+/* 입주권·분양권 모달에서만: 중개보수 상한요율 안내 바로 아래에 아코디언 2개(기본 접힘) */
+function modalRightsGuideHTML(l) {
+  if (!l || l.category !== "입주권·분양권") return "";
+  return '<div class="modal-guides">' + modalRightsFeeGuideHTML(l) + modalTheSharpScheduleHTML(l) + '</div>';
+}
+
 function calcBodyHTML(l, quote, state) {
   if (!quote) {
     return '<p class="calc-empty">가격 협의 매물은 상담 시 안내해 드립니다.</p>';
@@ -3952,6 +4128,7 @@ function modalHTML(l) {
       "</dl>" +
       '<section class="modal-apt" data-modal-apt hidden aria-label="단지 정보 및 평면도"></section>' +
       modalCalcHTML(l) +
+      modalRightsGuideHTML(l) +
       '<h3 class="modal-h3">매물 소개</h3>' +
       '<p class="modal-desc">' + esc(l.description || "자세한 매물 설명은 상담 시 안내해 드립니다.").replace(/\n/g, "<br>") + "</p>" +
       (listingTagsForDisplay(l).length
