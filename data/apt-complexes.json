@@ -1,7 +1,7 @@
 {
  "meta": {
   "updated": "2026-12-24",
-  "source": "공개 자료 기준 — 국토교통부 건축물대장·공동주택관리정보시스템(K-apt)·실거래가 공개자료, 각 단지 공개 정보 종합(아파트손품 평형별 세대수·단지정보, 당근부동산·내집스캔·KB부동산·부동산지인·부피디·청약홈, 고양시 아파트 사용검사일 공개데이터), H님 매물 시트(아파트 23건) 기입값 — 2026-12-23 정밀 보강(사용승인일·면적타입·주차·난방·건설사) · 2026-12-23 4개 대단지 도면(단지배치도·동·호수 배치도·면적별 평면도·조감도) 추가 · 2026-12-23 래미안휴레스트 11개·원당e편한세상 7개 평형 평면도(고화질 사진 판독) 교체 · 2026-12-24 주교동 5개 단지(벽산·서초·예중파크뷰·우림·우인아크리움빌) 면적·구조 자료 정리 — 평면도 6장(벽산 3·우림 1·우인 2) 정보 연계, 서초·예중파크뷰는 면적·구조 안내표만 등록 · 2026-12-24 우인아크리움빌 상세정보(사용자 확인: 마상로57번길 114·2005.5.17·302대·7층/20층·상우종합건설) 반영, 5개 단지의 면적·구조 안내 이미지 탭 제거(서초·예중파크뷰는 텍스트 정보만) · 2026-12-24 우인아크리움빌 빈 항목 공개자료 보강(개별난방·도시가스, 용적률 248.4%·건폐율 18.51%(K-apt), 299세대·3개동, 건축물대장 기준 지하 2층·최고 20층(101·103동 20층·102동 18층), 원당역 도보 약 34분·직선 약 1.54km)",
+  "source": "공개 자료 기준 — 국토교통부 건축물대장·공동주택관리정보시스템(K-apt)·실거래가 공개자료, 각 단지 공개 정보 종합(아파트손품 평형별 세대수·단지정보, 당근부동산·내집스캔·KB부동산·부동산지인·부피디·청약홈, 고양시 아파트 사용검사일 공개데이터), H님 매물 시트(아파트 23건) 기입값 — 2026-12-23 정밀 보강(사용승인일·면적타입·주차·난방·건설사) · 2026-12-23 4개 대단지 도면(단지배치도·동·호수 배치도·면적별 평면도·조감도) 추가 · 2026-12-23 래미안휴레스트 11개·원당e편한세상 7개 평형 평면도(고화질 사진 판독) 교체 · 2026-12-24 주교동 5개 단지(벽산·서초·예중파크뷰·우림·우인아크리움빌) 면적·구조 자료 정리 — 평면도 6장(벽산 3·우림 1·우인 2) 정보 연계, 서초·예중파크뷰는 면적·구조 안내표만 등록 · 2026-12-24 우인아크리움빌 상세정보(사용자 확인: 마상로57번길 114·2005.5.17·302대·7층/20층·상우종합건설) 반영, 5개 단지의 면적·구조 안내 이미지 탭 제거(서초·예중파크뷰는 텍스트 정보만) · 2026-12-24 우인아크리움빌 빈 항목 공개자료 보강(개별난방·도시가스, 용적률 248.4%·건폐율 18.51%(K-apt), 299세대·3개동, 건축물대장 기준 지하 2층·최고 20층(101·103동 20층·102동 18층), 원당역 도보 약 34분·직선 약 1.54km) · 2026-12-24 신원당 1·2·3·5·6·7·8·9단지 8개 단지 평면도 21장(유형별 공급·전용면적/전용률/구조/세대수) 정보 연계 — 단지 면적 정보표 판독 기준, 유형별 세대수 합계는 8개 단지 모두 단지 세대수와 일치(동문 354·태영2 500·동신3 495·대명5 512·태영6 604·동신7 390·삼보8 480·태영9 500)",
   "disclaimer": "공개 자료 기준 · 실제 계약 전 건축물대장 확인 권장 · 면적타입은 전용면적(㎡) 기준"
  },
  "complexes": {
@@ -542,6 +542,43 @@
    "areaTypes": [
     63.4,
     84.5
+   ],
+   "diagrams": [
+    {
+     "type": "unitplans",
+     "label": "면적별 평면도",
+     "url": "images/complexes/swd1-dongmun/plan-87.jpg"
+    }
+   ],
+   "unitPlans": [
+    {
+     "type": "87",
+     "supplyM2": 87.86,
+     "exclusiveM2": 63.4,
+     "supplyPyeong": 26.58,
+     "exclusivePyeong": 19.18,
+     "ratioPct": 72,
+     "layout": "방 3개, 욕실 1개",
+     "households": "286세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "",
+     "url": "images/complexes/swd1-dongmun/plan-87.jpg"
+    },
+    {
+     "type": "103",
+     "supplyM2": 103.84,
+     "exclusiveM2": 84.49,
+     "supplyPyeong": 31.41,
+     "exclusivePyeong": 25.56,
+     "ratioPct": 81,
+     "layout": "방 3개, 욕실 2개",
+     "households": "68세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "",
+     "url": "images/complexes/swd1-dongmun/plan-103.jpg"
+    }
    ]
   },
   "성사동::신원당2단지태영": {
@@ -561,6 +598,43 @@
    "areaTypes": [
     40.0,
     59.0
+   ],
+   "diagrams": [
+    {
+     "type": "unitplans",
+     "label": "면적별 평면도",
+     "url": "images/complexes/swd2-taeyoung/plan-54.jpg"
+    }
+   ],
+   "unitPlans": [
+    {
+     "type": "54",
+     "supplyM2": 54.94,
+     "exclusiveM2": 39.96,
+     "supplyPyeong": 16.62,
+     "exclusivePyeong": 12.09,
+     "ratioPct": 73,
+     "layout": "방 1개, 욕실 1개",
+     "households": "52세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "거실 없음",
+     "url": "images/complexes/swd2-taeyoung/plan-54.jpg"
+    },
+    {
+     "type": "81",
+     "supplyM2": 81.27,
+     "exclusiveM2": 59.04,
+     "supplyPyeong": 24.58,
+     "exclusivePyeong": 17.86,
+     "ratioPct": 73,
+     "layout": "방 2개, 욕실 1개",
+     "households": "448세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "",
+     "url": "images/complexes/swd2-taeyoung/plan-81.jpg"
+    }
    ]
   },
   "성사동::신원당3단지동신": {
@@ -581,6 +655,57 @@
     57.0,
     75.3,
     84.6
+   ],
+   "diagrams": [
+    {
+     "type": "unitplans",
+     "label": "면적별 평면도",
+     "url": "images/complexes/swd3-dongshin/plan-74.jpg"
+    }
+   ],
+   "unitPlans": [
+    {
+     "type": "74",
+     "supplyM2": 74.95,
+     "exclusiveM2": 57.0,
+     "supplyPyeong": 22.67,
+     "exclusivePyeong": 17.24,
+     "ratioPct": 76,
+     "layout": "방 2개, 욕실 1개",
+     "households": "255세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "",
+     "url": "images/complexes/swd3-dongshin/plan-74.jpg"
+    },
+    {
+     "type": "88",
+     "supplyM2": 88.52,
+     "exclusiveM2": 75.33,
+     "supplyPyeong": 26.78,
+     "exclusivePyeong": 22.79,
+     "ratioPct": 85,
+     "layout": "방 3개, 욕실 1개",
+     "households": "90세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "",
+     "url": "images/complexes/swd3-dongshin/plan-88.jpg"
+    },
+    {
+     "type": "97",
+     "supplyM2": 97.44,
+     "exclusiveM2": 84.6,
+     "supplyPyeong": 29.48,
+     "exclusivePyeong": 25.59,
+     "ratioPct": 87,
+     "layout": "방 3개, 욕실 2개",
+     "households": "150세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "",
+     "url": "images/complexes/swd3-dongshin/plan-97.jpg"
+    }
    ]
   },
   "성사동::신원당5단지대명": {
@@ -600,6 +725,43 @@
    "areaTypes": [
     58.7,
     83.3
+   ],
+   "diagrams": [
+    {
+     "type": "unitplans",
+     "label": "면적별 평면도",
+     "url": "images/complexes/swd5-daemyung/plan-80.jpg"
+    }
+   ],
+   "unitPlans": [
+    {
+     "type": "80",
+     "supplyM2": 80.48,
+     "exclusiveM2": 58.68,
+     "supplyPyeong": 24.35,
+     "exclusivePyeong": 17.75,
+     "ratioPct": 73,
+     "layout": "방 3개, 욕실 1개",
+     "households": "416세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "",
+     "url": "images/complexes/swd5-daemyung/plan-80.jpg"
+    },
+    {
+     "type": "102",
+     "supplyM2": 102.71,
+     "exclusiveM2": 83.3,
+     "supplyPyeong": 31.07,
+     "exclusivePyeong": 25.2,
+     "ratioPct": 81,
+     "layout": "방 3개, 욕실 2개",
+     "households": "96세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "",
+     "url": "images/complexes/swd5-daemyung/plan-102.jpg"
+    }
    ]
   },
   "성사동::신원당6단지태영": {
@@ -619,6 +781,43 @@
    "areaTypes": [
     54.9,
     84.9
+   ],
+   "diagrams": [
+    {
+     "type": "unitplans",
+     "label": "면적별 평면도",
+     "url": "images/complexes/swd6-taeyoung/plan-73.jpg"
+    }
+   ],
+   "unitPlans": [
+    {
+     "type": "73",
+     "supplyM2": 73.51,
+     "exclusiveM2": 54.91,
+     "supplyPyeong": 22.24,
+     "exclusivePyeong": 16.61,
+     "ratioPct": 75,
+     "layout": "방 2개, 욕실 1개",
+     "households": "346세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "",
+     "url": "images/complexes/swd6-taeyoung/plan-73.jpg"
+    },
+    {
+     "type": "103",
+     "supplyM2": 103.04,
+     "exclusiveM2": 84.88,
+     "supplyPyeong": 31.17,
+     "exclusivePyeong": 25.68,
+     "ratioPct": 82,
+     "layout": "방 3개, 욕실 2개",
+     "households": "258세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "",
+     "url": "images/complexes/swd6-taeyoung/plan-103.jpg"
+    }
    ]
   },
   "성사동::신원당7단지동신": {
@@ -639,6 +838,57 @@
     101.7,
     134.9,
     145.6
+   ],
+   "diagrams": [
+    {
+     "type": "unitplans",
+     "label": "면적별 평면도",
+     "url": "images/complexes/swd7-dongshin/plan-121.jpg"
+    }
+   ],
+   "unitPlans": [
+    {
+     "type": "121",
+     "supplyM2": 121.38,
+     "exclusiveM2": 101.73,
+     "supplyPyeong": 36.72,
+     "exclusivePyeong": 30.77,
+     "ratioPct": 84,
+     "layout": "방 4개, 욕실 2개",
+     "households": "150세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "",
+     "url": "images/complexes/swd7-dongshin/plan-121.jpg"
+    },
+    {
+     "type": "157",
+     "supplyM2": 157.82,
+     "exclusiveM2": 134.88,
+     "supplyPyeong": 47.74,
+     "exclusivePyeong": 40.8,
+     "ratioPct": 85,
+     "layout": "방 4개, 욕실 2개",
+     "households": "150세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "",
+     "url": "images/complexes/swd7-dongshin/plan-157.jpg"
+    },
+    {
+     "type": "177",
+     "supplyM2": 177.35,
+     "exclusiveM2": 145.62,
+     "supplyPyeong": 53.65,
+     "exclusivePyeong": 44.05,
+     "ratioPct": 82,
+     "layout": "방 4개, 욕실 2개",
+     "households": "90세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "전실 있음",
+     "url": "images/complexes/swd7-dongshin/plan-177.jpg"
+    }
    ]
   },
   "성사동::신원당8단지삼보": {
@@ -658,6 +908,43 @@
    "areaTypes": [
     84.6,
     114.3
+   ],
+   "diagrams": [
+    {
+     "type": "unitplans",
+     "label": "면적별 평면도",
+     "url": "images/complexes/swd8-sambo/plan-104.jpg"
+    }
+   ],
+   "unitPlans": [
+    {
+     "type": "104",
+     "supplyM2": 104.19,
+     "exclusiveM2": 84.6,
+     "supplyPyeong": 31.52,
+     "exclusivePyeong": 25.59,
+     "ratioPct": 81,
+     "layout": "방 3개, 욕실 2개",
+     "households": "160세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "",
+     "url": "images/complexes/swd8-sambo/plan-104.jpg"
+    },
+    {
+     "type": "135",
+     "supplyM2": 135.82,
+     "exclusiveM2": 114.33,
+     "supplyPyeong": 41.09,
+     "exclusivePyeong": 34.58,
+     "ratioPct": 84,
+     "layout": "방 4개, 욕실 2개",
+     "households": "320세대",
+     "entrance": "계단식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "",
+     "url": "images/complexes/swd8-sambo/plan-135.jpg"
+    }
    ]
   },
   "성사동::신원당9단지태영": {
@@ -675,9 +962,90 @@
    "note": "",
    "chips": [],
    "areaTypes": [
+    32.7,
     32.8,
     49.5,
+    49.6,
     59.4
+   ],
+   "diagrams": [
+    {
+     "type": "unitplans",
+     "label": "면적별 평면도",
+     "url": "images/complexes/swd9-taeyoung/plan-46a.jpg"
+    }
+   ],
+   "unitPlans": [
+    {
+     "type": "46A",
+     "supplyM2": 46.15,
+     "exclusiveM2": 32.7,
+     "supplyPyeong": 13.96,
+     "exclusivePyeong": 9.89,
+     "ratioPct": 71,
+     "layout": "방 1개, 욕실 1개",
+     "households": "28세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "거실·침실 겸용",
+     "url": "images/complexes/swd9-taeyoung/plan-46a.jpg"
+    },
+    {
+     "type": "46B",
+     "supplyM2": 46.23,
+     "exclusiveM2": 32.76,
+     "supplyPyeong": 13.98,
+     "exclusivePyeong": 9.91,
+     "ratioPct": 71,
+     "layout": "방 1개, 욕실 1개",
+     "households": "172세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "거실·침실 겸용",
+     "url": "images/complexes/swd9-taeyoung/plan-46b.jpg"
+    },
+    {
+     "type": "69A",
+     "supplyM2": 69.13,
+     "exclusiveM2": 49.5,
+     "supplyPyeong": 20.91,
+     "exclusivePyeong": 14.97,
+     "ratioPct": 72,
+     "layout": "방 2개, 욕실 1개",
+     "households": "30세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "거실·침실 겸용",
+     "url": "images/complexes/swd9-taeyoung/plan-69a.jpg"
+    },
+    {
+     "type": "69B",
+     "supplyM2": 69.26,
+     "exclusiveM2": 49.59,
+     "supplyPyeong": 20.95,
+     "exclusivePyeong": 15.0,
+     "ratioPct": 72,
+     "layout": "방 2개, 욕실 1개",
+     "households": "60세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "거실·침실 겸용",
+     "url": "images/complexes/swd9-taeyoung/plan-69b.jpg"
+    },
+    {
+     "type": "82",
+     "supplyM2": 82.58,
+     "exclusiveM2": 59.4,
+     "supplyPyeong": 24.98,
+     "exclusivePyeong": 17.97,
+     "ratioPct": 72,
+     "layout": "방 3개, 욕실 1개",
+     "households": "210세대",
+     "entrance": "복도식 구조",
+     "avgMaintenanceFee": "추후 기입",
+     "note": "",
+     "url": "images/complexes/swd9-taeyoung/plan-82.jpg"
+    }
    ]
   },
   "성사동::원당e편한세상": {
