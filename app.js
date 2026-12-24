@@ -698,6 +698,7 @@ function refreshAreaUnitViews() {
       const scrollTop = content.scrollTop;
       content.innerHTML = modalHTML(l);
       applyConfig(content);
+      renderModalAptSection();
       content.scrollTop = scrollTop;
     }
   }
@@ -2585,7 +2586,7 @@ function redev2CardHTML(c) {
   html += '<p class="apt-card-foot">공개 자료 기준 · 실제 계약 전 관리처분계획·감정평가 확인 권장 · 도면은 조합 안내 자료 참고용</p></article>';
   return html;
 }
-function redev2UnitPlanHTML(c, plans, planIndex, diagramIndex) {
+function redev2UnitPlanHTML(c, plans, planIndex, diagramIndex, opts) {
   var i = Math.min(Math.max(Number(planIndex) || 0, 0), plans.length - 1);
   var p = plans[i];
   var py = isPyeongUnit();
@@ -2610,6 +2611,7 @@ function redev2UnitPlanHTML(c, plans, planIndex, diagramIndex) {
     '<p class="apt-diagram-notice apt-unitplan-notice" data-diagram-notice>' + esc(APT_DIAGRAM_NOTICE) + "</p>" +
     '<div class="apt-unitplan-info" data-unitplan-info>' +
       '<div class="apt-unitplan-head"><span class="apt-unitplan-type">' + esc(p.type) + " 타입 · " + esc(p.pyeongType) + '</span>' +
+        ((opts && opts.auto) ? '<span class="apt-unitplan-badge is-auto">매물 면적과 가장 가까운 평형</span>' : "") +
         '<span class="apt-unitplan-badge">관리처분 인가 기준</span></div>' +
       '<dl class="apt-unitplan-grid">' +
         '<div class="apt-unitplan-item is-wide"><dt>면적</dt><dd data-unitplan-area>' + esc(areaText) + "</dd></div>" +
@@ -2628,13 +2630,23 @@ function redev2UnitPlanHTML(c, plans, planIndex, diagramIndex) {
 let aptInfoMap = null;
 let aptInfoState = "idle"; // idle | loading | ready | error
 let aptInfoPromise = null;
-let aptDiagramState = { key: "", index: 0 }; // 현재 선택한 도면 탭 (단지별로 기억)
-let aptUnitPlanState = { key: "", index: 0 }; // 면적별 평면도에서 선택한 평형(타입)
+let aptDiagramState = { key: "", index: 0 }; // 필터 단지 카드: 현재 선택한 도면 탭 (단지별로 기억)
+let aptUnitPlanState = { key: "", index: 0 }; // 필터 단지 카드: 면적별 평면도에서 선택한 평형(타입)
+let modalAptDiagramState = { key: "", index: 0 }; // 매물 상세 모달: 선택한 도면 탭
+let modalAptPlanState = { key: "", index: 0 }; // 매물 상세 모달: 선택한 평형(타입)
+let modalAptState = { listingId: "", key: "", autoPlanIndex: -1 }; // 매물 상세 모달 단지 섹션 상태 (자동 선택한 평형 포함)
+
+/* 단지 도면 뷰어 상태는 '필터 단지 카드(card)'와 '매물 상세 모달(modal)'이 따로 기억한다 */
+function aptViewStates(scope) {
+  return scope === "modal"
+    ? { diagram: modalAptDiagramState, plan: modalAptPlanState }
+    : { diagram: aptDiagramState, plan: aptUnitPlanState };
+}
 
 function loadAptInfo() {
   if (aptInfoPromise) return aptInfoPromise;
   aptInfoState = "loading";
-  aptInfoPromise = fetch("data/apt-complexes.json?v=20261224-1545", { cache: "force-cache" })
+  aptInfoPromise = fetch("data/apt-complexes.json?v=20261224-2300", { cache: "force-cache" })
     .then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
@@ -2643,12 +2655,14 @@ function loadAptInfo() {
       aptInfoMap = (data && data.complexes) ? data.complexes : {};
       aptInfoState = "ready";
       renderAptInfoCard();
+      refreshModalAptAfterData();
     })
     .catch(function (err) {
       aptInfoState = "error";
       aptInfoMap = null;
       console.warn("[원당역 부동산] 단지 상세정보를 불러오지 못했습니다:", err);
       renderAptInfoCard();
+      refreshModalAptAfterData();
     });
   return aptInfoPromise;
 }
@@ -2672,16 +2686,9 @@ function formatAptDate(s) {
   return t;
 }
 
-function aptInfoCardHTML(c, info) {
-  var chips = [];
-  if (c.district === "성사동" || c.district === "주교동") {
-    chips.push('<span class="apt-card-badge">' + esc(c.district) + "</span>");
-  }
-  (info.chips || []).forEach(function (ch) {
-    if (!ch) return;
-    chips.push('<span class="apt-card-chip">' + esc(ch) + "</span>");
-  });
-  var rows = [
+/* 단지 핵심 요약 항목 — 필터 단지 카드와 매물 상세 모달이 같은 데이터를 쓴다 */
+function aptSummaryRows(info) {
+  return [
     ["준공", formatAptDate(info.approvalDate)],
     ["세대수", info.households],
     ["층수", info.floors],
@@ -2692,6 +2699,18 @@ function aptInfoCardHTML(c, info) {
     ["용적률 · 건폐율", info.farBcr ? String(info.farBcr).replace(/^용적률\s*/, "").replace(" · 건폐율 ", " / ") : ""],
     ["원당역 거리", info.stationWalk]
   ].filter(function (r) { return r[1]; });
+}
+
+function aptInfoCardHTML(c, info) {
+  var chips = [];
+  if (c.district === "성사동" || c.district === "주교동") {
+    chips.push('<span class="apt-card-badge">' + esc(c.district) + "</span>");
+  }
+  (info.chips || []).forEach(function (ch) {
+    if (!ch) return;
+    chips.push('<span class="apt-card-chip">' + esc(ch) + "</span>");
+  });
+  var rows = aptSummaryRows(info);
 
   var html = '<article class="apt-card" aria-label="단지 정보">' +
     '<div class="apt-card-head">' +
@@ -2732,7 +2751,7 @@ function formatUnitPlanArea(p) {
   return "공급 " + p.supplyM2 + W + "㎡ / 전용 " + p.exclusiveM2 + W + "㎡ (전용률 " + p.ratioPct + "%)";
 }
 
-function aptUnitPlanHTML(c, plans, planIndex, diagramIndex, info) {
+function aptUnitPlanHTML(c, plans, planIndex, diagramIndex, info, opts) {
   var i = Math.min(Math.max(Number(planIndex) || 0, 0), plans.length - 1);
   var p = plans[i];
   var planNote = (info && info.unitPlanNote) ? info.unitPlanNote : "※ 수도·전기·난방 등은 사용량에 따라 달라질 수 있습니다.";
@@ -2762,6 +2781,7 @@ function aptUnitPlanHTML(c, plans, planIndex, diagramIndex, info) {
     (media ? '<p class="apt-diagram-notice apt-unitplan-notice" data-diagram-notice>' + esc(APT_DIAGRAM_NOTICE) + "</p>" : "") +
     '<div class="apt-unitplan-info" data-unitplan-info>' +
       '<div class="apt-unitplan-head"><span class="apt-unitplan-type">' + esc(p.type || "") + " 타입</span>" +
+        ((opts && opts.auto) ? '<span class="apt-unitplan-badge is-auto">매물 면적과 가장 가까운 평형</span>' : "") +
         (p.note ? '<span class="apt-unitplan-badge">' + esc(p.note) + "</span>" : "") +
       "</div>" +
       '<dl class="apt-unitplan-grid">' + grid + "</dl>" +
@@ -2778,42 +2798,47 @@ function aptUnitPlanHTML(c, plans, planIndex, diagramIndex, info) {
 /* 도면 이미지 아래에 항상 붙는 참고용 안내 문구 (이미지가 있는 도면 카드·확대 라이트박스 공통) */
 var APT_DIAGRAM_NOTICE = "※ 본 평면도는 참고용 도면으로, 실제 구조와 다소 다를 수 있습니다.";
 
-function aptDiagramsHTML(c, info) {
+function aptDiagramsHTML(c, info, scope) {
+  scope = scope === "modal" ? "modal" : "card";
+  var st = aptViewStates(scope);
+  var idp = scope === "modal" ? "mapt" : "apt";
   var dgs = (info && Array.isArray(info.diagrams) ? info.diagrams : []).filter(function (d) { return d && d.url; });
   var key = aptInfoKeyOf(c);
-  if (aptDiagramState.key !== key) aptDiagramState = { key: key, index: 0 };
-  if (aptUnitPlanState.key !== key) aptUnitPlanState = { key: key, index: 0 };
+  if (st.diagram.key !== key) { st.diagram.key = key; st.diagram.index = 0; }
+  if (st.plan.key !== key) { st.plan.key = key; st.plan.index = 0; }
   var plans = aptUnitPlansOf(info);
+  /* 모달에서는 매물 면적과 가장 가까운 평형을 자동 선택하고 그 평형에 안내 배지를 붙인다 */
+  var autoIdx = (scope === "modal" && modalAptState.key === key) ? modalAptState.autoPlanIndex : -1;
   if (!dgs.length) {
     /* 도면 이미지 없이 면적·구조 텍스트 정보만 있는 단지(서초·예중파크뷰): 텍스트 카드만 깔끔히 그린다 */
     if (!plans.length) return "";
-    var textIdx = Math.min(Math.max(aptUnitPlanState.index || 0, 0), plans.length - 1);
-    aptUnitPlanState.index = textIdx;
+    var textIdx = Math.min(Math.max(st.plan.index || 0, 0), plans.length - 1);
+    st.plan.index = textIdx;
     return '<div class="apt-diagrams apt-diagrams-text" data-diagrams>' +
       '<div class="apt-diagrams-head">' +
         '<span class="apt-diagrams-title">면적 · 구조 안내</span>' +
         '<span class="apt-diagrams-hint">평형을 눌러 면적과 구조를 확인하세요</span>' +
       "</div>" +
-      aptUnitPlanHTML(c, plans, textIdx, -1, info) +
+      aptUnitPlanHTML(c, plans, textIdx, -1, info, { auto: textIdx === autoIdx }) +
     "</div>";
   }
-  var idx = Math.min(Math.max(aptDiagramState.index || 0, 0), dgs.length - 1);
-  aptDiagramState.index = idx;
+  var idx = Math.min(Math.max(st.diagram.index || 0, 0), dgs.length - 1);
+  st.diagram.index = idx;
   var cur = dgs[idx];
   var isUnitPlans = cur.type === "unitplans" && plans.length > 0;
-  var planIdx = Math.min(Math.max(aptUnitPlanState.index || 0, 0), Math.max(plans.length - 1, 0));
-  aptUnitPlanState.index = planIdx;
+  var planIdx = Math.min(Math.max(st.plan.index || 0, 0), Math.max(plans.length - 1, 0));
+  st.plan.index = planIdx;
   var tabs = dgs.map(function (d, i) {
     var on = i === idx;
-    return '<button type="button" class="apt-diagram-tab' + (on ? " is-active" : "") + '" role="tab" id="apt-dtab-' + i + '" aria-selected="' + on + '" aria-controls="apt-diagram-panel" tabindex="' + (on ? "0" : "-1") + '" data-diagram-tab="' + i + '">' + esc(d.label || "도면") + "</button>";
+    return '<button type="button" class="apt-diagram-tab' + (on ? " is-active" : "") + '" role="tab" id="' + idp + '-dtab-' + i + '" aria-selected="' + on + '" aria-controls="' + idp + '-diagram-panel" tabindex="' + (on ? "0" : "-1") + '" data-diagram-tab="' + i + '">' + esc(d.label || "도면") + "</button>";
   }).join("");
   var panel, caption;
   if (isUnitPlans) {
-    panel = '<div class="apt-diagram-panel" id="apt-diagram-panel" role="tabpanel" aria-labelledby="apt-dtab-' + idx + '" data-diagram-panel>' +
-      (info.kind === "redev" ? redev2UnitPlanHTML(c, plans, planIdx, idx) : aptUnitPlanHTML(c, plans, planIdx, idx, info)) + "</div>";
+    panel = '<div class="apt-diagram-panel" id="' + idp + '-diagram-panel" role="tabpanel" aria-labelledby="' + idp + '-dtab-' + idx + '" data-diagram-panel>' +
+      (info.kind === "redev" ? redev2UnitPlanHTML(c, plans, planIdx, idx, { auto: planIdx === autoIdx }) : aptUnitPlanHTML(c, plans, planIdx, idx, info, { auto: planIdx === autoIdx })) + "</div>";
     caption = "면적별 평면도 · " + (plans[planIdx].type || "") + "타입 · 탭하면 확대";
   } else {
-    panel = '<div class="apt-diagram-panel" id="apt-diagram-panel" role="tabpanel" aria-labelledby="apt-dtab-' + idx + '" data-diagram-panel>' +
+    panel = '<div class="apt-diagram-panel" id="' + idp + '-diagram-panel" role="tabpanel" aria-labelledby="' + idp + '-dtab-' + idx + '" data-diagram-panel>' +
       '<button type="button" class="apt-diagram-open" data-diagram-open="' + idx + '" aria-label="' + esc(c.name + " " + (cur.label || "도면") + " 크게 보기") + '">' +
         '<img class="apt-diagram-img" data-diagram-img src="' + esc(cur.url) + '" alt="' + esc(c.name + " " + (cur.label || "도면")) + '" loading="lazy" decoding="async" draggable="false">' +
         '<span class="apt-diagram-cta" aria-hidden="true">＋ 크게 보기 · 확대</span>' +
@@ -2854,24 +2879,31 @@ function currentAptDiagrams() {
   return { c: c, list: list };
 }
 
-function selectAptDiagram(index) {
-  var cur = currentAptDiagrams();
+function aptDiagramRoot(scope) {
+  return scope === "modal" ? $("#modal-content [data-modal-apt] .apt-diagrams") : $("#apt-info-card .apt-diagrams");
+}
+
+function selectAptDiagram(index, scope) {
+  scope = scope === "modal" ? "modal" : "card";
+  var cur = scope === "modal" ? modalAptDiagrams() : currentAptDiagrams();
   if (!cur.c || !cur.list.length) return;
   index = Math.min(Math.max(Number(index) || 0, 0), cur.list.length - 1);
-  var prev = cur.list[aptDiagramState.index];
+  var st = aptViewStates(scope);
+  var prev = cur.list[st.diagram.index];
   var next = cur.list[index];
   var info = aptInfoOf(cur.c);
   var usesPlans = !!((next && next.type === "unitplans" && aptUnitPlansOf(info).length) || (prev && prev.type === "unitplans" && aptUnitPlansOf(info).length));
-  aptDiagramState = { key: aptInfoKeyOf(cur.c), index: index };
+  st.diagram.key = aptInfoKeyOf(cur.c);
+  st.diagram.index = index;
   if (usesPlans) {
     /* 면적별 평면도 탭은 평형 칩·정보 박스까지 함께 바뀌므로 카드를 다시 그린다 */
-    renderAptInfoCard();
-    var reWrap = $("#apt-info-card .apt-diagrams");
+    if (scope === "modal") renderModalAptSection(); else renderAptInfoCard();
+    var reWrap = aptDiagramRoot(scope);
     var tabBtn = reWrap ? reWrap.querySelector('[data-diagram-tab="' + index + '"]') : null;
     if (tabBtn) tabBtn.focus();
     return;
   }
-  var wrap = $("#apt-info-card .apt-diagrams");
+  var wrap = aptDiagramRoot(scope);
   if (!wrap) return;
   var d = cur.list[index];
   $all("[data-diagram-tab]", wrap).forEach(function (t, i) {
@@ -2881,7 +2913,7 @@ function selectAptDiagram(index) {
     t.setAttribute("tabindex", on ? "0" : "-1");
   });
   var panel = $("[data-diagram-panel]", wrap);
-  if (panel) panel.setAttribute("aria-labelledby", "apt-dtab-" + index);
+  if (panel) panel.setAttribute("aria-labelledby", (scope === "modal" ? "mapt" : "apt") + "-dtab-" + index);
   var openBtn = $("[data-diagram-open]", wrap);
   if (openBtn) {
     openBtn.dataset.diagramOpen = String(index);
@@ -2893,16 +2925,19 @@ function selectAptDiagram(index) {
   if (cap) cap.textContent = (d.label || "도면") + " · 탭하면 확대";
 }
 
-function selectUnitPlan(index) {
-  var c = currentAptInfoComplex();
+function selectUnitPlan(index, scope) {
+  scope = scope === "modal" ? "modal" : "card";
+  var c = scope === "modal" ? modalAptComplexForCurrent() : currentAptInfoComplex();
   if (!c) return;
   var info = aptInfoOf(c);
   var plans = aptUnitPlansOf(info);
   if (!plans.length) return;
   var next = Math.min(Math.max(Number(index) || 0, 0), plans.length - 1);
-  aptUnitPlanState = { key: aptInfoKeyOf(c), index: next };
-  renderAptInfoCard();
-  var wrap = $("#apt-info-card .apt-diagrams");
+  var st = aptViewStates(scope);
+  st.plan.key = aptInfoKeyOf(c);
+  st.plan.index = next;
+  if (scope === "modal") renderModalAptSection(); else renderAptInfoCard();
+  var wrap = aptDiagramRoot(scope);
   var chip = wrap ? wrap.querySelector('[data-unitplan-chip="' + next + '"]') : null;
   if (chip) chip.focus();
 }
@@ -2960,26 +2995,29 @@ function applyDiagramScale(next) {
   vp.scrollTop = Math.max(0, cy * img.offsetHeight - vp.clientHeight / 2);
 }
 
-function openDiagramLightbox(index) {
-  var cur = currentAptDiagrams();
+function openDiagramLightbox(index, scope) {
+  scope = scope === "modal" ? "modal" : "card";
+  var cur = scope === "modal" ? modalAptDiagrams() : currentAptDiagrams();
   var e = diagramEls();
   if (!cur.c || !cur.list.length || !e.modal || !e.img) return;
   var i = Math.min(Math.max(Number(index) || 0, 0), cur.list.length - 1);
   var d = cur.list[i];
   var url = d.url, label = d.label || "단지 도면";
+  var st = aptViewStates(scope);
   if (d.type === "unitplans") {
     /* 면적별 평면도는 현재 선택한 평형의 도면을 크게 연다 */
     var info = aptInfoOf(cur.c);
     var plans = aptUnitPlansOf(info);
     if (plans.length) {
-      var pi = Math.min(Math.max(aptUnitPlanState.index || 0, 0), plans.length - 1);
+      var pi = Math.min(Math.max(st.plan.index || 0, 0), plans.length - 1);
       if (plans[pi] && plans[pi].url) {
         url = plans[pi].url;
         label = (d.label || "면적별 평면도") + " · " + (plans[pi].type || "") + "타입";
       }
     }
   }
-  aptDiagramState = { key: aptInfoKeyOf(cur.c), index: i };
+  st.diagram.key = aptInfoKeyOf(cur.c);
+  st.diagram.index = i;
   diagramZoom = { scale: 1, fit: 1, nw: 0, nh: 0 };
   if (e.title) e.title.textContent = label;
   if (e.sub) e.sub.textContent = cur.c.redev ? "원당2구역 주택재개발정비사업" : cur.c.name + (cur.c.district ? " · " + cur.c.district : "");
@@ -3015,6 +3053,209 @@ function renderAptInfoCard() {
   var info = aptInfoMap[aptInfoKeyOf(c)] || { name: c.name, district: c.district, chips: [] };
   wrap.innerHTML = aptInfoCardHTML(c, info);
   wrap.hidden = false;
+}
+
+/* ── 매물 상세 모달: 단지 정보 · 면적별 구조 · 평면도 자동 연결 ──────────────
+   매물의 카테고리·단지·구역으로 data/apt-complexes.json 의 단지(또는 원당2구역
+   재개발 사업 정보)를 찾아 모달 안에 핵심 요약·해당 평형 평면도를 붙인다.
+   상가·토지·일반 빌라처럼 매칭되는 단지 정보가 없으면 아예 표시하지 않는다. */
+function currentModalListing() {
+  var content = $("#modal-content");
+  if (!content) return null;
+  var id = content.dataset.listingId || "";
+  if (!id) return null;
+  return listings.find(function (x) { return x.id === id; }) || null;
+}
+
+function modalAptComplexOf(l) {
+  if (!l) return null;
+  /* ① 재개발 구역 사업 정보가 있는 구역(현재 원당2구역) — 카테고리와 무관하게 매칭 */
+  if (redevZoneOf(l) === "원당2구역") return REDEV2_COMPLEX;
+  /* ② 입주권·분양권 → 고양더샵포레나(원당1구역) 등 권리 매칭 단지 */
+  if (l.category === "입주권·분양권") {
+    for (var i = 0; i < RIGHTS_COMPLEXES.length; i++) {
+      var rc = RIGHTS_COMPLEXES[i];
+      if (matchesRightsComplex(l, rc.id)) {
+        var rApt = aptComplexByName(rc.label) || aptComplexByName(rc.id);
+        if (rApt) return rApt;
+      }
+    }
+    return null;
+  }
+  /* ③ 아파트만 단지 목록과 매칭한다. 상가·토지·빌라 등은 설명·태그에 단지명이 섞여도 연결하지 않는다 */
+  if (l.category === "아파트") return aptComplexOf(l);
+  return null;
+}
+
+function modalAptComplexForCurrent() {
+  var l = currentModalListing();
+  return l ? modalAptComplexOf(l) : null;
+}
+
+function modalAptDiagrams() {
+  var c = modalAptComplexForCurrent();
+  if (!c || (!c.redev && !aptInfoMap)) return { c: null, list: [] };
+  var info = aptInfoOf(c);
+  var list = (Array.isArray(info.diagrams) ? info.diagrams : []).filter(function (d) { return d && d.url; });
+  return { c: c, list: list };
+}
+
+function aptDefaultDiagramIndex(dgs) {
+  for (var i = 0; i < dgs.length; i++) {
+    if (dgs[i] && dgs[i].type === "unitplans") return i;
+  }
+  return 0;
+}
+
+/* 매물의 전용·공급면적과 가장 가까운 평형(타입) 인덱스 — 없으면 -1 */
+function autoUnitPlanIndexFor(l, plans) {
+  if (!l || !plans || !plans.length) return -1;
+  var ex = Number(l.area) || 0;
+  var sp = Number(l.supplyArea) || 0;
+  if (!(ex > 0) && !(sp > 0)) return -1;
+  var best = -1, bestScore = Infinity;
+  plans.forEach(function (p, i) {
+    var pex = Number(p.exclusiveM2) || 0;
+    var psp = Number(p.supplyM2) || 0;
+    var score = 0, used = false;
+    if (ex > 0 && pex > 0) { score += Math.abs(ex - pex); used = true; }
+    if (sp > 0 && psp > 0) { score += Math.abs(sp - psp); used = true; }
+    if (!used) return;
+    if (score < bestScore - 1e-9) { bestScore = score; best = i; }
+  });
+  return best;
+}
+
+function initModalAptState(l) {
+  var c = modalAptComplexOf(l);
+  modalAptState = { listingId: l ? l.id : "", key: c ? aptInfoKeyOf(c) : "", autoPlanIndex: -1 };
+  modalAptDiagramState.key = "";
+  modalAptDiagramState.index = 0;
+  modalAptPlanState.key = "";
+  modalAptPlanState.index = 0;
+  if (!c) return;
+  var info = aptInfoOf(c);
+  var plans = aptUnitPlansOf(info);
+  var autoIdx = autoUnitPlanIndexFor(l, plans);
+  var dgs = (Array.isArray(info.diagrams) ? info.diagrams : []).filter(function (d) { return d && d.url; });
+  modalAptState.autoPlanIndex = autoIdx;
+  modalAptDiagramState.key = modalAptState.key;
+  modalAptDiagramState.index = aptDefaultDiagramIndex(dgs);
+  modalAptPlanState.key = modalAptState.key;
+  modalAptPlanState.index = autoIdx >= 0 ? autoIdx : 0;
+}
+
+function modalAptAreaText(l) {
+  if (!l) return "";
+  var parts = [];
+  if (Number(l.area) > 0) parts.push("전용 " + formatArea(l.area));
+  if (Number(l.supplyArea) > 0) parts.push("공급 " + formatArea(l.supplyArea));
+  return parts.join(" / ");
+}
+
+function redev2ModalRows(info) {
+  var ov = {}, bd = {};
+  (info.overview || []).forEach(function (r) { ov[r[0]] = r[1]; });
+  (info.building || []).forEach(function (r) { bd[r[0]] = r[1]; });
+  var farBcr = (bd["용적률"] || bd["건폐율"])
+    ? (bd["용적률"] || "") + (bd["건폐율"] ? " / 건폐율 " + bd["건폐율"] : "")
+    : "";
+  return [
+    ["시공사", ov["시공사"]],
+    ["사업시행인가", ov["사업시행인가"]],
+    ["관리처분계획 인가", ov["관리처분계획 인가"]],
+    ["규모", bd["규모"]],
+    ["세대수", bd["세대수"]],
+    ["용적률 · 건폐율", farBcr],
+    ["이주 예정", ov["이주 예정"]]
+  ].filter(function (r) { return r[1]; });
+}
+
+function modalAptCardShellHTML(c, info, rows, plans, kindLabel) {
+  var chips = [];
+  if (c.district === "성사동" || c.district === "주교동") {
+    chips.push('<span class="apt-card-badge">' + esc(c.district) + "</span>");
+  }
+  (info.chips || []).forEach(function (ch) {
+    if (ch) chips.push('<span class="apt-card-chip">' + esc(ch) + "</span>");
+  });
+  var name = c.redev ? (info.name || c.name) : c.name;
+  var autoIdx = modalAptState.key === aptInfoKeyOf(c) ? modalAptState.autoPlanIndex : -1;
+  var hint = "";
+  if (plans.length) {
+    if (autoIdx >= 0 && plans[autoIdx]) {
+      var areaText = modalAptAreaText(currentModalListing());
+      hint = '<p class="modal-apt-auto">' + (areaText ? "매물 면적(" + esc(areaText) + ")과 " : "") +
+        "가장 가까운 <strong>" + esc(plans[autoIdx].type || ("타입 " + (autoIdx + 1))) + " 타입</strong>을 먼저 보여 드려요. 다른 평형은 아래 칩을 눌러 바꿀 수 있어요.</p>";
+    } else {
+      hint = '<p class="modal-apt-auto">아래 칩을 눌러 평형별 면적과 구조를 확인할 수 있어요.</p>';
+    }
+  }
+  return '<div class="modal-apt-head">' +
+      '<h3 class="modal-h3">단지 정보 · 면적별 구조 · 평면도</h3>' +
+      '<span class="modal-apt-sub">' + (c.redev ? "재개발 사업 정보" : "공개 자료 기준") + "</span>" +
+    "</div>" +
+    '<article class="apt-card modal-apt-card" aria-label="' + esc(kindLabel) + '">' +
+      '<div class="apt-card-head">' +
+        '<div class="apt-card-title">' +
+          '<h4 class="apt-card-name">' + esc(name) + "</h4>" +
+          chips.join("") +
+          '<span class="apt-card-tools">' + unitToggleHTML("is-sm") + "</span>" +
+        "</div>" +
+        (info.address ? '<p class="apt-card-addr">' + esc(info.address) + "</p>" : "") +
+        (info.note ? '<p class="apt-card-note">' + esc(info.note) + "</p>" : "") +
+      "</div>" +
+      (rows.length ? '<dl class="apt-card-grid">' + rows.map(function (r) {
+        return '<div class="apt-card-item"><dt>' + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>";
+      }).join("") + "</dl>" : "") +
+      hint +
+      aptDiagramsHTML(c, info, "modal") +
+      '<p class="apt-card-foot">' + esc(c.redev
+        ? "공개 자료 기준 · 실제 계약 전 관리처분계획·감정평가 확인 권장 · 도면은 조합 안내 자료 참고용"
+        : "공개 자료 기준 · 실제 계약 전 건축물대장 확인 권장 · 도면은 현장 브로마이드 참고용") + "</p>" +
+    "</article>";
+}
+
+function modalAptSectionInnerHTML(l) {
+  var c = modalAptComplexOf(l);
+  if (!c) return "";
+  if (c.redev) {
+    var rInfo = REDEV2_INFO;
+    var rRows = redev2ModalRows(rInfo);
+    var rPlans = aptUnitPlansOf(rInfo);
+    var rDgs = (Array.isArray(rInfo.diagrams) ? rInfo.diagrams : []).filter(function (d) { return d && d.url; });
+    if (!rRows.length && !rPlans.length && !rDgs.length) return "";
+    return modalAptCardShellHTML(c, rInfo, rRows, rPlans, rInfo.name + " 사업 정보");
+  }
+  if (aptInfoState !== "ready" || !aptInfoMap) return "";
+  var info = aptInfoMap[aptInfoKeyOf(c)];
+  if (!info) return "";
+  var rows = aptSummaryRows(info);
+  var plans = aptUnitPlansOf(info);
+  var dgs = (Array.isArray(info.diagrams) ? info.diagrams : []).filter(function (d) { return d && d.url; });
+  if (!rows.length && !plans.length && !dgs.length) return "";
+  return modalAptCardShellHTML(c, info, rows, plans, c.name + " 단지 정보");
+}
+
+function renderModalAptSection() {
+  var content = $("#modal-content");
+  var anchor = content ? content.querySelector("[data-modal-apt]") : null;
+  if (!anchor) return;
+  var l = currentModalListing();
+  if (!l) { anchor.hidden = true; anchor.innerHTML = ""; return; }
+  if (modalAptState.listingId !== l.id) initModalAptState(l);
+  var html = modalAptSectionInnerHTML(l);
+  if (!html) { anchor.hidden = true; anchor.innerHTML = ""; return; }
+  anchor.innerHTML = html;
+  anchor.hidden = false;
+}
+
+/* 단지 데이터(apt-complexes.json)가 늦게 도착하면 열린 매물 모달의 단지 섹션도 다시 그린다 */
+function refreshModalAptAfterData() {
+  var modal = $("#listing-modal");
+  if (!modal || !modal.open) return;
+  modalAptState.listingId = "";
+  renderModalAptSection();
 }
 
 function resetFilters() {
@@ -3656,6 +3897,7 @@ function modalHTML(l) {
       '<dl class="modal-specs">' +
         specs.map(function (s) { return "<div><dt>" + esc(s.label) + "</dt><dd>" + esc(s.val) + "</dd></div>"; }).join("") +
       "</dl>" +
+      '<section class="modal-apt" data-modal-apt hidden aria-label="단지 정보 및 평면도"></section>' +
       modalCalcHTML(l) +
       '<h3 class="modal-h3">매물 소개</h3>' +
       '<p class="modal-desc">' + esc(l.description || "자세한 매물 설명은 상담 시 안내해 드립니다.").replace(/\n/g, "<br>") + "</p>" +
@@ -3694,6 +3936,8 @@ function openListing(id) {
   content.dataset.listingId = l.id;
   content.innerHTML = modalHTML(l);
   applyConfig(content);
+  initModalAptState(l);
+  renderModalAptSection();
   setSelectedListing(l.id, { pan: true });
   if (typeof modal.showModal === "function") modal.showModal();
   else modal.setAttribute("open", "");
@@ -4428,6 +4672,13 @@ function bindEvents() {
   }
   if (modalContent) {
     modalContent.addEventListener("click", function (e) {
+      /* 매물 상세 모달 안 '단지 정보 · 면적별 평면도' 탭·평형 칩·도면 확대 */
+      const aptTab = e.target.closest && e.target.closest("[data-modal-apt] [data-diagram-tab]");
+      if (aptTab) { e.preventDefault(); selectAptDiagram(parseInt(aptTab.dataset.diagramTab, 10), "modal"); return; }
+      const aptChip = e.target.closest && e.target.closest("[data-modal-apt] [data-unitplan-chip]");
+      if (aptChip) { e.preventDefault(); selectUnitPlan(parseInt(aptChip.dataset.unitplanChip, 10), "modal"); return; }
+      const aptDiagramOpen = e.target.closest && e.target.closest("[data-modal-apt] [data-diagram-open]");
+      if (aptDiagramOpen) { e.preventDefault(); openDiagramLightbox(parseInt(aptDiagramOpen.dataset.diagramOpen, 10), "modal"); return; }
       const calcChip = e.target.closest("[data-calc-chip]");
       if (calcChip) {
         const calcEl = calcChip.closest("[data-calc]");
@@ -4461,7 +4712,20 @@ function bindEvents() {
       prefillInquiry(selected);
     });
 
-    // 갤러리 스와이프 (모바일)
+    // 단지 도면 탭 키보드 이동 (모달 안) + 갤러리 스와이프 (모바일)
+    modalContent.addEventListener("keydown", function (e) {
+      const tab = e.target.closest && e.target.closest("[data-modal-apt] [data-diagram-tab]");
+      if (!tab) return;
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const cur = modalAptDiagrams();
+      if (!cur.list.length) return;
+      e.preventDefault();
+      let i = parseInt(tab.dataset.diagramTab, 10) + (e.key === "ArrowRight" ? 1 : -1);
+      i = (i + cur.list.length) % cur.list.length;
+      selectAptDiagram(i, "modal");
+      const next = modalContent.querySelector('[data-modal-apt] [data-diagram-tab="' + i + '"]');
+      if (next) next.focus();
+    });
     let galleryTouchX = null;
     let galleryTouchY = null;
     modalContent.addEventListener("touchstart", function (e) {
@@ -4479,9 +4743,11 @@ function bindEvents() {
     }, { passive: true });
   }
 
-  // 상세 모달 갤러리 키보드 이동 (← →)
+  // 상세 모달 갤러리 키보드 이동 (← →) — 도면 확대 라이트박스가 열려 있으면 동작하지 않는다
   document.addEventListener("keydown", function (e) {
     if (!listingModalIsOpen()) return;
+    const dm = $("#diagram-modal");
+    if (dm && dm.open) return;
     if (e.key === "ArrowLeft") { if (stepGallery(-1)) e.preventDefault(); }
     else if (e.key === "ArrowRight") { if (stepGallery(1)) e.preventDefault(); }
   });

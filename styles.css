@@ -1657,3 +1657,26 @@ body.modal-open { overflow: hidden; }
   .calc-grand-total { font-size: 12px; }
   .calc-grand-total strong { font-size: 17px; }
 }
+
+/* ───────────── 매물 상세 모달: 단지 정보 · 면적별 구조 · 평면도 자동 연결 ───────────── */
+.modal-apt { margin: 0 0 18px; }
+.modal-apt[hidden] { display: none; }
+.modal-apt-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.modal-apt-head .modal-h3 { margin: 0; }
+.modal-apt-sub { flex-shrink: 0; font-size: 11px; font-weight: 700; color: var(--gray-500); }
+.modal-apt .apt-card { padding: 15px 15px 10px; border-radius: 14px; box-shadow: none; }
+.modal-apt .apt-card-name { font-size: 17px; }
+.modal-apt .apt-card-grid { margin-top: 11px; }
+.modal-apt-auto {
+  margin: 10px 0 0; padding: 8px 10px; border-radius: 9px;
+  background: rgba(229, 184, 75, .09); border: 1px solid rgba(229, 184, 75, .24);
+  font-size: 11.5px; font-weight: 600; color: #E8D7A6; line-height: 1.5; word-break: keep-all;
+}
+.modal-apt-auto strong { color: var(--gold-light); font-weight: 800; }
+.apt-unitplan-badge.is-auto { color: var(--gold-ink); background: var(--gold); border-color: var(--gold); font-weight: 800; }
+@media (max-width: 720px) {
+  .modal-apt { margin-bottom: 16px; }
+  .modal-apt .apt-card { padding: 13px 12px 9px; }
+  .modal-apt .apt-card-name { font-size: 16px; }
+  .modal-apt-auto { font-size: 11px; }
+}
