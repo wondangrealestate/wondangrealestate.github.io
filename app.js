@@ -2598,16 +2598,30 @@ const REDEV2_PREMIUM = {
     ["매매 호가", "1억 초중반대 ~ 5억 중후반대", "중심 2억 중반대"]
   ],
   rows: [
-    ["46㎡", "3천만원 초중반대", "3천만원 초중반대", "1건"],
-    ["59A", "무피 ~ 7천만원 중반대", "4천만원 초반대", "16/19건"],
-    ["59B", "1천만원 후반 ~ 4천만원 중반대", "2천만원 초반대", "9/10건"],
-    ["74㎡", "무피 ~ 1억원대", "3천만원 초반대", "5/6건"],
-    ["84A", "무피 ~ 5천만원 초반대", "5천만원 초반대", "7/9건"],
-    ["84B", "3천만원 초반 ~ 7천만원 중후반대", "5천만원 초반대", "11/13건"]
+    ["46㎡", "3천만원 초중반대", "3천만원 초중반대"],
+    ["59A", "무피 ~ 7천만원 중반대", "4천만원 초반대"],
+    ["59B", "1천만원 후반 ~ 4천만원 중반대", "2천만원 초반대"],
+    ["74㎡", "무피 ~ 1억원대", "3천만원 초반대"],
+    ["84A", "무피 ~ 5천만원 초반대", "5천만원 초반대"],
+    ["84B", "3천만원 초반 ~ 7천만원 중후반대", "5천만원 초반대"]
+  ],
+  guide: [
+    ["무피 · 초기투자금", "감정가(권리가액)가 큰 매물은 총 매매가격 자체가 높아 프리미엄이 낮거나 무피로 형성되는 편입니다. 반대로 초기 투자금이 낮은 매물일수록 프리미엄이 상대적으로 높게 형성되는 경향이 있습니다."],
+    ["비례율과 감정가", "향후 확정 비례율에 따라, 비례율이 낮아질 경우 감정가가 낮은 매물이 상대적으로 유리하고, 비례율이 높아질 경우 감정가가 높은 매물이 유리한 구조입니다."]
   ],
   notes: [
     "※ 단순 호가 참고 자료로, 권리가액·대지지분·임대차 조건·급매 여부에 따라 실제 거래가는 달라집니다. 정확한 매물·실투자금 상담은 원당공인중개사사무소(031-965-4999)로 문의해 주세요."
   ]
+};
+/* 교통여건 · 고양은평선 — 공개 자료 기준 */
+const REDEV2_TRANSPORT = {
+  rows: [
+    ["기존 철도망", "수도권 전철 3호선 원당역 생활권 · 재개통 교외선 원릉역 인접"],
+    ["고양은평선 광역철도(추진 중)", "고양시청역(예정)~화정~창릉지구~서울 6호선 새절역 연결 (총 15㎞, 8개 정거장 · 2024.12 대광위 기본계획 승인, 총사업비 약 1조 7,167억원)"],
+    ["기대 효과", "2027년 착공 · 2031년 개통 목표 추진 (개통 시 고양시청역~새절역 버스 약 50분 → 20분대 단축 기대)"],
+    ["주변 주거 환경", "원당1구역(고양더샵포레나 2,601세대, 2028.02 입주 예정) · 원당4구역 신축 주거벨트 인접"]
+  ],
+  note: "※ 노선·역 위치·착공 및 개통 시기는 사업 추진 과정과 행정절차에 따라 변경될 수 있습니다."
 };
 
 function redev2Pyeong(m2) { return Math.round((Number(m2) / SQM_PER_PYEONG) * 100) / 100; }
@@ -2673,17 +2687,36 @@ function redev2PremiumHTML() {
       '<span class="redev2-sum-m">' + esc(r[2]) + "</span></div>";
   }).join("");
   var rows = p.rows.map(function (r) {
-    return '<tr><th scope="row">' + esc(r[0]) + "</th><td>" + esc(r[1]) + '</td><td class="redev2-price">' + esc(r[2]) + "</td><td>" + esc(r[3]) + "</td></tr>";
+    return '<tr><th scope="row">' + esc(r[0]) + "</th><td>" + esc(r[1]) + '</td><td class="redev2-price">' + esc(r[2]) + "</td></tr>";
+  }).join("");
+  var guide = p.guide.map(function (g) {
+    return '<div class="redev2-box-item"><dt>' + esc(g[0]) + "</dt><dd>" + esc(g[1]) + "</dd></div>";
   }).join("");
   return '<section class="redev2-sec">' +
     '<h4 class="redev2-h">타입별 프리미엄(P) 시세 참고</h4>' +
     '<p class="redev2-sub">' + esc(p.basis) + "</p>" +
     '<div class="redev2-sum">' + sum + "</div>" +
     '<div class="redev2-table-wrap" tabindex="0" role="region" aria-label="타입별 프리미엄(P) 시세 표">' +
-      '<table class="redev2-table redev2-table-premium"><thead><tr><th>타입</th><th>P 범위</th><th>중심대</th><th>건수</th></tr></thead>' +
+      '<table class="redev2-table redev2-table-premium"><thead><tr><th>타입</th><th>P 범위</th><th>중심대</th></tr></thead>' +
       "<tbody>" + rows + "</tbody></table></div>" +
+    '<div class="redev2-box redev2-guide" role="group" aria-label="프리미엄 · 비례율 참고">' +
+      '<p class="redev2-box-h">프리미엄 · 비례율 참고</p>' +
+      '<dl class="redev2-box-list">' + guide + "</dl>" +
+    "</div>" +
     p.notes.map(function (n) { return '<p class="redev2-note">' + esc(n) + "</p>"; }).join("") +
     "</section>";
+}
+function redev2TransportHTML() {
+  var t = REDEV2_TRANSPORT;
+  var items = t.rows.map(function (r) {
+    return '<div class="redev2-box-item"><dt>' + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>";
+  }).join("");
+  return '<section class="redev2-sec">' +
+    '<h4 class="redev2-h">교통여건 · 고양은평선</h4>' +
+    '<div class="redev2-box redev2-transport" role="group" aria-label="교통여건 · 고양은평선">' +
+      '<dl class="redev2-box-list">' + items + "</dl>" +
+    "</div>" +
+    '<p class="redev2-note">' + esc(t.note) + "</p></section>";
 }
 function redev2CardHTML(c) {
   var info = REDEV2_INFO;
@@ -2701,6 +2734,7 @@ function redev2CardHTML(c) {
   html += redev2SectionHTML("사업 개요", info.overview);
   html += redev2ScheduleHTML();
   html += redev2PremiumHTML();
+  html += redev2TransportHTML();
   html += redev2SectionHTML("건축계획", info.building, info.buildingNote);
   html += redev2SupplyHTML();
   html += aptDiagramsHTML(c, info);
