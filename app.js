@@ -52,7 +52,7 @@ const SITE_CONFIG = {
 
   // 구글 시트 연동: 「원당공인중개사사무소 매물관리 (법정표시양식)」 시트의 매물목록 탭 CSV 주소.
   // (시트 공유: 링크가 있는 모든 사람 보기 전용 — 시트를 고치면 홈페이지에 바로 반영됩니다.)
-  googleSheetCsvUrl: "https://docs.google.com/spreadsheets/d/1Exutqklug51PzJQA0RTFlYzXt-WHkQek2dR0IxtkWvw/gviz/tq?tqx=out:csv&sheet=%EB%A7%A4%EB%AC%BC%EB%AA%A9%EB%A1%9D"
+  googleSheetCsvUrl: "https://docs.google.com/spreadsheets/d/1Exutqklug51PzJQA0RTFlYzXt-WHkQek2dR0IxtkWvw/gviz/tq?tqx=out:csv&headers=1&sheet=%EB%A7%A4%EB%AC%BC%EB%AA%A9%EB%A1%9D"
 };
 
 /* ───────────────────────── 2. 공통 상수 ───────────────────────── */
@@ -837,10 +837,12 @@ function detailSpecItems(l) {
   const landAreaVal = effectiveLandArea(l);
   if (supplyAreaVal) add(supplyAreaLabel(l), formatArea(supplyAreaVal));
   if (landAreaVal) add("대지면적", formatArea(landAreaVal));
-  /* 재개발·입주권(또는 값이 입력된 매물)의 감정가 · 권리가 · 프리미엄 (추측값 없음 — 시트에 값이 있을 때만 노출) */
+  /* 재개발·입주권(또는 값이 입력된 매물)의 감정가 · 권리가 · 프리미엄 (추측값 없음 — 시트에 값이 있을 때만 노출)
+     입주권 전용 4항목 블록(modal-rights)이 표시되는 매물은 같은 값이 겹치지 않게 아래 항목을 뺀다 */
+  const rightsDedicated = rightsPriceItems(l).length > 0;
   add("감정가", formatRedevMoney(l.appraisalPrice));
   add("권리가", formatRedevMoney(l.rightValue));
-  add("프리미엄", formatRedevMoney(l.premiumPrice));
+  if (!rightsDedicated) add("프리미엄", formatRedevMoney(l.premiumPrice));
   add("층수", floorText(l));
   add("방 수", l.rooms > 0 ? l.rooms + "개" : l.roomsText);
   add("욕실 수", l.baths > 0 ? l.baths + "개" : l.bathsText);
@@ -852,7 +854,7 @@ function detailSpecItems(l) {
   add("입주가능일", prettyDateText(l.moveInDate));
   add("난방방식", l.heating);
   add("권리금", formatPremiumText(l.premium));
-  add("융자금", l.loan);
+  if (!rightsDedicated) add("융자금", l.loan);
   add("위반건축물 여부", l.violation);
   add("옵션", l.options);
   add("현관구조", l.entranceType);
@@ -868,7 +870,7 @@ function detailSpecItems(l) {
 /* 상세 모달 스펙: 기본 정보 + 법정 표시사항 전체 */
 function modalSpecItems(l) {
   return [
-    { label: "카테고리", val: l.category },
+    { label: "카테고리", val: categoryLabel(l) },
     { label: "거래 유형", val: l.transaction === "단기임대" ? "단기임대(월세)" : l.transaction },
     { label: "지역", val: l.location }
   ].concat(detailSpecItems(l));
@@ -1110,11 +1112,15 @@ const HEADER_ALIASES = {
   appraisalPrice: ["감정가", "감정평가액", "종전자산감정가", "appraisalprice", "appraisal"],
   rightValue: ["권리가", "권리가액", "rightvalue"],
   premiumPrice: ["프리미엄", "피", "p", "premiumprice", "redevpremium"],
+  /* 입주권·분양권 전용 금액: 조합원 분양가 · 중도금 · 융자(이주비대출 등) — 프리미엄은 premiumPrice 재사용 */
+  memberPrice: ["조합원분양가", "조합원분양가격", "조합분양가", "memberprice", "membersaleprice"],
+  midPay: ["중도금", "납부중도금", "기납부중도금", "승계중도금", "중도금대출", "midpay", "middlepayment"],
+  rightsLoan: ["융자", "입주권융자", "승계융자", "rightsloan"],
   price: ["매매가", "가격", "price", "매매가격", "전세가"],
   deposit: ["보증금", "deposit"],
   rent: ["월세", "rent", "monthly", "monthlyrent", "월세금액"],
   premium: ["권리금", "premium", "keymoney"],
-  loan: ["융자금", "융자", "대출", "근저당", "loan"],
+  loan: ["융자금", "대출", "근저당", "loan"],
   floor: ["해당층", "층수", "층", "floor"],
   totalFloors: ["총층수", "총층", "totalfloors", "totalfloor", "건물층수"],
   rooms: ["방수", "방", "rooms", "room"],
@@ -1537,6 +1543,9 @@ function mapSheetRow(raw) {
     appraisalPrice: parsePriceOrText(row.appraisalPrice),
     rightValue: parsePriceOrText(row.rightValue),
     premiumPrice: parsePriceOrText(row.premiumPrice),
+    memberPrice: parsePriceOrText(row.memberPrice),
+    midPay: parsePriceOrText(row.midPay),
+    rightsLoan: parsePriceOrText(row.rightsLoan),
     floor: (row.floor || "").trim(),
     totalFloors: totalFloorsNum,
     rooms: isFinite(roomsNum) ? roomsNum : 0,
@@ -1778,6 +1787,49 @@ function matchesRedevZone(l, zoneId) {
   return redevZoneOf(l) === zoneId;
 }
 
+/* 입주권·분양권 중 '조합원 입주권' 매물 표기:
+   시트 카테고리 값(드롭다운 고정 목록 '입주권·분양권')은 그대로 두고,
+   특징(태그)에 '입주권'이 있거나 입주권 전용 금액(조합원 분양가·중도금·융자)이 입력된 매물은
+   화면에 '입주권'으로만 표시한다. (다른 카테고리 매물에는 적용하지 않는다) */
+function isOccupancyRights(l) {
+  if (!l || l.category !== "입주권·분양권") return false;
+  const tags = l.tags || [];
+  for (var i = 0; i < tags.length; i++) {
+    if (String(tags[i]).trim() === "입주권") return true;
+  }
+  return !!(l.memberPrice || l.midPay || l.rightsLoan);
+}
+function categoryLabel(l) {
+  return isOccupancyRights(l) ? "입주권" : String((l && l.category) || "");
+}
+
+/* 입주권 전용 4항목(조합원 분양가·프리미엄·중도금·융자) — 값이 있는 입주권 매물에만 표시 */
+function rightsPriceItems(l) {
+  if (!l || l.category !== "입주권·분양권") return [];
+  const items = [];
+  const add = function (label, val) {
+    const s = String(val == null ? "" : val).trim();
+    if (s) items.push({ label: label, val: s });
+  };
+  add("조합원 분양가", formatRedevMoney(l.memberPrice));
+  add("프리미엄", formatRedevMoney(l.premiumPrice));
+  add("중도금", formatRedevMoney(l.midPay));
+  add("융자", formatRedevMoney(l.rightsLoan));
+  return items;
+}
+function modalRightsHTML(l) {
+  const items = rightsPriceItems(l);
+  if (!items.length) return "";
+  return '<section class="modal-rights" aria-label="입주권 분양 조건">' +
+    '<div class="modal-rights-grid">' +
+      items.map(function (it) {
+        return '<div class="modal-rights-card"><span class="modal-rights-label">' + esc(it.label) + '</span><strong class="modal-rights-val">' + esc(it.val) + '</strong></div>';
+      }).join("") +
+    '</div>' +
+    '<p class="modal-rights-note">※ 중도금은 승계되는 중도금 대출 금액, 융자는 이주비대출 기준입니다.</p>' +
+  '</section>';
+}
+
 /* 재개발 구역명은 카드·상세 배지(pill-zone)로 따로 보여주므로 #태그 목록에서는 뺀다 */
 function listingTagsForDisplay(l) {
   return (l.tags || []).filter(function (t) {
@@ -1951,7 +2003,7 @@ function cardHTML(l) {
       "</div>" +
       '<div class="card-body">' +
         '<div class="badge-row">' +
-          '<span class="pill pill-cat">' + esc(l.category) + "</span>" +
+          '<span class="pill pill-cat">' + esc(categoryLabel(l)) + "</span>" +
           '<span class="pill pill-tx pill-tx-' + txKey(l.transaction) + '">' + esc(l.transaction) + "</span>" +
           (zoneId ? '<span class="pill pill-zone">' + esc(zoneId) + "</span>" : "") +
         "</div>" +
@@ -3882,7 +3934,7 @@ function modalHTML(l) {
     modalMediaHTML(l, meta) +
     '<div class="modal-body">' +
       '<div class="badge-row">' +
-        '<span class="pill pill-cat">' + esc(l.category) + "</span>" +
+        '<span class="pill pill-cat">' + esc(categoryLabel(l)) + "</span>" +
         '<span class="pill pill-tx pill-tx-' + txKey(l.transaction) + '">' + esc(l.transaction) + "</span>" +
         (redevZoneOf(l) ? '<span class="pill pill-zone">' + esc(redevZoneOf(l)) + "</span>" : "") +
         '<span class="modal-id">매물번호 ' + esc(l.id) + "</span>" +
@@ -3894,6 +3946,7 @@ function modalHTML(l) {
         (price.sub ? '<span class="price-sub">' + price.sub + "</span>" : "") +
       "</div>" +
       '<div class="modal-unit-row">' + unitToggleHTML("is-sm") + "</div>" +
+      modalRightsHTML(l) +
       '<dl class="modal-specs">' +
         specs.map(function (s) { return "<div><dt>" + esc(s.label) + "</dt><dd>" + esc(s.val) + "</dd></div>"; }).join("") +
       "</dl>" +
@@ -4100,8 +4153,8 @@ function initLeafletMap() {
 function pinIconHTML(l, active) {
   const meta = CATEGORY_META[l.category] || { key: "apt" };
   const label = pinPriceLabel(l);
-  return '<button type="button" class="map-pin pin-' + meta.key + (active ? " is-active" : "") + '" data-map-open="' + esc(l.id) + '" aria-label="' + esc(l.title + " · " + l.category + " " + label + " · 상세 보기") + '">' +
-    '<span class="map-pin-cat">' + esc(l.category) + '</span><span class="map-pin-price">' + esc(label) + "</span></button>";
+  return '<button type="button" class="map-pin pin-' + meta.key + (active ? " is-active" : "") + '" data-map-open="' + esc(l.id) + '" aria-label="' + esc(l.title + " · " + categoryLabel(l) + " " + label + " · 상세 보기") + '">' +
+    '<span class="map-pin-cat">' + esc(categoryLabel(l)) + '</span><span class="map-pin-price">' + esc(label) + "</span></button>";
 }
 
 function makePinIcon(l, active) {
@@ -4143,7 +4196,7 @@ function fitListingMap(latlngs) {
 }
 
 function estimatePinWidth(l) {
-  const cat = String(l.category || "");
+  const cat = categoryLabel(l);
   const price = pinPriceLabel(l);
   const w = Math.max(cat.length * 8.8, price.length * 7.0) + 18;
   return Math.max(44, Math.min(86, w));
@@ -4254,7 +4307,7 @@ function updateLeafletMarkers(locs, opts) {
       bubblingMouseEvents: false,
       riseOnHover: true,
       zIndexOffset: active ? 1000 : 300,
-      title: l.title + " · " + l.category + " " + pinPriceLabel(l)
+      title: l.title + " · " + categoryLabel(l) + " " + pinPriceLabel(l)
     });
     marker.addTo(listingMarkerLayer);
     listingMarkers[l.id] = marker;
@@ -4286,8 +4339,8 @@ function renderFallbackMap(locs) {
     const c = x.c;
     const left = 8 + ((c.lng - minLng) / (maxLng - minLng)) * 84;
     const top = 12 + ((maxLat - c.lat) / (maxLat - minLat)) * 78;
-    return '<button type="button" class="map-pin mini-pin pin-' + ((CATEGORY_META[l.category] || {}).key || "apt") + (state.selectedId === l.id ? " is-active" : "") + '" style="left:' + left.toFixed(1) + '%;top:' + top.toFixed(1) + '%" data-map-open="' + esc(l.id) + '" aria-label="' + esc(l.title + " · " + l.category + " " + pinPriceLabel(l) + " · 상세 보기") + '">' +
-      '<span class="map-pin-cat">' + esc(l.category) + '</span><span class="map-pin-price">' + esc(pinPriceLabel(l)) + "</span></button>";
+    return '<button type="button" class="map-pin mini-pin pin-' + ((CATEGORY_META[l.category] || {}).key || "apt") + (state.selectedId === l.id ? " is-active" : "") + '" style="left:' + left.toFixed(1) + '%;top:' + top.toFixed(1) + '%" data-map-open="' + esc(l.id) + '" aria-label="' + esc(l.title + " · " + categoryLabel(l) + " " + pinPriceLabel(l) + " · 상세 보기") + '">' +
+      '<span class="map-pin-cat">' + esc(categoryLabel(l)) + '</span><span class="map-pin-price">' + esc(pinPriceLabel(l)) + "</span></button>";
   }).join("");
 }
 
