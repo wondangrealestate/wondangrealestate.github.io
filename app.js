@@ -2798,6 +2798,20 @@ const SKY_GUIDE = {
     ["추가분담금 · 환급금 정산 특약", "조합원 물건은 청산 시 추가분담금·환급금 귀속 주체를 계약서 특약으로 명확히 기재합니다.", ""],
     ["대출 · 전세 참고", "입주 당시 협약은행 후취담보 잔금대출이 실행된 세대가 많으나, 등기 전 신규 일반 주담대·대환은 제한될 수 있습니다. 2025.6.28 시행 대출규제에 따라 수도권·규제지역은 '소유권 이전 조건부 전세대출'이 제한됩니다. 다만 기존 세입자 전세보증금 승계 매매는 가능하며, 집주인 후취담보 대출을 갚는 조건의 전세대출(상환 조건부)은 미등기 상태라 은행·보증기관 사전 확인이 필요합니다.", ""]
   ],
+  prices: {
+    label: "시세 · 실거래 참고",
+    cols: ["타입", "매물 시세(구간)", "최근 실거래"],
+    rows: [
+      ["35㎡", "3억 후반 ~ 4억", "2억 4,400 (2023.08 · 분양권)"],
+      ["47㎡", "매물 없음", "실거래 없음"],
+      ["59A", "7억 중반 ~ 8억 (조합원 표기 7억 중후반 ~ 8억)", "6억 9,000 (2026.12)"],
+      ["59B", "7억 초중반 ~ 8억", "6억 6,000 (2024.11)"],
+      ["74㎡", "8억 중반대", "7억 (2026.04 · 입주권)"],
+      ["84A", "8억 후반 ~ 10억", "8억 후반 (2026.11)"],
+      ["84B", "매물 없음", "실거래 없음"]
+    ],
+    note: "호가·실거래 참고용이며 동·층·향·옵션·계약 조건에 따라 다를 수 있습니다. 2026-12-11 이전고시 후 일반 아파트 매매 기준."
+  },
   foot: "※ 위 내용은 공식 고시와 일반 실무 기준을 바탕으로 한 참고 안내이며, 확정 등기 일정·대출·세무·정산 조건은 계약 전 조합·법무사·은행·세무사 확인이 필요합니다."
 };
 function isSkyeelComplex(c) {
@@ -2823,6 +2837,91 @@ function skyGuideHTML() {
     '<p class="redev2-sub sky-guide-sub sky-guide-check-h">매매 · 전세 시 꼭 확인하세요</p>' +
     '<div class="redev2-box sky-guide-box sky-guide-check" role="group" aria-label="매매 · 전세 시 꼭 확인하세요">' +
       '<dl class="redev2-box-list">' + checks + "</dl></div>" +
+    '<p class="redev2-sub sky-guide-sub">' + esc(g.prices.label) + "</p>" +
+    '<div class="redev2-table-wrap" tabindex="0" role="region" aria-label="스카이엘 타입별 시세 · 실거래 참고 표">' +
+      '<table class="redev2-table redev2-table-price"><thead><tr><th>' + esc(g.prices.cols[0]) + "</th><th>" + esc(g.prices.cols[1]) + "</th><th>" + esc(g.prices.cols[2]) + "</th></tr></thead><tbody>" +
+      g.prices.rows.map(function (r) {
+        return '<tr><th scope="row">' + esc(r[0]) + "</th><td>" + esc(r[1]) + '</td><td class="redev2-price">' + esc(r[2]) + "</td></tr>";
+      }).join("") + "</tbody></table></div>" +
+    '<p class="redev2-note">' + esc(g.prices.note) + "</p>" +
+    '<p class="redev2-note sky-guide-foot">' + esc(g.foot) + "</p>" +
+    "</section>";
+}
+
+/* ── 고양더샵포레나 (원당1구역) 시세 · 프리미엄(P) · 실거래 참고 ─────────────
+   2026-12-25 기준 · 공개 매물 호가(매물 설명문 표기 기준)와 공개 실거래 자료를
+   구간 표기로 정리. '입주권·분양권 → 고양더샵포레나' 단지 정보 카드와 해당 매물
+   상세 모달의 단지 정보 섹션에 같은 내용을 붙인다. */
+const FORENA_COMPLEX_KEY = "주교동::고양더샵포레나";
+const FORENA_PRICE = {
+  title: "고양더샵포레나 (원당1구역) 시세 · 프리미엄(P) · 실거래 참고",
+  basis: "2026-12-25 기준",
+  member: {
+    label: "조합원 입주권",
+    sub: "매물 설명문에 조합원·입주권이 표기된 21건 기준 (표본)",
+    cols: ["타입", "매물 시세(구간)", "P 범위(구간)"],
+    rows: [
+      [["59A", "12건"], "4억 후반 ~ 5억 중반대", "7천만원대 ~ 1억원대 (중심 9천만원대 중후반)"],
+      [["74B", "3건"], "5억 중반 ~ 6억 중반대", "1억원 (1건 표기)"],
+      [["84B", "3건"], "6억 중후반대", "1억 2천만원대 ~ 1억 3천만원대"],
+      [["74A", "1건"], "5억 후반대", "1억 1천만원"],
+      [["84A", "1건"], "7억 초반대", "표기 없음"],
+      [["46", "1건"], "3억 후반대", "8천만원"]
+    ],
+    note: "설명문에 표기가 없는 물건은 조합원·일반분양을 추정하지 않고 미표기로 두었습니다. 청약홈 공급 유형(2025.04.29 공고)상 74A·84A·84B는 전량 조합원 물량(일반분양 0세대), 39·46·59A·59B·74B(1세대)는 조합원·일반분양 혼재 단지입니다."
+  },
+  general: {
+    label: "일반분양권",
+    sub: "매물 설명문에 일반분양·일분이 표기된 11건 기준",
+    cols: ["타입", "분양가/호가(구간)", "P 범위(구간)"],
+    rows: [
+      [["59A", "3건"], "6억 초중반 ~ 6억 후반대", "협의 1건 · 표기 없음 2건"],
+      [["59B", "3건"], "6억 초반대", "무피 2건 · 표기 없음 1건"],
+      [["46", "3건"], "3억 후반 ~ 4억 중반대", "무피 1건 · 표기 없음 2건"],
+      [["39", "2건"], "3억 중후반대", "500만원 1건 · 표기 없음 1건"]
+    ],
+    note: "일반분양 분양 최고가(공고): 39 3억 4,400 · 46 3억 8,200 · 59A 6억 4,700 · 59B 6억 2,500 · 74B 6억 3,900."
+  },
+  trade: {
+    label: "실거래가 참고",
+    sub: "국토부 입주권·분양권 신고 기준 최근 3년 61건(2026년 41 · 2025년 20)",
+    cols: ["타입", "최근 실거래", "2026년 평균"],
+    rows: [
+      ["59㎡", "4억 7,205 (2026.12 · 59A) / 5억 1,438 (2026.11 · 59B)", "5억 1천 초반대"],
+      ["74㎡", "6억 1,233 (2026.11)", "6억 5천 중반대"],
+      ["84㎡", "6억 8,138 (2026.11)", "6억 8천 후반대"],
+      ["46㎡", "4억 37 (2026.09 · 분양권)", "거래 1건"]
+    ],
+    note: "3년 최고 7억 6,312(84㎡, 2025.11) · 평당 중앙 2,786만원."
+  },
+  foot: "2026-12-25 기준 · 참고용(호가는 중개사 기재값, 입주권/분양권 구분은 매물 설명문·공고 유형 기준). 실제 거래 시 조합·은행·현장 확인 필수."
+};
+function isForenaComplex(c) {
+  return !!c && !c.redev && aptInfoKeyOf(c) === FORENA_COMPLEX_KEY;
+}
+function forenaPriceTableHTML(t) {
+  var rows = t.rows.map(function (r) {
+    var head = Array.isArray(r[0])
+      ? '<th scope="row">' + esc(r[0][0]) + '<span class="redev2-py">' + esc(r[0][1]) + "</span></th>"
+      : '<th scope="row">' + esc(r[0]) + "</th>";
+    return "<tr>" + head + "<td>" + esc(r[1]) + '</td><td class="redev2-price">' + esc(r[2]) + "</td></tr>";
+  }).join("");
+  return '<p class="redev2-sub sky-guide-sub">' + esc(t.label) + "</p>" +
+    '<p class="redev2-sub sky-guide-subisin">' + esc(t.sub) + "</p>" +
+    '<div class="redev2-table-wrap" tabindex="0" role="region" aria-label="' + esc(t.label) + ' 시세 표">' +
+      '<table class="redev2-table redev2-table-price"><thead><tr><th>' + esc(t.cols[0]) + "</th><th>" + esc(t.cols[1]) + "</th><th>" + esc(t.cols[2]) + "</th></tr></thead><tbody>" + rows + "</tbody></table></div>" +
+    (t.note ? '<p class="redev2-note">' + esc(t.note) + "</p>" : "");
+}
+function forenaGuideHTML() {
+  var g = FORENA_PRICE;
+  return '<section class="redev2-sec sky-guide forena-guide" aria-label="' + esc(g.title) + '">' +
+    '<div class="sky-guide-head">' +
+      '<h4 class="redev2-h sky-guide-title">' + esc(g.title) + "</h4>" +
+      '<span class="sky-guide-basis">' + esc(g.basis) + "</span>" +
+    "</div>" +
+    forenaPriceTableHTML(g.member) +
+    forenaPriceTableHTML(g.general) +
+    forenaPriceTableHTML(g.trade) +
     '<p class="redev2-note sky-guide-foot">' + esc(g.foot) + "</p>" +
     "</section>";
 }
@@ -2849,7 +2948,7 @@ function aptViewStates(scope) {
 function loadAptInfo() {
   if (aptInfoPromise) return aptInfoPromise;
   aptInfoState = "loading";
-  aptInfoPromise = fetch("data/apt-complexes.json?v=20261225-1305", { cache: "force-cache" })
+  aptInfoPromise = fetch("data/apt-complexes.json?v=20261225-1725", { cache: "force-cache" })
     .then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
@@ -2933,6 +3032,7 @@ function aptInfoCardHTML(c, info) {
     html += '<p class="apt-card-empty">상세정보 확인 중입니다. 전화/문자로 문의 주세요.</p>';
   }
   if (isSkyeelComplex(c)) html += skyGuideHTML();
+  if (isForenaComplex(c)) html += forenaGuideHTML();
   html += aptDiagramsHTML(c, info);
   html += '<p class="apt-card-foot">공개 자료 기준 · 실제 계약 전 건축물대장 확인 권장 · 도면은 현장 브로마이드 참고용</p></article>';
   return html;
@@ -3428,6 +3528,7 @@ function modalAptCardShellHTML(c, info, rows, plans, kindLabel) {
         return '<div class="apt-card-item"><dt>' + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>";
       }).join("") + "</dl>" : "") +
       (isSkyeelComplex(c) ? skyGuideHTML() : "") +
+      (isForenaComplex(c) ? forenaGuideHTML() : "") +
       hint +
       aptDiagramsHTML(c, info, "modal") +
       '<p class="apt-card-foot">' + esc(c.redev
