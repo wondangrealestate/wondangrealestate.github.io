@@ -1,7 +1,7 @@
 {
  "meta": {
-  "updated": "2026-12-24",
-  "source": "공개 자료 기준 — 국토교통부 건축물대장·공동주택관리정보시스템(K-apt)·실거래가 공개자료, 각 단지 공개 정보 종합(아파트손품 평형별 세대수·단지정보, 당근부동산·내집스캔·KB부동산·부동산지인·부피디·청약홈, 고양시 아파트 사용검사일 공개데이터), H님 매물 시트(아파트 23건) 기입값 — 2026-12-23 정밀 보강(사용승인일·면적타입·주차·난방·건설사) · 2026-12-23 4개 대단지 도면(단지배치도·동·호수 배치도·면적별 평면도·조감도) 추가 · 2026-12-23 래미안휴레스트 11개·원당e편한세상 7개 평형 평면도(고화질 사진 판독) 교체 · 2026-12-24 주교동 5개 단지(벽산·서초·예중파크뷰·우림·우인아크리움빌) 면적·구조 자료 정리 — 평면도 6장(벽산 3·우림 1·우인 2) 정보 연계, 서초·예중파크뷰는 면적·구조 안내표만 등록 · 2026-12-24 우인아크리움빌 상세정보(사용자 확인: 마상로57번길 114·2005.5.17·302대·7층/20층·상우종합건설) 반영, 5개 단지의 면적·구조 안내 이미지 탭 제거(서초·예중파크뷰는 텍스트 정보만) · 2026-12-24 우인아크리움빌 빈 항목 공개자료 보강(개별난방·도시가스, 용적률 248.4%·건폐율 18.51%(K-apt), 299세대·3개동, 건축물대장 기준 지하 2층·최고 20층(101·103동 20층·102동 18층), 원당역 도보 약 34분·직선 약 1.54km) · 2026-12-24 신원당 1·2·3·5·6·7·8·9단지 8개 단지 평면도 21장(유형별 공급·전용면적/전용률/구조/세대수) 정보 연계 — 단지 면적 정보표 판독 기준, 유형별 세대수 합계는 8개 단지 모두 단지 세대수와 일치(동문 354·태영2 500·동신3 495·대명5 512·태영6 604·동신7 390·삼보8 480·태영9 500) · 2026-12-24 성사동·주교동 41개 단지 면적·구조 안내표 일괄 등록(평형 타입별 공급·전용면적/전용률/구조/세대수/현관구조 — 공개 자료(알동산·KB부동산·아파트손품·부피디 등) 기준, 평면도 도면 없이 텍스트 정보만 표시)",
+  "updated": "2026-12-25",
+  "source": "공개 자료 기준 — 국토교통부 건축물대장·공동주택관리정보시스템(K-apt)·실거래가 공개자료, 각 단지 공개 정보 종합(아파트손품 평형별 세대수·단지정보, 당근부동산·내집스캔·KB부동산·부동산지인·부피디·청약홈, 고양시 아파트 사용검사일 공개데이터), H님 매물 시트(아파트 23건) 기입값 — 2026-12-23 정밀 보강(사용승인일·면적타입·주차·난방·건설사) · 2026-12-23 4개 대단지 도면(단지배치도·동·호수 배치도·면적별 평면도·조감도) 추가 · 2026-12-23 래미안휴레스트 11개·원당e편한세상 7개 평형 평면도(고화질 사진 판독) 교체 · 2026-12-24 주교동 5개 단지(벽산·서초·예중파크뷰·우림·우인아크리움빌) 면적·구조 자료 정리 — 평면도 6장(벽산 3·우림 1·우인 2) 정보 연계, 서초·예중파크뷰는 면적·구조 안내표만 등록 · 2026-12-24 우인아크리움빌 상세정보(사용자 확인: 마상로57번길 114·2005.5.17·302대·7층/20층·상우종합건설) 반영, 5개 단지의 면적·구조 안내 이미지 탭 제거(서초·예중파크뷰는 텍스트 정보만) · 2026-12-24 우인아크리움빌 빈 항목 공개자료 보강(개별난방·도시가스, 용적률 248.4%·건폐율 18.51%(K-apt), 299세대·3개동, 건축물대장 기준 지하 2층·최고 20층(101·103동 20층·102동 18층), 원당역 도보 약 34분·직선 약 1.54km) · 2026-12-24 신원당 1·2·3·5·6·7·8·9단지 8개 단지 평면도 21장(유형별 공급·전용면적/전용률/구조/세대수) 정보 연계 — 단지 면적 정보표 판독 기준, 유형별 세대수 합계는 8개 단지 모두 단지 세대수와 일치(동문 354·태영2 500·동신3 495·대명5 512·태영6 604·동신7 390·삼보8 480·태영9 500) · 2026-12-24 성사동·주교동 41개 단지 면적·구조 안내표 일괄 등록(평형 타입별 공급·전용면적/전용률/구조/세대수/현관구조 — 공개 자료(알동산·KB부동산·아파트손품·부피디 등) 기준, 평면도 도면 없이 텍스트 정보만 표시) · 2026-12-25 명지캐럿86(도면 4·외관 1)·대동피렌체(도면 2·외관 1)·세창짜임(도면 4·외관 1)·세띠앙(도면 2·외관 1)·성사동 장미(도면 2)·하림이벨리지타운(외관 1) 도면·외관 사진 19장 연계(H님 제공 이미지, 긴 변 1400px 이하 최적화) — 명지캐럿86 4개 타입 합계 86세대·세창짜임 도면 4개 타입 99세대 일치, 대동피렌체·세창짜임·세띠앙·장미는 일부 타입 평면도 도면 미등록 안내",
   "disclaimer": "공개 자료 기준 · 실제 계약 전 건축물대장 확인 권장 · 면적타입은 전용면적(㎡) 기준"
  },
  "complexes": {
@@ -438,6 +438,18 @@
     98.5,
     118.9
    ],
+   "diagrams": [
+    {
+     "type": "unitplans",
+     "label": "면적별 평면도",
+     "url": "images/complexes/carat86/plan-106.jpg"
+    },
+    {
+     "type": "exterior",
+     "label": "단지 외관",
+     "url": "images/complexes/carat86/exterior.jpg"
+    }
+   ],
    "unitPlans": [
     {
      "type": "106",
@@ -450,7 +462,8 @@
      "households": "32세대",
      "entrance": "계단식 구조",
      "avgMaintenanceFee": "추후 기입",
-     "note": ""
+     "note": "",
+     "url": "images/complexes/carat86/plan-106.jpg"
     },
     {
      "type": "119",
@@ -463,7 +476,8 @@
      "households": "1세대",
      "entrance": "계단식 구조",
      "avgMaintenanceFee": "추후 기입",
-     "note": ""
+     "note": "",
+     "url": "images/complexes/carat86/plan-119.jpg"
     },
     {
      "type": "123",
@@ -476,7 +490,8 @@
      "households": "32세대",
      "entrance": "계단식 구조",
      "avgMaintenanceFee": "추후 기입",
-     "note": ""
+     "note": "",
+     "url": "images/complexes/carat86/plan-123.jpg"
     },
     {
      "type": "149",
@@ -489,10 +504,10 @@
      "households": "21세대",
      "entrance": "계단식 구조",
      "avgMaintenanceFee": "추후 기입",
-     "note": ""
+     "note": "",
+     "url": "images/complexes/carat86/plan-149.jpg"
     }
-   ],
-   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
+   ]
   },
   "성사동::미도5차(1,2동)": {
    "name": "미도5차(1,2동)",
@@ -1267,6 +1282,18 @@
     84.6,
     138.8
    ],
+   "diagrams": [
+    {
+     "type": "unitplans",
+     "label": "면적별 평면도",
+     "url": "images/complexes/settiang/plan-101.jpg"
+    },
+    {
+     "type": "exterior",
+     "label": "단지 외관",
+     "url": "images/complexes/settiang/exterior.jpg"
+    }
+   ],
    "unitPlans": [
     {
      "type": "101",
@@ -1279,7 +1306,8 @@
      "households": "50세대",
      "entrance": "복합식 구조",
      "avgMaintenanceFee": "추후 기입",
-     "note": ""
+     "note": "",
+     "url": "images/complexes/settiang/plan-101.jpg"
     },
     {
      "type": "155A",
@@ -1292,7 +1320,8 @@
      "households": "2세대",
      "entrance": "복합식 구조",
      "avgMaintenanceFee": "추후 기입",
-     "note": ""
+     "note": "",
+     "url": "images/complexes/settiang/plan-155a.jpg"
     },
     {
      "type": "156B",
@@ -1321,7 +1350,7 @@
      "note": ""
     }
    ],
-   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
+   "unitPlanNote": "※ 156B(2세대)·160(1세대) 타입은 평면도 도면 미확보 — 면적·구조 정보만 표시합니다."
   },
   "성사동::세현": {
    "name": "세현",
@@ -2352,6 +2381,13 @@
     66.4,
     70.4
    ],
+   "diagrams": [
+    {
+     "type": "unitplans",
+     "label": "면적별 평면도",
+     "url": "images/complexes/jangmi/plan-50.jpg"
+    }
+   ],
    "unitPlans": [
     {
      "type": "50",
@@ -2364,7 +2400,8 @@
      "households": "94세대",
      "entrance": "복도식 구조",
      "avgMaintenanceFee": "추후 기입",
-     "note": ""
+     "note": "",
+     "url": "images/complexes/jangmi/plan-50.jpg"
     },
     {
      "type": "57",
@@ -2403,7 +2440,8 @@
      "households": "80세대",
      "entrance": "복도식 구조",
      "avgMaintenanceFee": "추후 기입",
-     "note": ""
+     "note": "",
+     "url": "images/complexes/jangmi/plan-68.jpg"
     },
     {
      "type": "72",
@@ -2445,7 +2483,7 @@
      "note": ""
     }
    ],
-   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
+   "unitPlanNote": "※ 57(30세대)·59(1세대)·72(30세대)·79(10세대)·84(5세대) 타입은 평면도 도면 미확보 — 면적·구조 정보만 표시합니다."
   },
   "성사동::하림이벨리지타운(주상복합)": {
    "name": "하림이벨리지타운(주상복합)",
@@ -2465,6 +2503,13 @@
    ],
    "areaTypes": [
     84.4
+   ],
+   "diagrams": [
+    {
+     "type": "exterior",
+     "label": "단지 외관",
+     "url": "images/complexes/eveliz/exterior.jpg"
+    }
    ],
    "unitPlans": [
     {
@@ -3275,6 +3320,18 @@
     85.0,
     92.5
    ],
+   "diagrams": [
+    {
+     "type": "unitplans",
+     "label": "면적별 평면도",
+     "url": "images/complexes/sechang/plan-96.jpg"
+    },
+    {
+     "type": "exterior",
+     "label": "단지 외관",
+     "url": "images/complexes/sechang/exterior.jpg"
+    }
+   ],
    "unitPlans": [
     {
      "type": "96",
@@ -3287,7 +3344,8 @@
      "households": "55세대",
      "entrance": "계단식 구조",
      "avgMaintenanceFee": "추후 기입",
-     "note": ""
+     "note": "",
+     "url": "images/complexes/sechang/plan-96.jpg"
     },
     {
      "type": "106A",
@@ -3313,7 +3371,8 @@
      "households": "11세대",
      "entrance": "계단식 구조",
      "avgMaintenanceFee": "추후 기입",
-     "note": ""
+     "note": "",
+     "url": "images/complexes/sechang/plan-106b.jpg"
     },
     {
      "type": "115A",
@@ -3326,7 +3385,8 @@
      "households": "22세대",
      "entrance": "계단식 구조",
      "avgMaintenanceFee": "추후 기입",
-     "note": ""
+     "note": "",
+     "url": "images/complexes/sechang/plan-115a.jpg"
     },
     {
      "type": "116B",
@@ -3339,10 +3399,11 @@
      "households": "11세대",
      "entrance": "계단식 구조",
      "avgMaintenanceFee": "추후 기입",
-     "note": ""
+     "note": "",
+     "url": "images/complexes/sechang/plan-116b.jpg"
     }
    ],
-   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
+   "unitPlanNote": "※ 106A(10세대) 타입은 평면도 도면 미확보 — 면적·구조 정보만 표시합니다."
   },
   "주교동::나라블루팰리스": {
    "name": "나라블루팰리스",
@@ -3492,6 +3553,18 @@
     84.8,
     110.8
    ],
+   "diagrams": [
+    {
+     "type": "unitplans",
+     "label": "면적별 평면도",
+     "url": "images/complexes/firenze/plan-113b.jpg"
+    },
+    {
+     "type": "exterior",
+     "label": "단지 외관",
+     "url": "images/complexes/firenze/exterior.jpg"
+    }
+   ],
    "unitPlans": [
     {
      "type": "113A",
@@ -3517,7 +3590,8 @@
      "households": "32세대",
      "entrance": "계단식 구조",
      "avgMaintenanceFee": "추후 기입",
-     "note": ""
+     "note": "",
+     "url": "images/complexes/firenze/plan-113b.jpg"
     },
     {
      "type": "113C",
@@ -3543,7 +3617,8 @@
      "households": "32세대",
      "entrance": "계단식 구조",
      "avgMaintenanceFee": "추후 기입",
-     "note": ""
+     "note": "",
+     "url": "images/complexes/firenze/plan-113d.jpg"
     },
     {
      "type": "147E",
@@ -3559,7 +3634,7 @@
      "note": ""
     }
    ],
-   "unitPlanNote": "※ 평면도 도면 미확보 — 공개 자료의 면적·구조 정보만 표시합니다."
+   "unitPlanNote": "※ 113A(30세대)·113C(30세대)·147E(2세대) 타입은 평면도 도면 미확보 — 면적·구조 정보만 표시합니다."
   },
   "주교동::더포레": {
    "name": "더포레",

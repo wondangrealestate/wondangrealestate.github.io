@@ -1081,6 +1081,7 @@ body.modal-open { overflow: hidden; }
 
 /* ───────────── 단지 도면 뷰어 (단지 정보 카드 내) ───────────── */
 .apt-diagrams { margin-top: 12px; padding-top: 11px; border-top: 1px solid rgba(255, 255, 255, .1); }
+.apt-diagrams-text { margin-top: 12px; padding-top: 11px; border-top: 1px solid rgba(255, 255, 255, .1); }
 .apt-diagrams-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 10px; margin-bottom: 8px; }
 .apt-diagrams-title { font-size: 12.5px; font-weight: 800; color: var(--gold); letter-spacing: .01em; line-height: 1.4; }
 .apt-diagrams-hint { font-size: 11px; font-weight: 500; color: #9BA0AD; line-height: 1.45; word-break: keep-all; }

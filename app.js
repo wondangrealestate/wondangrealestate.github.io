@@ -2849,7 +2849,7 @@ function aptViewStates(scope) {
 function loadAptInfo() {
   if (aptInfoPromise) return aptInfoPromise;
   aptInfoState = "loading";
-  aptInfoPromise = fetch("data/apt-complexes.json?v=20261224-2300", { cache: "force-cache" })
+  aptInfoPromise = fetch("data/apt-complexes.json?v=20261225-1305", { cache: "force-cache" })
     .then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
@@ -3050,6 +3050,20 @@ function aptDiagramsHTML(c, info, scope) {
     "</div>";
     caption = (cur.label || "도면") + " · 탭하면 확대";
   }
+  /* 도면 탭에 면적별 평면도가 없고 unitPlans 텍스트 정보만 있는 단지(외관 사진만 있는 단지):
+     도면 아래에 '면적 · 구조 안내' 텍스트 카드를 이어서 보여 준다 */
+  var areaTextBlock = "";
+  if (plans.length && !dgs.some(function (d) { return d.type === "unitplans"; })) {
+    var areaIdx = Math.min(Math.max(st.plan.index || 0, 0), plans.length - 1);
+    st.plan.index = areaIdx;
+    areaTextBlock = '<div class="apt-diagrams-text" data-diagrams-text>' +
+      '<div class="apt-diagrams-head">' +
+        '<span class="apt-diagrams-title">면적 · 구조 안내</span>' +
+        '<span class="apt-diagrams-hint">평형을 눌러 면적과 구조를 확인하세요</span>' +
+      "</div>" +
+      aptUnitPlanHTML(c, plans, areaIdx, -1, info, { auto: areaIdx === autoIdx }) +
+    "</div>";
+  }
   return '<div class="apt-diagrams" data-diagrams>' +
     '<div class="apt-diagrams-head">' +
       '<span class="apt-diagrams-title">' + (info.kind === "redev" ? "사업 자료 · 도면" : "단지 도면") + "</span>" +
@@ -3059,6 +3073,7 @@ function aptDiagramsHTML(c, info, scope) {
     panel +
     '<p class="apt-diagram-caption" data-diagram-caption>' + esc(caption) + "</p>" +
     (isUnitPlans ? "" : '<p class="apt-diagram-notice" data-diagram-notice>' + esc(APT_DIAGRAM_NOTICE) + "</p>") +
+    areaTextBlock +
   "</div>";
 }
 
