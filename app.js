@@ -2779,6 +2779,54 @@ function redev2UnitPlanHTML(c, plans, planIndex, diagramIndex, opts) {
   "</div>";
 }
 
+/* ── 원당역 롯데캐슬 스카이엘 (원당4구역) 안내 ──────────────────────────────
+   2026-12-25 기준 · 고양시 고시 제2026-339호(2026.12.11 이전고시) 등 공식 고시와
+   일반 실무 기준 참고 안내. '아파트 → 원당역롯데캐슬스카이엘' 단지 정보 카드와
+   해당 단지 매물 상세 모달의 단지 정보 섹션에 같은 내용을 붙인다. */
+const SKY_COMPLEX_KEY = "성사동::원당역롯데캐슬스카이엘";
+const SKY_GUIDE = {
+  title: "원당역 롯데캐슬 스카이엘 (원당4구역) 안내",
+  basis: "2026-12-25 기준",
+  basics: [
+    ["사업 진행 현황", "2026.08.28 준공인가 완료 · 2026.12.11 이전고시 완료(고양시 고시 제2026-339호) · 현재 소유권이전등기 대기 중(통상 이전고시 후 1~3개월, 2027년 1~3월 예상)"],
+    ["단지 기본 개요", "총 1,236세대 · 지하 6층~지상 36층, 11개 동 · 세대당 주차 1.30대 · 전용 35·47·59㎡(일반분양 포함) / 74·84㎡(조합원 물량)"],
+    ["교통 · 입지", "3호선 원당역 역세권 · 고양은평선(고양시청역 예정, 2027년 착공·2031년 개통 목표 — 변동 가능) 수혜 기대"]
+  ],
+  checks: [
+    ["등기 전 · 후 거래 구분", "등기 전에는 조합원·일반분양 물건을 구분해 거래합니다. 등기 완료 후에는 조합 해산 전이라도 일반 아파트 매매로 거래되며, 조합원 지위는 자동 승계되지 않습니다.", "대법원 2024.4.25. 선고 2022두52874"],
+    ["12·11 이전고시 이후 2회 등기 안내", "원칙상 매도인 명의 보존(이전)등기 후 매수인 이전등기(2회)로 진행되며, 별도 합의가 없으면 각자 자기 등기 비용을 부담합니다.", "12·11 이전 명의변경 완료 승계 건은 1회 등기 / 도시정비법 제86조 제2항·부동산등기선례 제202001-4호"],
+    ["추가분담금 · 환급금 정산 특약", "조합원 물건은 청산 시 추가분담금·환급금 귀속 주체를 계약서 특약으로 명확히 기재합니다.", ""],
+    ["대출 · 전세 참고", "입주 당시 협약은행 후취담보 잔금대출이 실행된 세대가 많으나, 등기 전 신규 일반 주담대·대환은 제한될 수 있습니다. 2025.6.28 시행 대출규제에 따라 수도권·규제지역은 '소유권 이전 조건부 전세대출'이 제한되므로, 기존 세입자 승계나 상환 조건부 전세대출 취급 여부는 은행 사전 확인이 필요합니다.", ""]
+  ],
+  foot: "※ 위 내용은 공식 고시와 일반 실무 기준을 바탕으로 한 참고 안내이며, 확정 등기 일정·대출·세무·정산 조건은 계약 전 조합·법무사·은행·세무사 확인이 필요합니다."
+};
+function isSkyeelComplex(c) {
+  return !!c && !c.redev && aptInfoKeyOf(c) === SKY_COMPLEX_KEY;
+}
+function skyGuideHTML() {
+  var g = SKY_GUIDE;
+  var basic = g.basics.map(function (r) {
+    return '<div class="redev2-box-item"><dt>' + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>";
+  }).join("");
+  var checks = g.checks.map(function (r) {
+    return '<div class="redev2-box-item"><dt>' + esc(r[0]) + "</dt><dd>" + esc(r[1]) +
+      (r[2] ? ' <span class="sky-guide-cite">(' + esc(r[2]) + ")</span>" : "") + "</dd></div>";
+  }).join("");
+  return '<section class="redev2-sec sky-guide" aria-label="' + esc(g.title) + '">' +
+    '<div class="sky-guide-head">' +
+      '<h4 class="redev2-h sky-guide-title">' + esc(g.title) + "</h4>" +
+      '<span class="sky-guide-basis">' + esc(g.basis) + "</span>" +
+    "</div>" +
+    '<p class="redev2-sub sky-guide-sub">기본 현황</p>' +
+    '<div class="redev2-box sky-guide-box" role="group" aria-label="기본 현황">' +
+      '<dl class="redev2-box-list">' + basic + "</dl></div>" +
+    '<p class="redev2-sub sky-guide-sub sky-guide-check-h">매매 · 전세 시 꼭 확인하세요</p>' +
+    '<div class="redev2-box sky-guide-box sky-guide-check" role="group" aria-label="매매 · 전세 시 꼭 확인하세요">' +
+      '<dl class="redev2-box-list">' + checks + "</dl></div>" +
+    '<p class="redev2-note sky-guide-foot">' + esc(g.foot) + "</p>" +
+    "</section>";
+}
+
 /* ── 아파트 '단지 정보 카드' (단지 선택 시 '단지 선택' 바 아래 표시) ──────────
    data/apt-complexes.json 을 한 번만 불러와 캐시한다.
    파일이 없거나 오류가 나도 사이트는 평소대로 정상 동작한다. */
@@ -2884,6 +2932,7 @@ function aptInfoCardHTML(c, info) {
   } else {
     html += '<p class="apt-card-empty">상세정보 확인 중입니다. 전화/문자로 문의 주세요.</p>';
   }
+  if (isSkyeelComplex(c)) html += skyGuideHTML();
   html += aptDiagramsHTML(c, info);
   html += '<p class="apt-card-foot">공개 자료 기준 · 실제 계약 전 건축물대장 확인 권장 · 도면은 현장 브로마이드 참고용</p></article>';
   return html;
@@ -3363,6 +3412,7 @@ function modalAptCardShellHTML(c, info, rows, plans, kindLabel) {
       (rows.length ? '<dl class="apt-card-grid">' + rows.map(function (r) {
         return '<div class="apt-card-item"><dt>' + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>";
       }).join("") + "</dl>" : "") +
+      (isSkyeelComplex(c) ? skyGuideHTML() : "") +
       hint +
       aptDiagramsHTML(c, info, "modal") +
       '<p class="apt-card-foot">' + esc(c.redev
