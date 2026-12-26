@@ -817,9 +817,9 @@ function prettyDateText(v) {
 
 function detailSpecItems(l) {
   const items = [];
-  const add = function (label, val) {
+  const add = function (label, val, note) {
     const s = val == null ? "" : String(val).trim();
-    if (s) items.push({ label: label, val: s });
+    if (s) items.push({ label: label, val: s, note: note ? String(note).trim() : "" });
   };
   if (l.complexOrZone) {
     const label = l.category === "아파트" ? "단지명" : (l.category === "재개발" ? "구역" : (l.category === "LH·GH 전세" ? "임대유형" : "구역·단지"));
@@ -831,6 +831,8 @@ function detailSpecItems(l) {
     add("사업 단계", redevZoneInfo.status);
   }
   add("소재지", l.address);
+  /* 고양더샵포레나(원당1구역) — 기존 주택 철거 후 토지 상태 (2026-12-26 H님 요청) */
+  if (isTheSharpForenaListing(l)) add("현재 지목 · 용도지역", "대지 · 제2종일반주거지역", "기존 주택 철거로 토지 상태");
   add("건축물 용도", l.buildingUse);
   add("전용면적", l.area ? formatArea(l.area) : "");
   const supplyAreaVal = effectiveSupplyArea(l);
@@ -4391,7 +4393,7 @@ function modalHTML(l) {
       '<div class="modal-unit-row">' + unitToggleHTML("is-sm") + "</div>" +
       modalRightsHTML(l) +
       '<dl class="modal-specs">' +
-        specs.map(function (s) { return "<div><dt>" + esc(s.label) + "</dt><dd>" + esc(s.val) + "</dd></div>"; }).join("") +
+        specs.map(function (s) { return "<div><dt>" + esc(s.label) + "</dt><dd>" + esc(s.val) + (s.note ? '<span class="spec-note">' + esc(s.note) + "</span>" : "") + "</dd></div>"; }).join("") +
       "</dl>" +
       '<section class="modal-apt" data-modal-apt hidden aria-label="단지 정보 및 평면도"></section>' +
       modalCalcHTML(l) +
