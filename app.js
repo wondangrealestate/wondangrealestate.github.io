@@ -833,6 +833,13 @@ function detailSpecItems(l) {
   add("소재지", l.address);
   /* 고양더샵포레나(원당1구역) — 기존 주택 철거 후 토지 상태 (2026-12-26 H님 요청) */
   if (isTheSharpForenaListing(l)) add("현재 지목 · 용도지역", "대지 · 제2종일반주거지역", "기존 주택 철거로 토지 상태");
+  /* 고양더샵포레나 입주권 — 초기투자금 · 예상 추가분담금 (설명문 금액에서 자동 계산, 2026-12-26 H님 요청) */
+  if (isTheSharpForenaListing(l)) {
+    const forenaInv = parseTheSharpInitialInvestment(l);
+    if (forenaInv) add("입주권 초기투자금", forenaMoneyValue(forenaInv.total), forenaInv.breakdown + " · 실제 금액은 납부 확인서·비례율·사업 진행에 따라 달라질 수 있음");
+    const forenaExtra = parseTheSharpExtraContribution(l);
+    if (forenaExtra) add("예상 추가분담금", forenaMoneyValue(forenaExtra.total), "조합원 분양가 " + calcComma(forenaExtra.memberPrice) + "원 - 권리가액 " + calcComma(forenaExtra.rights) + "원 · 비례율·사업 진행에 따라 달라질 수 있음");
+  }
   add("건축물 용도", l.buildingUse);
   add("전용면적", l.area ? formatArea(l.area) : "");
   const supplyAreaVal = effectiveSupplyArea(l);
@@ -4098,6 +4105,144 @@ function parseRightsDealExample(l) {
 
 function isTheSharpForenaListing(l) {
   return !!(l && l.category === "입주권·분양권" && matchesRightsComplex(l, "고양더샵포레나"));
+}
+
+/* 금액 표기: 만원 단위로 떨어지면 "1억 1,000만원"·"1,649만원", 아니면 "51,486,884원" (입주권 초기투자금 계산식용) */
+function forenaMoneyText(won) {
+  const n = Math.round(Number(won));
+  if (!isFinite(n) || n < 0) return "";
+  if (n % 10000 !== 0) return calcComma(n) + "원";
+  const man = n / 10000;
+  const eok = Math.floor(man / 10000);
+  const rest = man % 10000;
+  let s = "";
+  if (eok) s += calcComma(eok) + "억";
+  if (rest) s += (s ? " " : "") + calcComma(rest) + "만";
+  return (s || "0") + "원";
+}
+
+function forenaMoneyValue(won) {
+  const m = formatCalcMoney(won);
+  return m.exact ? m.main + " (" + m.exact + ")" : m.main;
+}
+
+/* 고양더샵포레나 입주권 — 설명문의 '■ 입주권 초기 투자금' 블록을 읽어 계산.
+   권리가액 + 프리미엄 + 분양계약금 + 옵션계약금(있으면) - 이주비대출(기본·추가 또는 한 줄).
+   설명문에 합계가 적혀 있으면 계산값과 같을 때만 사용하고, 다르거나 못 읽으면 null(오계산 금지). */
+function parseTheSharpInitialInvestment(l) {
+  if (!isTheSharpForenaListing(l)) return null;
+  const desc = String((l && l.description) || "");
+  const secM = desc.match(/■[^\n]*초기\s*투자금[^\n]*\n([\s\S]*?)(?=\n\s*■|\n\s*▣|$)/);
+  if (!secM) return null;
+  const sec = secM[1];
+  const grab = function (re) {
+    const mm = sec.match(re);
+    if (!mm) return NaN;
+    return parseWonText(mm[1].slice(0, 60));
+  };
+  const rights = grab(/^[ \t]*[+\-]?\s*권리가액\s*[:：]\s*([^\n]+)/m);
+  const premium = grab(/^[ \t]*[+\-]?\s*프리미엄\s*[:：]\s*([^\n]+)/m);
+  const contractPay = grab(/^[ \t]*[+\-]?\s*분양\s*계약금(?:\s*\([^)]*\))?\s*[:：]\s*([^\n]+)/m);
+  if (!isFinite(rights) || rights <= 0) return null;
+  if (!isFinite(premium) || premium < 0) return null;
+  if (!isFinite(contractPay) || contractPay <= 0) return null;
+  let optionPay = 0, optionLabel = "";
+  const optM = sec.match(/^[ \t]*[+\-]?\s*옵션\s*(?:계약금|가|비)?\s*(?:\(([^)]*)\))?\s*[:：]\s*([^\n]+)/m);
+  if (optM) {
+    optionPay = parseWonText(optM[2].slice(0, 60));
+    if (!isFinite(optionPay) || optionPay < 0) return null;
+    const inner = String(optM[1] || "").replace(/\s+/g, " ").trim();
+    if (inner) optionLabel = /계약금/.test(inner) ? "옵션(" + inner + ")" : "옵션(계약금 " + inner + ")";
+    else optionLabel = "옵션계약금";
+  }
+  let basicLoan = NaN, extraLoan = NaN, oneLoan = NaN;
+  const loanVal = function (v) {
+    const s = String(v || "").replace(/^\s*[:：]\s*/, "").trim().slice(0, 40);
+    let n = parseWonText(s);
+    if (!isFinite(n) && /^[\d,.]+$/.test(s)) n = Math.round(parseFloat(s.replace(/,/g, "")) * 10000);
+    return (isFinite(n) && n >= 0) ? n : NaN;
+  };
+  /* 한 줄에 "이주비대출(기본 4,450만원 + 추가 4,400만원)" 처럼 적힌 경우 */
+  const splitM = sec.match(/이주비\s*(?:대출)?[^\n]*?\(\s*기본\s*([^+)\n]+?)\s*(?:\+|,)?\s*추가\s*([^)\n]+?)\s*\)/);
+  if (splitM) {
+    basicLoan = loanVal(splitM[1]);
+    extraLoan = loanVal(splitM[2]);
+    if (!isFinite(basicLoan) || !isFinite(extraLoan)) return null;
+  }
+  const loanLines = sec.match(/^[ \t]*[+\-]?\s*(?:기본\s*이주비|추가\s*이주비|이주비\s*대출|이주비)[^\n]*$/gm) || [];
+  for (let i = 0; i < loanLines.length; i++) {
+    const rawLine = loanLines[i].trim().replace(/^[+\-]\s*/, "");
+    if (/^기본\s*이주비/.test(rawLine)) {
+      const v = loanVal(rawLine.replace(/^기본\s*이주비\s*/, ""));
+      if (!isFinite(v)) return null;
+      basicLoan = v;
+    } else if (/^추가\s*이주비/.test(rawLine)) {
+      const v = loanVal(rawLine.replace(/^추가\s*이주비\s*/, ""));
+      if (!isFinite(v)) return null;
+      extraLoan = v;
+    } else if (!splitM) {
+      const v = loanVal(rawLine.replace(/^이주비\s*대출\s*|^이주비\s*/, ""));
+      if (!isFinite(v)) return null;
+      oneLoan = v;
+    }
+  }
+  let loanTotal = 0, baseLoan = 0, addLoan = 0, loanSplit = false;
+  if (isFinite(basicLoan) || isFinite(extraLoan)) {
+    baseLoan = isFinite(basicLoan) ? basicLoan : 0;
+    addLoan = isFinite(extraLoan) ? extraLoan : 0;
+    loanTotal = baseLoan + addLoan;
+    loanSplit = true;
+  } else if (isFinite(oneLoan)) {
+    loanTotal = oneLoan;
+  }
+  let stated = NaN;
+  const sumM = sec.match(/^[ \t]*(?:합계|총액|총\s*합계)\s*[:：]\s*([^\n]+)/m);
+  if (sumM) stated = parseWonText(sumM[1].slice(0, 60));
+  else {
+    const firstM = sec.match(/^[ \t]*(\d[\d,]*\s*원[^\n]*)/m);
+    if (firstM) stated = parseWonText(firstM[1]);
+  }
+  const total = rights + premium + contractPay + optionPay - loanTotal;
+  if (!(total > 0)) return null;
+  if (isFinite(stated) && Math.abs(stated - total) > 1) return null;
+  const steps = ["권리가액 " + forenaMoneyText(rights), "프리미엄 " + forenaMoneyText(premium), "분양계약금 " + forenaMoneyText(contractPay)];
+  if (optionPay > 0) steps.push((optionLabel || "옵션계약금") + " " + forenaMoneyText(optionPay));
+  let breakdown = steps.join(" + ");
+  if (loanTotal > 0) {
+    breakdown += " - 이주비대출 " + forenaMoneyText(loanTotal);
+    if (loanSplit) {
+      breakdown += " (기본 " + forenaMoneyText(baseLoan);
+      if (addLoan > 0) breakdown += " + 추가 " + forenaMoneyText(addLoan);
+      breakdown += ")";
+    }
+  }
+  return { total: total, breakdown: breakdown };
+}
+
+/* 고양더샵포레나 입주권 — 예상 추가분담금 = 조합원 분양가 - 권리가액 */
+function parseTheSharpExtraContribution(l) {
+  if (!isTheSharpForenaListing(l)) return null;
+  const desc = String((l && l.description) || "");
+  const grab = function (re) {
+    const mm = desc.match(re);
+    if (!mm) return NaN;
+    return parseWonText(mm[1].slice(0, 60));
+  };
+  const rights = grab(/권리가액\s*[:：]\s*([^\n]+)/);
+  if (!isFinite(rights) || rights <= 0) return null;
+  let memberPrice = grab(/조합원\s*분양가\s*[:：]\s*([^\n]+)/);
+  if (!isFinite(memberPrice) || memberPrice <= 0) {
+    const mp = Number(l.memberPrice);
+    memberPrice = isFinite(mp) && mp > 0 ? mp * 10000 : NaN;
+  }
+  if (!isFinite(memberPrice) || memberPrice <= rights) return null;
+  const total = memberPrice - rights;
+  const estM = desc.match(/추가\s*분담금[^\n]*\n[ \t]*([\d,]+\s*원)/);
+  if (estM) {
+    const stated = parseWonText(estM[1]);
+    if (isFinite(stated) && Math.abs(stated - total) > 1) return null;
+  }
+  return { memberPrice: memberPrice, rights: rights, total: total };
 }
 
 function accWonText(won) {
