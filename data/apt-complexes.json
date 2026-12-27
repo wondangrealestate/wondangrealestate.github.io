@@ -3147,8 +3147,8 @@
     "2028년 2월 입주 예정"
    ],
    "areaTypes": [
-    39.95,
-    46.85,
+    39.94,
+    46.84,
     59.99,
     74.99,
     84.99
@@ -3167,7 +3167,7 @@
     {
      "type": "unitplans",
      "label": "면적별 평면도",
-     "url": "images/complexes/thesharp/plan-59a.jpg"
+     "url": "images/complexes/thesharp/plan-39.jpg"
     },
     {
      "type": "aerial",
@@ -3176,6 +3176,34 @@
     }
    ],
    "unitPlans": [
+    {
+     "type": "39",
+     "supplyM2": 55.56,
+     "exclusiveM2": 39.94,
+     "supplyPyeong": 16.81,
+     "exclusivePyeong": 12.08,
+     "ratioPct": 72,
+     "layout": "방 1개, 욕실 1개",
+     "households": "55세대",
+     "entrance": "계단식",
+     "avgMaintenanceFee": "미등기(건설 중 신축) · 확인 불가",
+     "note": "",
+     "url": "images/complexes/thesharp/plan-39.jpg"
+    },
+    {
+     "type": "46",
+     "supplyM2": 64.42,
+     "exclusiveM2": 46.84,
+     "supplyPyeong": 19.49,
+     "exclusivePyeong": 14.17,
+     "ratioPct": 73,
+     "layout": "방 2개, 욕실 1개",
+     "households": "140세대",
+     "entrance": "계단식",
+     "avgMaintenanceFee": "미등기(건설 중 신축) · 확인 불가",
+     "note": "",
+     "url": "images/complexes/thesharp/plan-46.jpg"
+    },
     {
      "type": "59A",
      "supplyM2": 82.6462,
@@ -3260,8 +3288,7 @@
      "note": "",
      "url": "images/complexes/thesharp/plan-84b.jpg"
     }
-   ],
-   "unitPlanNote": "※ 39타입(264세대)·46타입(140세대)은 도면 미등록 상태입니다."
+   ]
   },
   "주교동::고양원당줌시티(도시형)": {
    "name": "고양원당줌시티(도시형)",

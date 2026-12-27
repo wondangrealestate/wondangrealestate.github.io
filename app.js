@@ -2956,7 +2956,7 @@ function aptViewStates(scope) {
 function loadAptInfo() {
   if (aptInfoPromise) return aptInfoPromise;
   aptInfoState = "loading";
-  aptInfoPromise = fetch("data/apt-complexes.json?v=20261225-1750", { cache: "force-cache" })
+  aptInfoPromise = fetch("data/apt-complexes.json?v=20261227-1215", { cache: "force-cache" })
     .then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
