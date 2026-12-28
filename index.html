@@ -46,7 +46,8 @@
   <!-- 웹폰트: Pretendard (CDN) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="styles.css?v=20261228-2036">
+  <link rel="stylesheet" href="styles.css?v=20261229-0735">
+  <link rel="stylesheet" href="columns/columns.css?v=20261229-0735">
 
   <!-- 구조화 데이터: RealEstateAgent (구글/네이버 검색 노출용) -->
   <script type="application/ld+json" id="structured-data">
@@ -263,6 +264,7 @@
 
     <nav class="main-nav" aria-label="주요 메뉴">
       <a href="#listings">매물검색</a>
+      <a href="columns/">원당 칼럼</a>
       <a href="#services">전문분야</a>
       <a href="#process">이용절차</a>
       <a href="#contact">상담문의</a>
@@ -283,6 +285,7 @@
 
   <nav class="mobile-nav" id="mobile-nav" aria-label="모바일 메뉴" hidden>
     <a href="#listings">매물검색</a>
+    <a href="columns/">원당 칼럼</a>
     <a href="#services">전문분야</a>
     <a href="#process">이용절차</a>
     <a href="#contact">상담문의</a>
@@ -507,6 +510,91 @@
         <span class="promise-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2 12 12l2.5-2.8M12 12v5M9 13.5h6"/></svg></span>
         <h3>투명한 중개보수 안내</h3>
         <p>계약 전 중개보수와 거래 조건을 미리 분명하게 설명합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 원당 칼럼 ======================= -->
+  <section class="section columns-preview-section" id="columns" aria-labelledby="columns-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">COLUMNS</p>
+          <h2 id="columns-title">원당 칼럼 · 시세·재개발 핵심 요약</h2>
+          <p class="section-desc">고양더샵포레나, 원당2·4·6·7구역의 사업 현황과 실거래 지표를 필터별로 한곳에서 확인하세요.</p>
+        </div>
+        <a class="btn btn-outline btn-sm" href="columns/">전체 칼럼 보기 →</a>
+      </div>
+
+      <div class="col-filter-bar" id="home-col-filter-bar" role="group" aria-label="칼럼 필터" style="margin-bottom:18px;">
+        <button type="button" class="col-filter-btn is-active" data-home-filter="all" aria-pressed="true">전체</button>
+        <button type="button" class="col-filter-btn" data-home-filter="forena-w2" aria-pressed="false">포레나·원당2</button>
+        <button type="button" class="col-filter-btn" data-home-filter="w67-release" aria-pressed="false">원당6·7·해제구역</button>
+        <button type="button" class="col-filter-btn" data-home-filter="seongsa" aria-pressed="false">성사동</button>
+        <button type="button" class="col-filter-btn" data-home-filter="jugyo" aria-pressed="false">주교동</button>
+        <button type="button" class="col-filter-btn" data-home-filter="rent-retail" aria-pressed="false">전월세·상권</button>
+      </div>
+
+      <div class="col-grid" id="home-col-grid">
+        <a class="col-card" href="columns/goyang-thesharp-forena.html" data-cat="forena-w2 seongsa">
+          <div class="col-card-cover">
+            <div class="col-card-top"><span class="col-badge">포레나·원당2</span><span class="col-date">2026.12.29</span></div>
+            <div class="col-cover-stat"><strong>2,601세대 · 공정률 42.85%</strong><span>2028년 2월 입주 예정</span></div>
+          </div>
+          <div class="col-card-body">
+            <h3>고양더샵포레나(원당1구역) 핵심 요약</h3>
+            <p>입주권·분양권 시세, 중도금 일정, 전매제한 해제와 학군·교통을 정리했습니다.</p>
+            <span class="col-card-more">칼럼 보기 →</span>
+          </div>
+        </a>
+        <a class="col-card" href="columns/wondang-2-redev.html" data-cat="forena-w2 jugyo">
+          <div class="col-card-cover">
+            <div class="col-card-top"><span class="col-badge">포레나·원당2</span><span class="col-date">2026.12.29</span></div>
+            <div class="col-cover-stat"><strong>1,326세대 · 이주 2027.04</strong><span>관리처분인가 완료</span></div>
+          </div>
+          <div class="col-card-body">
+            <h3>원당2구역 핵심 요약</h3>
+            <p>고시 제2026-138호 개요, 이주비·이주 일정, 타입별 P 중앙값과 빌라 실거래 흐름입니다.</p>
+            <span class="col-card-more">칼럼 보기 →</span>
+          </div>
+        </a>
+        <a class="col-card" href="columns/wondang-4-lotte-skyeel.html" data-cat="seongsa">
+          <div class="col-card-cover">
+            <div class="col-card-top"><span class="col-badge">성사동</span><span class="col-date">2026.12.29</span></div>
+            <div class="col-cover-stat"><strong>1,236세대 · 이전고시 완료</strong><span>2회 등기 원칙</span></div>
+          </div>
+          <div class="col-card-body">
+            <h3>원당역 롯데캐슬 스카이엘 핵심 요약</h3>
+            <p>이전고시 후 등기·청산금 특약, 전세대출 체크포인트와 최근 실거래가 요약입니다.</p>
+            <span class="col-card-more">칼럼 보기 →</span>
+          </div>
+        </a>
+        <a class="col-card" href="columns/wondang-7-redev.html" data-cat="w67-release seongsa">
+          <div class="col-card-cover">
+            <div class="col-card-top"><span class="col-badge">원당6·7·해제구역</span><span class="col-date">2026.12.29</span></div>
+            <div class="col-cover-stat"><strong>동의율 66.7% · 경관심의 통과</strong><span>27년 상반기 지정 목표</span></div>
+          </div>
+          <div class="col-card-body">
+            <h3>원당7구역 핵심 요약</h3>
+            <p>민간재개발 추진 일정, 사업 계획안, 2020~2026 실거래 데이터를 비교했습니다.</p>
+            <span class="col-card-more">칼럼 보기 →</span>
+          </div>
+        </a>
+        <a class="col-card" href="columns/wondang-6-redev.html" data-cat="w67-release seongsa">
+          <div class="col-card-cover">
+            <div class="col-card-top"><span class="col-badge">원당6·7·해제구역</span><span class="col-date">2026.12.29</span></div>
+            <div class="col-cover-stat"><strong>아파트 중앙 2억 5,000만</strong><span>구축 빌라 1,635만/평</span></div>
+          </div>
+          <div class="col-card-body">
+            <h3>원당6구역 핵심 요약</h3>
+            <p>추진준비위 현황(공식 고시 전)과 아파트·빌라 실거래 흐름을 정리했습니다.</p>
+            <span class="col-card-more">칼럼 보기 →</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-empty" id="home-col-empty" hidden>
+        <p style="margin:0;font-size:14px;">이 카테고리의 칼럼을 준비 중입니다.</p>
       </div>
     </div>
   </section>
@@ -1021,6 +1109,33 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="app.js?v=20261228-2036"></script>
+
+<script>
+  (function () {
+    var btns = document.querySelectorAll('[data-home-filter]');
+    var cards = document.querySelectorAll('#home-col-grid .col-card');
+    var emptyEl = document.getElementById('home-col-empty');
+    if (!btns.length || !cards.length) return;
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var filter = btn.getAttribute('data-home-filter');
+        var shown = 0;
+        cards.forEach(function (card) {
+          var cats = (card.getAttribute('data-cat') || '').split(/\s+/);
+          var match = (filter === 'all') || cats.indexOf(filter) !== -1;
+          card.hidden = !match;
+          if (match) shown += 1;
+        });
+        if (emptyEl) emptyEl.hidden = shown > 0;
+        btns.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      });
+    });
+  })();
+</script>
 
 <!-- PWA Service Worker 등록 (지원 브라우저에서만 안전하게 실행) -->
 <script>
