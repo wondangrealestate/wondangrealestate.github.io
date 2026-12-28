@@ -496,11 +496,66 @@
   margin-top: 22px;
 }
 
-/* 메인 홈페이지 내 칼럼 미리보기 섹션 */
+/* 메인 홈페이지 내 칼럼 미리보기 섹션 (모바일·PC 가로 슬라이드) */
 .columns-preview-section {
   background: #fff;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
+}
+
+.col-swipe-hint {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  color: var(--gray-500);
+  text-align: right;
+}
+
+.col-grid.col-grid-scroll {
+  display: flex;
+  overflow-x: auto;
+  gap: 16px;
+  padding: 4px 2px 14px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(31, 34, 41, .28) transparent;
+}
+
+.col-grid.col-grid-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.col-grid.col-grid-scroll::-webkit-scrollbar-thumb {
+  background: rgba(31, 34, 41, .22);
+  border-radius: 999px;
+}
+
+.col-grid.col-grid-scroll .col-card {
+  flex: 0 0 320px;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 600px) {
+  .col-swipe-hint {
+    text-align: left;
+  }
+  .col-grid.col-grid-scroll .col-card {
+    flex: 0 0 82vw;
+    max-width: 300px;
+  }
+  .col-grid.col-grid-scroll .col-card-cover {
+    min-height: 132px;
+    padding: 16px 16px 14px;
+  }
+  .col-grid.col-grid-scroll .col-cover-stat strong {
+    font-size: 20px;
+  }
+  .col-grid.col-grid-scroll .col-card-body {
+    padding: 14px 16px 16px;
+  }
+  .col-grid.col-grid-scroll .col-card-body h3 {
+    font-size: 16.5px;
+  }
 }
 
 @media (max-width: 920px) {
