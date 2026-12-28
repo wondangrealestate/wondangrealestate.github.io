@@ -258,6 +258,9 @@
 }
 
 .col-article {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 20px;
@@ -339,7 +342,9 @@
 
 .col-table-wrap {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   margin: 14px 0 20px;
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -560,7 +565,7 @@
 
 @media (max-width: 920px) {
   .col-article-wrap {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .col-aside {
     position: static;
@@ -572,8 +577,20 @@
     padding: 36px 0 30px;
   }
   .col-article {
-    padding: 20px 18px;
+    padding: 20px 16px;
     border-radius: 16px;
+  }
+  .col-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .col-kpi {
+    min-width: 0;
+    padding: 12px 12px;
+  }
+  .col-kpi strong {
+    font-size: 16px;
+    word-break: keep-all;
   }
   .col-filter-btn {
     font-size: 13px;
