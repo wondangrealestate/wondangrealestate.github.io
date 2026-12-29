@@ -794,8 +794,8 @@ function specItems(l) {
 function parkingText(l) {
   const parts = [];
   if (l.parkingAvailable) parts.push(l.parkingAvailable);
-  if (l.totalParking) parts.push("총 " + l.totalParking + "대");
-  if (l.parkingPerHousehold) parts.push("세대당 " + l.parkingPerHousehold + "대");
+  if (l.totalParking != null && l.totalParking !== "") parts.push("총 " + l.totalParking + "대");
+  if (l.parkingPerHousehold != null && l.parkingPerHousehold !== "") parts.push("세대당 " + l.parkingPerHousehold + "대");
   if (parts.length) return parts.join(" · ");
   return l.parking || "";
 }
