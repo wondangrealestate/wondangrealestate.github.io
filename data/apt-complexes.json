@@ -4057,15 +4057,15 @@
   "주교동::삼림2차": {
    "name": "삼림2차",
    "district": "주교동",
-   "address": "경기도 고양시 덕양구 원당로125번길 80 (주교동 569-10)",
+   "address": "경기도 고양시 덕양구 마상로113번길 34 (주교동 569-10)",
    "approvalDate": "1988-12-27",
    "households": "25세대 · 1개동",
    "floors": "최고 5층",
-   "parking": "",
+   "parking": "0대 (세대당 0대)",
    "heating": "개별난방 / 도시가스",
    "builder": "",
    "farBcr": "",
-   "stationWalk": "원당역 도보 약 17분",
+   "stationWalk": "원당역 마을버스 이용 시 10분 내외",
    "note": "",
    "chips": [],
    "areaTypes": [
